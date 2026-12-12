@@ -1,6 +1,6 @@
 ---
 name: 06-scrna-preprocess-and-cluster
-description: Preprocess and cluster an already filtered Seurat scRNA-seq object using one user-selected workflow or an explicitly requested comparison, with configurable normalization, cell-cycle scoring, covariate regression, fixed-resolution clustering, and optional Harmony. Use after QC filtering and before marker detection or annotation, when comparing selected preprocessing choices without automatically choosing one, or to review an existing UMAP and sample representation without recomputing embeddings.
+description: Preprocess and cluster an already filtered Seurat scRNA-seq object with evidence-guided selection of covariates, batch correction and clustering parameters, with configurable normalization, cell-cycle scoring, covariate regression, fixed-resolution clustering, and optional Harmony. Use after QC filtering and before marker detection or annotation, when comparing selected preprocessing choices without automatically choosing one, or to review an existing UMAP and sample representation without recomputing embeddings.
 ---
 
 # Preprocess and Cluster scRNA-seq
@@ -15,31 +15,13 @@ For a plotting-only request, use [references/umap-review.md](references/umap-rev
 
 Obtain the Seurat RDS/QS object, assay, sample field, QC status, and explicit output directory. Require `input.qc_status: filtered | unfiltered`; unfiltered input also requires `input.allow_unfiltered: true` and remains explicitly exploratory.
 
-## Mandatory workflow selection gate
+## Diagnose before recommending a workflow
 
-Before inspecting parameters deeply or creating any config, use the available interactive user-choice tool. In Wisp, call `ask_user` with exactly these five clickable options:
+Honor explicit choices, including requested stepwise review. For an undecided user, inspect the object and existing results first. Read [decision guide](references/decision-guide.md). Give one recommendation, its supporting measurements, the strongest counterargument and the next check. Do not force a blind menu choice. When the user delegates selection, start with the uncorrected baseline. Use the standard runner for execution. For diagnostic advice alone use existing artifacts and report gaps.
 
-1. Standard workflow without regression or Harmony.
-2. Regress cell-cycle scores.
-3. Run Harmony using an explicit batch field.
-4. Regress selected covariates and then run Harmony.
-5. Compare two or more explicitly selected workflows.
+Offer standard, cycle regression, selected numeric covariate regression, Harmony with a verified technical field, or combinations as supported by the evidence. Compare two to four scenarios when requested or when the user delegates comparison. Clearly name each proposed variable and scenario before running. Reuse a compatible baseline. Preserve the five numbered legacy choices when explicitly requested (standard, cycle, Harmony, regression plus Harmony, comparison).
 
-Use the question: `Which preprocessing and clustering workflow should this run use?`
-
-Do not set a timeout or automatic answer. Do not choose on the user's behalf. Do not create a config until the tool returns the user's selection. If no interactive choice tool is available, ask the same five-choice question in text and stop for the answer.
-
-After selection, collect only the required follow-up:
-
-- Option 1: no workflow-specific follow-up.
-- Option 2: confirm whether existing cell-cycle score columns should be used or scores should be calculated, including species when calculation is needed.
-- Option 3: ask for the batch field and optional Harmony theta.
-- Option 4: ask for regression variables, batch field, and optional Harmony theta.
-- Option 5: ask which two to four workflows from options 1-4 to compare, then collect the parameters required by those workflows.
-
-Run only the selected workflow by default. Never turn one selected workflow into a multi-scenario comparison. Never infer a batch field from sample names or regression variables from available metadata.
-
-Then ask for the execution mode:
+Use the requested mode, otherwise default to guided review:
 
 - **1. Guided**: present one consolidated parameter sheet, obtain one confirmation, then run the scan with `clustering.selection: review`. Show the generated resolution UMAP grid, clustree, and stability recommendation, and stop. After the user confirms a resolution, run `workflow.action: finalize_resolution` against the scan object.
 - **2. Batch**: collect all parameters once and run through with fixed resolution or `clustering.selection: recommended` when the user explicitly authorizes automatic use of the stability recommendation.
@@ -50,7 +32,7 @@ Do not describe the stability recommendation as a biologically optimal resolutio
 
 ### Guided confirmation contract
 
-Guided means reviewable, not one-question-at-a-time. Inspect the object first, resolve safe defaults from the selected workflow and object size, then present all parameters in one compact numbered block:
+Guided uses one sheet by default. Explicit requests for stage-by-stage review take precedence. Inspect the object first, resolve safe defaults from the selected workflow and object size, then present all parameters in one compact numbered block:
 
 1. normalization and HVGs;
 2. cell-cycle scoring, regression, and Harmony settings;
@@ -59,7 +41,7 @@ Guided means reviewable, not one-question-at-a-time. Inspect the object first, r
 5. resolution scan or fixed-resolution strategy;
 6. UMAP settings and seed.
 
-Ask once: `确认以上全部参数即可运行；如需修改，请一次列出项目和新值。` One confirmation authorizes config creation, dependency check, dry-run, and execution of the already selected workflow. Do not pause between parameters. Do not repeat the parameter confirmation after input inspection unless inspection reveals a concrete incompatibility that changes a value or requires new user authority. If a value must change, report only the affected value, reason, and proposed replacement in one follow-up.
+Ask once: `确认以上全部参数即可运行；如需修改，请一次列出项目和新值。` One confirmation authorizes config creation, dependency check, dry-run, and execution of the already selected workflow. Pause between parameters only on explicit request. Do not repeat the parameter confirmation after input inspection unless inspection reveals a concrete incompatibility that changes a value or requires new user authority. If a value must change, report only the affected value, reason, and proposed replacement in one follow-up.
 
 Explain in the consolidated block that all resolution panels share one UMAP and that UMAP parameters do not determine graph clusters.
 
@@ -82,7 +64,7 @@ Read [references/input-output.md](references/input-output.md) when validating in
 ## Guarantees
 
 - Run exactly the selected scenario in normal mode.
-- Run multiple scenarios only after the user explicitly selects comparison mode and names the workflows.
+- Run only authorized comparisons, including delegated scenario selection.
 - Treat regression and Harmony as explicit choices, never implicit defaults.
 - Preserve raw counts, cell identities, and the input object.
 - Use separate reductions, graphs, UMAPs, and cluster columns for every scenario.

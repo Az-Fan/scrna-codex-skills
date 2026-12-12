@@ -2,7 +2,7 @@
 
 ## Scenario boundary
 
-Each scenario is an explicitly selected preprocessing choice. Normal execution contains one scenario; comparison mode contains two to four user-selected scenarios. Never add regression or Harmony implicitly.
+Apply decision-guide.md for delegated choices. Normal execution contains one scenario. Authorized comparisons contain two to four named scenarios. Never add regression or Harmony implicitly.
 
 ## Input state
 

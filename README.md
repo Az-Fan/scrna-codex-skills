@@ -319,7 +319,7 @@ compact 模式根目录提供：
 
 **什么时候用**
 
-用于 QC 过滤之后的 Normalize/HVG/Scale/PCA、可选回归、可选 Harmony、邻居图、UMAP 和聚类。正常运行一个明确选择的 workflow；只有用户明确要求比较时才运行多个场景。
+用于 QC 过滤之后的 Normalize/HVG/Scale/PCA、可选回归、可选 Harmony、邻居图、UMAP 和聚类。默认先诊断并推荐流程。用户可以指定方案，也可以授权技能选择对照。
 
 **主要输入**
 
@@ -334,10 +334,10 @@ compact 模式根目录提供：
 
 **交互方式**
 
-- 首先只选择一次 workflow：标准流程、细胞周期回归、Harmony、回归后 Harmony，或多方案比较。
+- 先检查输入、样本设计和已有结果，再按[判断指南](skills/06-scrna-preprocess-and-cluster/references/decision-guide.md)推荐流程并说明证据。
 - 执行模式支持 `1 = Guided`、`2 = Batch`；输入编号即可，不要求重复表述。
 - Guided 会先检查对象，再把 normalization/HVG、细胞周期与校正、PCA、邻居图、resolution 扫描、UMAP 和随机种子汇总成一张参数清单。
-- 用户对整张清单确认一次后，连续完成配置生成、依赖检查、dry-run 和扫描执行；不会逐项暂停，也不会在输入检查后重复询问已经确认的参数。
+- 用户对整张清单确认一次后，连续完成配置生成、依赖检查、dry-run 和扫描执行；用户要求逐项审阅时按阶段暂停，也不会在输入检查后重复询问已经确认的参数。
 - 只有对象检查发现参数不兼容或需要改变已选 workflow 时，才针对受影响项目追加一次确认。
 - 扫描完成后仍需单独确认最终 resolution；这是科学决策门，而不是运行参数的重复确认。
 
