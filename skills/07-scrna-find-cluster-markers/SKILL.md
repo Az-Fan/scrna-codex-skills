@@ -17,6 +17,12 @@ Treat cluster markers as annotation evidence, not final cell-type labels.
 6. Review marker yield per cluster and the dot plot before using the results for annotation.
 7. Pass marker evidence to an annotation workflow without writing biological labels into the object.
 
+## Evidence for broad annotation
+
+For normalized nonnegative RNA with a verified biological sample field, enable reporting.marker_evidence=true and set metadata.sample for annotation-oriented runs. Keep the original ranking and inspect marker_evidence.tsv alongside it. For existing results source marker_evidence.R and call marker_evidence(expression, labels, samples, markers) with normalized genes by cells and named vectors in cell order. Keep this separate from plot_existing. Missing replicate IDs limit conclusions to pooled evidence.
+
+Compare within-cluster descending logFC, detection difference and tie-aware one-versus-rest AUC on returned markers. Inspect adjusted significance separately. AUC uses all cells even when the test was subsampled. AUC near 0.5 gives weak discrimination. Review canonical lineage genes directly across clusters even when absent from the returned table. Report eligible sample counts (at least ten cells on each side), positive within-sample detection differences and their median. Flag sparse support and pooled versus within-sample disagreement. Check sibling populations, ambient expression and cycling separately. Respect a broad-only request. Focus further review on the requested lineage and keep uncertain states separate.
+
 ## Guardrails
 
 - Use cluster-level marker testing for discovery and annotation support only. Use a replicated pseudobulk workflow for condition-level biological claims.

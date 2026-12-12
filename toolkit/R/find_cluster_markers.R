@@ -112,9 +112,23 @@ utils::write.table(summary, summary_path, sep = "\t", quote = FALSE, row.names =
 
 plot_path <- plot_marker_overview(obj, markers, assay, cluster_col, config, out)
 
+evidence_path <- character()
+if (isTRUE(cfg_get(config, "reporting.marker_evidence", FALSE))) {
+  source(file.path(dirname(normalizePath(script_file)), "marker_evidence.R"))
+  sample_col <- cfg_get(config, "metadata.sample", required=TRUE)
+  assert_metadata(obj, sample_col)
+  expression <- if (utils::packageVersion("SeuratObject") >= "5.0.0") {
+    SeuratObject::LayerData(obj, assay=assay, layer="data")
+  } else Seurat::GetAssayData(obj, assay=assay, slot="data")
+  samples <- setNames(as.character(obj[[]][[sample_col]]), colnames(obj))
+  evidence <- marker_evidence(expression, idents, samples, markers)
+  evidence_path <- file.path(out,"marker_evidence.tsv")
+  write.table(evidence,evidence_path,sep="\t",quote=FALSE,row.names=FALSE)
+}
+
 write_run_manifest(
   config, "07-scrna-find-cluster-markers", out,
-  c(marker_path, top_path, summary_path, plot_path, file.path(out,"marker_overview_selection.tsv")),
+  c(marker_path, top_path, summary_path, evidence_path, plot_path, file.path(out,"marker_overview_selection.tsv")),
   c(paste0("assay=", assay), paste0("grouping=", if (is.null(cluster_col)) "active identities" else cluster_col),
     paste0("normalized_in_memory=", normalized_in_memory), "Input object was not rewritten")
 )
