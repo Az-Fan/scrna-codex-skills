@@ -19,5 +19,5 @@
       "immune_exclusion": ["PTPRC"]
     }
   },
-  "output_dir": "/path/to/results/08_annotation_review"
+  "output_dir": "/path/to/results/08-annotation/review"
 }

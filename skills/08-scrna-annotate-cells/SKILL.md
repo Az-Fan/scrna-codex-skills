@@ -40,6 +40,11 @@ If execution may exceed 10 minutes, read [references/long-running-execution.md](
 
 ## Result organization
 
+Use one stage root for new runs. Set prepare_review output_dir to 08-annotation/review and apply_confirmed output_dir to 08-annotation. Save decisions.tsv inside review. Preserve explicit legacy paths. Keep technical records under the corresponding _provenance directory. After successful apply, link review/decisions.tsv from the stage RESULTS.md and mark the review as applied.
+
+For authorized cleanup, run Rscript scripts/review_object.R PREPARE_CONFIG clean after successful delivery. It checks the original input, reproduces the exact bound QS and validates the formal annotation before removing only the intermediate. If reconstruction fails retain the file. Record its path, digest, size and restore command and replace its stale link in review/RESULTS.md. Use verify for a read-only check and restore before reapplying the same reviewed decisions. Preserve original hashes, figures, templates, decision files and approvals. New decisions or changed content require a new review.
+
+
 Keep primary figures, complete scientific tables, and review decisions directly accessible. Store execution manifests, session information, logs, and workflow state under `_provenance/`; do not list them as primary results. Read [references/output-layout.md](references/output-layout.md) when configuring outputs, locating legacy records, or adding custom plots and diagnostics.
 
 ## Fixed figures

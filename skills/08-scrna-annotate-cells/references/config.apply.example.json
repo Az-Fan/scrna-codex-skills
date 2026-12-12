@@ -6,9 +6,9 @@
     "action": "apply_confirmed"
   },
   "input": {
-    "object": "/path/to/results/08_annotation_review/clustered_object.qs",
-    "decisions": "/path/to/confirmed_annotation_decisions.tsv",
-    "review_record": "/path/to/results/08_annotation_review/_provenance/annotation_review_record.json"
+    "object": "/path/to/results/08-annotation/review/clustered_object.qs",
+    "decisions": "/path/to/results/08-annotation/review/decisions.tsv",
+    "review_record": "/path/to/results/08-annotation/review/_provenance/annotation_review_record.json"
   },
   "metadata": {
     "sample": "sample_id",
@@ -25,7 +25,7 @@
       "confirmed"
     ]
   },
-  "output_dir": "/path/to/results/08_annotation",
+  "output_dir": "/path/to/results/08-annotation",
   "approval": {
     "status": "approved",
     "source": "human",

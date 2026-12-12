@@ -1,0 +1,37 @@
+library(Seurat)
+stage <- tempfile()
+dir.create(stage)
+review <- file.path(stage,"review")
+dir.create(file.path(review,"_provenance"),recursive=TRUE)
+dir.create(file.path(stage,"_provenance"))
+obj <- CreateSeuratObject(matrix(1:12,3,dimnames=list(letters[1:3],LETTERS[1:4])))
+obj$cl <- c("1","0","1","0")
+src <- file.path(stage,"source.rds")
+saveRDS(obj,src)
+Idents(obj) <- factor(obj$cl)
+target <- file.path(review,"clustered_object.qs")
+qs::qsave(obj,target)
+hash <- function(file) digest::digest(file=file,algo="sha256")
+write_json <- function(x,path) jsonlite::write_json(x,path,auto_unbox=TRUE)
+cfg <- file.path(stage,"prepare.json")
+write_json(list(input=list(object=src),metadata=list(cluster="cl"),output_dir=review,
+                workflow=list(action="prepare_review")),cfg)
+rec <- file.path(review,"_provenance","annotation_review_record.json")
+write_json(list(source_object=list(sha256=hash(src)),apply_object=list(sha256=hash(target)),
+                cluster_column="cl",review_run_id="fixture"),rec)
+decision <- file.path(review,"decisions.tsv")
+writeLines("fixture",decision)
+write_json(list(review_run_id="fixture",review_record_sha256=hash(rec),
+                decision_sha256=hash(decision),apply_object_sha256=hash(target)),
+           file.path(stage,"_provenance","annotation_approval_record.json"))
+write_json(list(status="completed",action="apply_confirmed"),file.path(stage,"_provenance","result_delivery.json"))
+obj$type <- rep("example",4)
+qs::qsave(obj,file.path(stage,"annotated_object.qs"))
+write.table(data.frame(cell_id=colnames(obj),cluster=obj$cl,type=obj$type),
+            file.path(stage,"cell_annotations.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
+run <- function(mode) system2(file.path(R.home("bin"),"Rscript"),
+   c("skills/08-scrna-annotate-cells/scripts/review_object.R",cfg,mode))
+original <- hash(target)
+stopifnot(run("clean")==0,!file.exists(target),run("restore")==0,hash(target)==original)
+writeLines("changed",decision)
+stopifnot(run("clean")!=0,file.exists(target))

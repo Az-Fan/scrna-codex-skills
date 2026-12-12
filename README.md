@@ -408,6 +408,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 **输出**
 
 - `cluster_markers.tsv`：复用或显式回退计算的完整 marker 表。
+- 新项目统一使用 `08-annotation/review/` 保存审阅材料，正式结果放在 `08-annotation/`。授权清理时使用 `review_object.R` 校验和恢复中间对象。
 - `annotation_review.tsv`：待人工填写的候选 broad/fine/state、证据、冲突、sample bias、QC flag、confidence 和 decision。
 - `clustered_object.qs`。
 - `cluster_umap.pdf`、`cluster_sample_umap.pdf`。
