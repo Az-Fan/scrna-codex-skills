@@ -105,7 +105,7 @@ class EnvironmentManagement(unittest.TestCase):
             path = root / "config.json"
             path.write_text(json.dumps(config))
             for skill in ["02-scrna-calculate-qc-metrics", "03-scrna-review-qc"]:
-                command = [sys.executable, str(ROOT / "skills" / skill / "scripts/run.py"), "--config", str(path)]
+                command = [sys.executable, str(ROOT / "modules" / skill / "scripts/run.py"), "--config", str(path)]
                 plan = json.loads(subprocess.run(command, text=True, capture_output=True, check=True).stdout)
                 self.assertIn("--frozen", plan["command"])
                 self.assertIn("--no-install", plan["command"])

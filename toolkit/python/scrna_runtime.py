@@ -376,6 +376,11 @@ def validate(skill, config, config_path):
         decision_table = nested_get(config, "input.decision_table")
         if decision_table and not Path(os.path.expandvars(os.path.expanduser(str(decision_table)))).exists():
             errors.append(f"decision table does not exist in this execution context: {decision_table}")
+        binding = nested_get(config, "approval.decision_sha256")
+        if binding is not None:
+            decision_path = Path(os.path.expandvars(os.path.expanduser(str(decision_table))))
+            if not decision_path.is_file() or binding != sha256(decision_path):
+                errors.append("approval.decision_sha256 differs from the reviewed QC table")
         object_name = str(nested_get(config, "output.object_name") or "filtered_object.rds")
         if not object_name.lower().endswith((".qs", ".rds")):
             errors.append("output.object_name must end in .qs or .rds")

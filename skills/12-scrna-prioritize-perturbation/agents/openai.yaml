@@ -1,0 +1,4 @@
+interface:
+  display_name: "12 Prioritize perturbation responses"
+  short_description: "Prioritize perturbation responses for scRNA-seq"
+  default_prompt: "Use $12-scrna-prioritize-perturbation for this single-cell task and respect the requested review depth."

@@ -14,7 +14,7 @@ import check_dependencies as checker
 
 class DependencyChecks(unittest.TestCase):
     def test_every_built_skill_has_a_dependency_profile(self):
-        released = json.loads((ROOT / 'release/runtime-manifest.json').read_text())['skills']
+        released = json.loads((ROOT / 'release/runtime-manifest.json').read_text())['modules']
         self.assertEqual(set(released), set(checker.PROFILES))
 
     def test_qs_is_required_only_when_selected_for_automatic_filter_output(self):

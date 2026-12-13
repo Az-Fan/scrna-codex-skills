@@ -1,0 +1,4 @@
+interface:
+  display_name: "08 Visualize genes"
+  short_description: "Visualize genes for scRNA-seq"
+  default_prompt: "Use $08-scrna-visualize-gene for this single-cell task and respect the requested review depth."

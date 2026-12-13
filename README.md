@@ -1,8 +1,45 @@
 # scRNA-seq Codex Skills
 
-这是一套面向 Codex、Claude Code 和 WispScience 的可审计单细胞 RNA 测序工作流。当前开发分支包含 18 个 skill，覆盖输入标准化、QC、人工批准后过滤、整合评估、预处理聚类、marker、人工注释、子集导出、基因程序评分、差异表达、通路富集、细胞丰度变化、组成可视化、目标基因展示、cNMF 程序发现、GRN 主流程和 Augur 细胞类型响应优先级。固定发布标签 `v3.1.0` 包含 13 个 skill，不包含开发分支新增的 14/15/16/17/18 和后续修复。
+本分支提供 12 个可发现的 Skill，覆盖原有 18 个执行模块。旧编号保留给脚本、配置、结果和审计记录。新入口负责选择任务和审阅深度。所有模块仍可独立运行，使用相同的七组 Pixi 环境。
 
-规范开发仓库位于 `/home/faz_laptop/projects/scrna-codex-skills`；GitHub 仓库 `git@github.com:Az-Fan/scrna-codex-skills.git` 是固定版本的分发来源。科学计算默认复用服务器上已经注册的 pixi 环境，不会自动创建环境、修改环境或安装缺失依赖。
+## 选择入口
+
+| 新入口 | 任务与原模块编号 |
+|---|---|
+| [01-scrna-standardize-input](skills/01-scrna-standardize-input/SKILL.md) | `standardize` (01) |
+| [02-scrna-quality-control](skills/02-scrna-quality-control/SKILL.md) | `calculate` (02)、`review` (03)、`filter` (04) |
+| [03-scrna-preprocess-and-cluster](skills/03-scrna-preprocess-and-cluster/SKILL.md) | `benchmark` (05)、`cluster` (06) |
+| [04-scrna-cell-annotation](skills/04-scrna-cell-annotation/SKILL.md) | `markers` (07)、`annotate` (08)、`subset` (09) |
+| [05-scrna-score-programs](skills/05-scrna-score-programs/SKILL.md) | `score` (10) |
+| [06-scrna-differential-expression](skills/06-scrna-differential-expression/SKILL.md) | `de` (11) |
+| [07-scrna-pathway-enrichment](skills/07-scrna-pathway-enrichment/SKILL.md) | `enrich` (12) |
+| [08-scrna-visualize-gene](skills/08-scrna-visualize-gene/SKILL.md) | `plot` (15) |
+| [09-scrna-cell-composition](skills/09-scrna-cell-composition/SKILL.md) | `describe` (14)、`test` (13) |
+| [10-scrna-discover-programs](skills/10-scrna-discover-programs/SKILL.md) | `discover` (16) |
+| [11-scrna-infer-grn](skills/11-scrna-infer-grn/SKILL.md) | `infer` (17) |
+| [12-scrna-prioritize-perturbation](skills/12-scrna-prioritize-perturbation/SKILL.md) | `prioritize` (18) |
+
+仅解释结果时先读 RESULTS.md。已有实验设计、批准范围和参数可直接复用。按需读取模块 GUIDE.md，避免重复询问。按用户要求分步检查或批量执行，保留过滤、分辨率和正式注释的审阅条件。自建 QC 的人工双细胞评分与通用插件的 scDblFinder 属于不同方法，沿用项目已声明的调用方式，避免连续过滤。
+
+### 本分支安装与调用
+
+在已核对的源码目录执行以下命令。历史 tag v3.1.0 仍使用旧目录。
+
+```bash
+python3 scripts/install_skills.py --target ~/.codex/skills --force
+python3 ~/.codex/skills/02-scrna-quality-control/scripts/run.py --stage review --config config/review.json
+python3 ~/.codex/skills/04-scrna-cell-annotation/scripts/run.py --stage subset --config config/subset.json
+```
+
+默认先验证，执行时加 `--execute`。多任务入口需要 `--stage`，单任务入口可省略。01 保留原命令，不接收 stage 参数。QC 引导模式使用 `--stage guided` 与[计划模板](skills/02-scrna-quality-control/references/guided.example.json)，两份配置路径相对计划文件，配置内的路径按原执行器规则解析。两步使用同一个 Seurat 对象和样本字段，审阅配置的 `input.qc_metadata` 指向计算阶段的 metadata.tsv.gz。引导模式完成后停在审阅，仅 `filter` 使用已批准的过滤决策表。建议对新审批填写 `approval.decision_sha256`，内容改变时拒绝执行。旧配置仍可用。
+
+安装器备份原目录，并在旧模块名下以相对链接保留 scripts 和 references。17 个兼容目录不含 SKILL.md，不增加可发现的入口。安装目录要支持符号链接。单独分发的 .skill 包只需新入口及内部模块。仅正式安装时创建旧命令路径，手动解压可直接使用包内 modules/<原模块名>/scripts。源码的原 02–18 目录位于 modules，01 保留在 skills。输出文件不会因入口重命名而迁移。
+
+[输出保护基线](release/output-baseline.json)记录改造前的脚本指纹和最低交付清单。[合成测试快照](release/fixture-deliverables.json)记录旧版实际交付文件、表头、行数及可识别的 PDF 页数。覆盖范围限于该测试数据与选定参数。
+
+## 原执行模块参考
+
+下文沿用原执行编号，便于查找已有配置、运行记录及脚本。
 
 ## 结果目录约定
 
@@ -59,7 +96,7 @@
 - `13` 比较的是样本间相对组成或 Milo 邻域丰度，必须先声明分母；它不等于绝对组织细胞数量。
 - `14` 用于 cluster、注释、状态或任意分类元数据的样本级组成展示和批次诊断；它不执行正式丰度推断，也不把 cluster 自动转换为注释。
 
-## 二、安装固定版本
+## 二、历史版本安装参考（v3.1.0）
 
 推荐从固定 release tag 安装，确保不同机器使用同一套代码：
 
@@ -78,26 +115,26 @@ python3 scrna-codex-skills/scripts/install_skills.py --target ~/.codex/skills --
 
 安装到 Claude Code 时，把目标改为 `~/.claude/skills`。安装后重新启动 agent 会话，使 skill discovery 读取新版本。安装脚本只组装 skill 自身的指令和执行器，不修改项目数据与 pixi 环境。
 
-开发分支安装器会先构建完整的 17 个 skill，再替换安装目录。旧文件和遗留的 `03.1-scrna-apply-qc-filter` 会迁入安装目录之外的备份目录；构建或替换失败时保留或恢复旧安装。安装器不修改其他 skill。若曾直接改动安装文件，先把有效改动迁回规范源码。
+开发分支安装器会先构建完整的 12 个入口及 18 个模块，再替换安装目录。旧文件和遗留的 `03.1-scrna-apply-qc-filter` 会迁入安装目录之外的备份目录；构建或替换失败时保留或恢复旧安装。安装器不修改其他 skill。若曾直接改动安装文件，先把有效改动迁回规范源码。
 
 ## 三、通用使用方式
 
 ### 1. 在项目中保存配置
 
-每个 skill 都提供 `references/config.example.json`。建议将适配后的配置保存在分析项目的 `config/` 目录，并让 `output_dir` 指向新的阶段目录。不要直接修改 skill 内的示例文件。
+每个执行模块都提供 `references/config.example.json`。建议将适配后的配置保存在分析项目的 `config/` 目录，并让 `output_dir` 指向新的阶段目录。不要直接修改 skill 内的示例文件。
 
 ### 2. 先做 dry-run
 
 以下命令只校验配置并生成执行 manifest，不执行完整分析：
 
 ```bash
-python3 ~/.codex/skills/<skill-name>/scripts/run.py --config config/example.json
+python3 ~/.codex/skills/<module-name>/scripts/run.py --config config/example.json
 ```
 
 检查 manifest 中的输入对象、元数据字段、pixi 环境、参数、输出目录和实际命令，确认无误后再执行：
 
 ```bash
-python3 ~/.codex/skills/<skill-name>/scripts/run.py \
+python3 ~/.codex/skills/<module-name>/scripts/run.py \
   --config config/example.json \
   --execute
 ```
@@ -107,13 +144,13 @@ python3 ~/.codex/skills/<skill-name>/scripts/run.py \
 `02`、`04`–`13`、`16` 带有统一的 tmux 监督器。dry-run 仍在前台执行；只有已经确认的 `--execute` 命令才放入 tmux：
 
 ```bash
-python3 ~/.codex/skills/<skill-name>/scripts/run_in_tmux.py \
+python3 ~/.codex/skills/<module-name>/scripts/run_in_tmux.py \
   --session unique-session-name \
   --cwd /absolute/path/to/project \
   --log results/<stage>/_provenance/tmux.log \
   --status results/<stage>/_provenance/tmux_status.json \
   --execute \
-  -- python3 ~/.codex/skills/<skill-name>/scripts/run.py \
+  -- python3 ~/.codex/skills/<module-name>/scripts/run.py \
      --config /absolute/path/to/config.json \
      --execute
 ```
@@ -154,7 +191,7 @@ python3 scripts/manage_environments.py --target ~/projects/scrna_envs --apply --
 
 更新已有环境配置时加 `--force`，旧配置会先备份；加 `--install` 才安装依赖。分析阶段直接使用已安装的 R/Python，02、03 的 Pixi 命令使用 `--frozen --no-install`，不会重新求解、安装或升级环境。运行记录包含环境配置和锁文件的 SHA256。补装 R 包由 `supplemental-r.json` 固定版本、源归档校验值和适用的 Git 提交；分析任务不会调用补装程序。
 
-## 四、17 个 skill 的输入、用法和输出
+## 四、执行模块的输入、用法和输出
 
 ### 01-scrna-standardize-input：标准化输入和元数据
 
@@ -208,7 +245,7 @@ python3 ~/.codex/skills/01-scrna-standardize-input/scripts/run.py \
 - 可选 GTF、Velocyto、DecontX 设置和并行样本数。
 - 明确的 `output_dir`。
 
-配置模板：[config.example.json](skills/02-scrna-calculate-qc-metrics/references/config.example.json)。
+配置模板：[config.example.json](modules/02-scrna-calculate-qc-metrics/references/config.example.json)。
 
 **主要输出**
 
@@ -221,7 +258,7 @@ Seurat 输入时：
 
 STARsolo 输入时，每个样本目录只保留 `counts.mtx.gz`、`features.tsv.gz`、`metadata.tsv.gz` 和 `qc_diagnosis.pdf`；所有样本的指标状态合并到输出根目录的 `_provenance/metric_status.tsv`。
 
-可能计算的字段包括 `n_genes`、`n_UMIs`、`mito_frac`、`chrY_frac`、`nuclear_frac`、`ambient_frac_decontx`、`doublet_score`、细胞周期和血红蛋白评分。具体定义见 [input-output.md](skills/02-scrna-calculate-qc-metrics/references/input-output.md)。本 skill 不过滤细胞。
+可能计算的字段包括 `n_genes`、`n_UMIs`、`mito_frac`、`chrY_frac`、`nuclear_frac`、`ambient_frac_decontx`、`doublet_score`、细胞周期和血红蛋白评分。具体定义见 [input-output.md](modules/02-scrna-calculate-qc-metrics/references/input-output.md)。本 skill 不过滤细胞。
 
 ### 03-scrna-review-qc：生成 QC 审阅图表
 
@@ -237,7 +274,7 @@ STARsolo 输入时，每个样本目录只保留 `counts.mtx.gz`、`features.tsv
 - `output.detail_level=compact|full`。
 - 可选候选阈值 `thresholds`，但这些阈值仍需人工审阅。
 
-配置模板：[config.example.json](skills/03-scrna-review-qc/references/config.example.json)。
+配置模板：[config.example.json](modules/03-scrna-review-qc/references/config.example.json)。
 
 **主要输出**
 
@@ -270,7 +307,7 @@ compact 模式根目录提供：
 - `approval.status=approved`、批准时间和说明。
 - 新的 `output_dir` 与输出对象名。
 
-配置模板：[config.example.json](skills/04-scrna-apply-qc-filter/references/config.example.json)，严格契约见 [filter-contract.md](skills/04-scrna-apply-qc-filter/references/filter-contract.md)。
+配置模板：[config.example.json](modules/04-scrna-apply-qc-filter/references/config.example.json)，严格契约见 [filter-contract.md](modules/04-scrna-apply-qc-filter/references/filter-contract.md)。
 
 **主要输出**
 
@@ -300,7 +337,7 @@ compact 模式根目录提供：
 - 明确选择的 batch-removal 与 biological-conservation 指标。
 - 只生成用户请求的图；marker/program 图还需要用户提供基因集。
 
-配置模板：[config.example.json](skills/05-scrna-benchmark-integration/references/config.example.json)。方法和指标语义见 [benchmark-criteria.md](skills/05-scrna-benchmark-integration/references/benchmark-criteria.md)。
+配置模板：[config.example.json](modules/05-scrna-benchmark-integration/references/config.example.json)。方法和指标语义见 [benchmark-criteria.md](modules/05-scrna-benchmark-integration/references/benchmark-criteria.md)。
 
 **主要输出**
 
@@ -330,11 +367,11 @@ compact 模式根目录提供：
 - normalization、HVG、PCA dims、邻居参数、UMAP 参数和随机种子。
 - fixed resolution，或 guided resolution scan。
 
-固定分辨率配置见 [config.example.json](skills/06-scrna-preprocess-and-cluster/references/config.example.json)；guided 扫描见 [config.guided.example.json](skills/06-scrna-preprocess-and-cluster/references/config.guided.example.json)；确认分辨率后使用 [config.finalize.example.json](skills/06-scrna-preprocess-and-cluster/references/config.finalize.example.json)。
+固定分辨率配置见 [config.example.json](modules/06-scrna-preprocess-and-cluster/references/config.example.json)；guided 扫描见 [config.guided.example.json](modules/06-scrna-preprocess-and-cluster/references/config.guided.example.json)；确认分辨率后使用 [config.finalize.example.json](modules/06-scrna-preprocess-and-cluster/references/config.finalize.example.json)。
 
 **交互方式**
 
-- 先检查输入、样本设计和已有结果，再按[判断指南](skills/06-scrna-preprocess-and-cluster/references/decision-guide.md)推荐流程并说明证据。
+- 先检查输入、样本设计和已有结果，再按[判断指南](modules/06-scrna-preprocess-and-cluster/references/decision-guide.md)推荐流程并说明证据。
 - 执行模式支持 `1 = Guided`、`2 = Batch`；输入编号即可，不要求重复表述。
 - Guided 会先检查对象，再把 normalization/HVG、细胞周期与校正、PCA、邻居图、resolution 扫描、UMAP 和随机种子汇总成一张参数清单。
 - 用户对整张清单确认一次后，连续完成配置生成、依赖检查、dry-run 和扫描执行；用户要求逐项审阅时按阶段暂停，也不会在输入检查后重复询问已经确认的参数。
@@ -364,7 +401,7 @@ resolution scan 还输出：
 - `<scenario>_clustree_resolution.pdf`。
 - `<scenario>_resolution_stability.tsv/.pdf`。
 
-guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolution 后再 finalize；推荐值不等于生物学最优值。完整契约见 [input-output.md](skills/06-scrna-preprocess-and-cluster/references/input-output.md)。
+guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolution 后再 finalize；推荐值不等于生物学最优值。完整契约见 [input-output.md](modules/06-scrna-preprocess-and-cluster/references/input-output.md)。
 
 ### 07-scrna-find-cluster-markers：查找 cluster marker
 
@@ -380,7 +417,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `test_use`、`only_pos`、`logfc_threshold`、`min_pct`、`min_diff_pct`、`return_thresh`。
 - `reporting.top_n` 和 dotplot 每簇基因数。
 
-配置模板：[config.example.json](skills/07-scrna-find-cluster-markers/references/config.example.json)。
+配置模板：[config.example.json](modules/07-scrna-find-cluster-markers/references/config.example.json)。
 
 **主要输出**
 
@@ -390,7 +427,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `top_marker_dotplot.pdf`。
 - `_provenance/run_manifest.json`。
 
-解读时应检查 sample-specific cluster、微小簇、线粒体/核糖体/应激/细胞周期/环境 RNA 等信号，见 [marker-interpretation.md](skills/07-scrna-find-cluster-markers/references/marker-interpretation.md)。
+解读时应检查 sample-specific cluster、微小簇、线粒体/核糖体/应激/细胞周期/环境 RNA 等信号，见 [marker-interpretation.md](modules/07-scrna-find-cluster-markers/references/marker-interpretation.md)。
 
 ### 08-scrna-annotate-cells：人工审阅并应用细胞注释
 
@@ -415,7 +452,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - 可选 `canonical_marker_dotplot.pdf`。
 - `_provenance/run_manifest.json`。
 
-配置模板：[config.example.json](skills/08-scrna-annotate-cells/references/config.example.json)。
+配置模板：[config.example.json](modules/08-scrna-annotate-cells/references/config.example.json)。
 
 #### B. `apply_confirmed`
 
@@ -435,7 +472,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `cluster_sample_condition_umap.pdf`。
 - `_provenance/session_info.txt`、`_provenance/run_manifest.json`。
 
-应用配置见 [config.apply.example.json](skills/08-scrna-annotate-cells/references/config.apply.example.json)，决策表要求见 [annotation-review.md](skills/08-scrna-annotate-cells/references/annotation-review.md)。部分、重复、空白或未确认的决策表会被拒绝；注释过程不删除细胞，也不覆盖 cluster ID。
+应用配置见 [config.apply.example.json](modules/08-scrna-annotate-cells/references/config.apply.example.json)，决策表要求见 [annotation-review.md](modules/08-scrna-annotate-cells/references/annotation-review.md)。部分、重复、空白或未确认的决策表会被拒绝；注释过程不删除细胞，也不覆盖 cluster ID。
 
 批准后修改表、审查记录或对象会被拒绝。审批绑定防止内容漂移，`source=human` 字段本身不证明人工授权；agent 必须依据用户对最终版本的实际明确确认。旧的无绑定审查需要重新 prepare。
 
@@ -453,7 +490,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `subset.include`：精确 inclusion labels。
 - 新的 `output_dir`。
 
-配置模板：[config.example.json](skills/09-scrna-export-subset/references/config.example.json)。
+配置模板：[config.example.json](modules/09-scrna-export-subset/references/config.example.json)。
 
 **主要输出**
 
@@ -479,7 +516,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - 可选 `summarize_by`，建议至少包含 sample，并按需要加入 cell type/condition。
 - 随机种子、cores、资源缓存目录和输出格式。
 
-配置模板：[config.example.json](skills/10-scrna-score-programs/references/config.example.json)。方法选择和 layer 要求见 [scoring-methods.md](skills/10-scrna-score-programs/references/scoring-methods.md)。
+配置模板：[config.example.json](modules/10-scrna-score-programs/references/config.example.json)。方法选择和 layer 要求见 [scoring-methods.md](modules/10-scrna-score-programs/references/scoring-methods.md)。
 
 **主要输出**
 
@@ -492,7 +529,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `figures/<task>_group_mean_heatmap.pdf`。
 - `_provenance/task_manifest.json`、`_provenance/session_info.txt`、`_provenance/run_manifest.json`。
 
-不同方法的绝对分数不能直接比较。按 condition 的正式推断仍必须以独立样本为统计单位，见 [interpretation-and-inference.md](skills/10-scrna-score-programs/references/interpretation-and-inference.md)。
+不同方法的绝对分数不能直接比较。按 condition 的正式推断仍必须以独立样本为统计单位，见 [interpretation-and-inference.md](modules/10-scrna-score-programs/references/interpretation-and-inference.md)。
 
 ### 11-scrna-run-differential-analysis：差异表达分析
 
@@ -510,7 +547,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `padj_threshold`、`lfc_threshold`。
 - 默认 `lfc_shrink=true`，要求 apeglm 成功；正 log2FC 始终表示 numerator 高于 denominator。
 
-配置模板：[config.example.json](skills/11-scrna-run-differential-analysis/references/config.example.json)，设计规则见 [statistical-design.md](skills/11-scrna-run-differential-analysis/references/statistical-design.md)。
+配置模板：[config.example.json](modules/11-scrna-run-differential-analysis/references/config.example.json)，设计规则见 [statistical-design.md](modules/11-scrna-run-differential-analysis/references/statistical-design.md)。
 
 正式 DE 当前仅支持带截距的显式加性设计。交互、变换和无截距公式会被拒绝；数字参数由 Python 与 R 双层校验，具体范围与支持语法见上述设计规则。
 
@@ -535,7 +572,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `volcano.pdf`、`MA_plot.pdf`、`pseudobulk_PCA.pdf`、`top_DE_heatmap.pdf`。
 - 任务失败时保留 `ERROR.txt`，其他成功任务不被丢弃。
 
-apeglm 只替换 log2FC 和 lfcSE；p 值、padj 和 Wald stat 仍来自未收缩 DESeq2 Wald 检验。完整字段与状态契约见 [input-output-contract.md](skills/11-scrna-run-differential-analysis/references/input-output-contract.md)。
+apeglm 只替换 log2FC 和 lfcSE；p 值、padj 和 Wald stat 仍来自未收缩 DESeq2 Wald 检验。完整字段与状态契约见 [input-output-contract.md](modules/11-scrna-run-differential-analysis/references/input-output-contract.md)。
 
 ### 12-scrna-run-pathway-enrichment：独立 ORA/GSEA 富集
 
@@ -553,7 +590,7 @@ apeglm 只替换 log2FC 和 lfcSE；p 值、padj 和 Wald stat 仍来自未收�
 - GSEA gene-set size 范围。
 - 请求的数据库，以及绘图 top-N、标签换行宽度和每页 term 数。
 
-配置模板：[config.example.json](skills/12-scrna-run-pathway-enrichment/references/config.example.json)。
+配置模板：[config.example.json](modules/12-scrna-run-pathway-enrichment/references/config.example.json)。
 
 **主要输出**
 
@@ -595,7 +632,7 @@ apeglm 只替换 log2FC 和 lfcSE；p 值、padj 和 Wald stat 仍来自未收�
 
 每个样本必须唯一对应一个 condition 和一组样本级 covariates。comparison 中正效应始终表示 numerator 相对 denominator 增加，但不同方法的效应尺度不能直接相加或平均。
 
-配置模板：[config.example.json](skills/13-scrna-test-cell-abundance/references/config.example.json)。完整契约见 [input-output-contract.md](skills/13-scrna-test-cell-abundance/references/input-output-contract.md)。
+配置模板：[config.example.json](modules/13-scrna-test-cell-abundance/references/config.example.json)。完整契约见 [input-output-contract.md](modules/13-scrna-test-cell-abundance/references/input-output-contract.md)。
 
 **五种方法如何选择**
 
@@ -614,7 +651,7 @@ apeglm 只替换 log2FC 和 lfcSE；p 值、padj 和 Wald stat 仍来自未收�
 - 相近亚型可能误分：再加 `dcats`，并提供有科学依据的 similarity matrix。
 - 怀疑一个 cluster 内部存在 PAH 激活态或连续过渡：单独加 `milo`；不要拿 Milo 替代完整组成表。
 
-更细的统计解释和优缺点见 [methods-and-interpretation.md](skills/13-scrna-test-cell-abundance/references/methods-and-interpretation.md)。实现复用各方法的官方包，不重新实现其统计模型。
+更细的统计解释和优缺点见 [methods-and-interpretation.md](modules/13-scrna-test-cell-abundance/references/methods-and-interpretation.md)。实现复用各方法的官方包，不重新实现其统计模型。
 
 **配置关键字段**
 
@@ -700,7 +737,7 @@ propeller/DCATS 的调整 P 值、sccomp posterior FDR、scCODA posterior inclus
 
 该 skill 只做描述性展示和批次诊断，不执行正式丰度推断、不自动注释 cluster，也不把相对比例解释为绝对组织细胞数。正式组成检验使用 `13-scrna-test-cell-abundance`；整合方法比较使用 `05-scrna-benchmark-integration`。
 
-配置模板：[config.example.json](skills/14-scrna-visualize-cell-composition/references/config.example.json)。
+配置模板：[config.example.json](modules/14-scrna-visualize-cell-composition/references/config.example.json)。
 
 ### 15-scrna-visualize-gene：目标基因固定风格可视化
 
@@ -708,13 +745,13 @@ propeller/DCATS 的调整 P 值、sccomp posterior FDR、scCODA posterior inclus
 
 该 skill 不重新标准化对象、不执行差异分析，也不把细胞当成生物学重复。正式差异结论来自 `11-scrna-run-differential-analysis` 的完整结果；pseudobulk normalized counts 可作为样本级表达图的优先数据源。
 
-配置模板：[config.example.json](skills/15-scrna-visualize-gene/references/config.example.json)。
+配置模板：[config.example.json](modules/15-scrna-visualize-gene/references/config.example.json)。
 
 ### 16-scrna-discover-programs：cNMF 基因表达程序发现
 
 从未校正 raw counts 发现共同表达的基因程序，并估计每个细胞的 usage。支持 Seurat RDS/QS 和明确指定方向的 Matrix Market + features/barcodes/metadata；不预设 program 与 cluster 或疾病一一对应。
 
-配置模板：[config.example.json](skills/16-scrna-discover-programs/references/config.example.json)。默认 `workflow.action=discover` 扫描多个 k，输出稳定性/重构误差并等待选 k。确认后在同一配置中设 `workflow.action=consensus`、`workflow.selection_reason` 和 `cnmf.consensus_k`，复用已有 factorization。用户已明确指定导出 k 时，可用 `action=run` 一次执行。
+配置模板：[config.example.json](modules/16-scrna-discover-programs/references/config.example.json)。默认 `workflow.action=discover` 扫描多个 k，输出稳定性/重构误差并等待选 k。确认后在同一配置中设 `workflow.action=consensus`、`workflow.selection_reason` 和 `cnmf.consensus_k`，复用已有 factorization。用户已明确指定导出 k 时，可用 `action=run` 一次执行。
 
 ```bash
 python3 ~/.codex/skills/16-scrna-discover-programs/scripts/check_dependencies.py --config config/16_cnmf.json
@@ -724,7 +761,7 @@ python3 ~/.codex/skills/16-scrna-discover-programs/scripts/run.py --config confi
 
 输出包含 k-selection 图表、各 k 的 raw/fractional usage、gene spectra、top genes、program GMT、样本/细胞类型 usage 汇总、已有 embedding 上的程序展示和人工命名审阅表。可选本地 GMT 进行功能 ORA；完整结果、覆盖和背景基因均保留。它不自动推断疾病特异性，不执行正式 condition 检验或混合模型方差分解。
 
-输入对象不变，旧输出不覆盖。选 k 后复用前校验输入、参数、版本和结果文件的哈希；执行记录和 native cNMF 中间数据位于 `_provenance/`。详见 [discovery-contract.md](skills/16-scrna-discover-programs/references/discovery-contract.md)。
+输入对象不变，旧输出不覆盖。选 k 后复用前校验输入、参数、版本和结果文件的哈希；执行记录和 native cNMF 中间数据位于 `_provenance/`。详见 [discovery-contract.md](modules/16-scrna-discover-programs/references/discovery-contract.md)。
 
 ## 五、版本 2 到版本 3 的名称迁移
 
@@ -766,6 +803,7 @@ python3 tests/test_tmux_runner.py
 
 ```bash
 python3 tests/e2e/run_fixture_e2e.py
+python3 tests/e2e/compare_deliverables.py test-output/e2e
 ```
 
 统计契约专项回归使用已部署 `06-deg-analysis` 环境的 Rscript，运行 `tests/test_differential_statistics.R` 和 `tests/test_enrichment_statistics.R`；它们分别验证真实 DESeq2 的检验状态、VST、重复数提示，以及真实 GO ORA 背景和 GSEA 排序传递。
@@ -787,7 +825,7 @@ python3 scripts/package_skills.py --output dist
 
 从 Seurat RDS/QS 或 raw matrix bundle 运行 GRNBoost2 → cisTarget motif 筛选 → 单细胞 AUCell。支持明确选择单细胞推断，或使用已审阅成员列聚合 metacell；metacell 默认按样本及已有细胞类型拆分，保留原细胞映射、大小及纯度记录。聚类及分辨率扫描交给 06。
 
-配置模板：[config.example.json](skills/17-scrna-infer-grn/references/config.example.json)。默认 `action=prepare` 导出并审查输入/资源覆盖；审阅后设 `action=infer` 和 `workflow.review_reason`，复用 SHA256 绑定的输入。已确定全流程参数可设 `action=run`。分析使用独立的 `04-grn` 公共环境，数据库由配置引用，不随 skill 打包或自动下载。
+配置模板：[config.example.json](modules/17-scrna-infer-grn/references/config.example.json)。默认 `action=prepare` 导出并审查输入/资源覆盖；审阅后设 `action=infer` 和 `workflow.review_reason`，复用 SHA256 绑定的输入。已确定全流程参数可设 `action=run`。分析使用独立的 `04-grn` 公共环境，数据库由配置引用，不随 skill 打包或自动下载。
 
 ```bash
 python3 ~/.codex/skills/17-scrna-infer-grn/scripts/check_dependencies.py --config config/17_grn.json
@@ -795,10 +833,10 @@ python3 ~/.codex/skills/17-scrna-infer-grn/scripts/run.py --config config/17_grn
 python3 ~/.codex/skills/17-scrna-infer-grn/scripts/run.py --config config/17_grn.json --execute
 ```
 
-主要输出为候选 TF-target 边、原生 motif 表、regulon 靶基因/权重/GMT、细胞 × regulon 活性、样本描述性汇总及 `handoff.json`。在主流程 handoff 处停止；CSI、RSS、差异 regulon、通路驱动 TF、方差分解和靶基因筛选等待后续独立 skill。详见 [grn-contract.md](skills/17-scrna-infer-grn/references/grn-contract.md)。
+主要输出为候选 TF-target 边、原生 motif 表、regulon 靶基因/权重/GMT、细胞 × regulon 活性、样本描述性汇总及 `handoff.json`。在主流程 handoff 处停止；CSI、RSS、差异 regulon、通路驱动 TF、方差分解和靶基因筛选等待后续独立 skill。详见 [grn-contract.md](modules/17-scrna-infer-grn/references/grn-contract.md)。
 
 所有 scRNA skill 的图形默认只输出 PDF；`output.figure_format=png` 可改用 PNG，但不会同时生成两种格式。多页图优先使用 PDF；不绘图的步骤仍不生成图。
 
 ## Augur 响应优先级
 
-[18-scrna-prioritize-perturbation](skills/18-scrna-prioritize-perturbation/SKILL.md) 使用原生 pertpy Augur，对两个条件之间更易从表达谱区分的细胞类型排序。输出完整 AUC、每折/每次抽样结果、特征重要性、样本/QC/批次审计及不满足条件的细胞类型。它采用细胞级 CV，同一样本细胞可能同时进入训练和测试集，因此排名是探索性的，不是绝对扰动强度或供体级显著性；不替代 13 的相对丰度或 11 的样本级差异分析。默认不执行 SCPA、差异优先级置换或供体分块验证。
+[18-scrna-prioritize-perturbation](modules/18-scrna-prioritize-perturbation/GUIDE.md) 使用原生 pertpy Augur，对两个条件之间更易从表达谱区分的细胞类型排序。输出完整 AUC、每折/每次抽样结果、特征重要性、样本/QC/批次审计及不满足条件的细胞类型。它采用细胞级 CV，同一样本细胞可能同时进入训练和测试集，因此排名是探索性的，不是绝对扰动强度或供体级显著性；不替代 13 的相对丰度或 11 的样本级差异分析。默认不执行 SCPA、差异优先级置换或供体分块验证。

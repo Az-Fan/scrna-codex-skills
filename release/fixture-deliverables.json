@@ -1,0 +1,2250 @@
+{
+ "01-scrna-standardize-input/RESULTS.md": {},
+ "01-scrna-standardize-input/cell_metadata.tsv": {
+  "columns": [
+   "cell_id",
+   "orig.ident",
+   "nCount_RNA",
+   "nFeature_RNA",
+   "sample_label",
+   "condition",
+   "batch_id",
+   "cell_type",
+   "seurat_clusters",
+   "annotation_marker_pred",
+   "percent.mt"
+  ],
+  "rows": 80
+ },
+ "01-scrna-standardize-input/field_mapping.json": {},
+ "01-scrna-standardize-input/samples.tsv": {
+  "columns": [
+   "sample_id",
+   "condition",
+   "batch",
+   "sample_label",
+   "batch_id"
+  ],
+  "rows": 4
+ },
+ "01-scrna-standardize-input/standardized_object.qs": {},
+ "02-scrna-calculate-qc-metrics/RESULTS.md": {},
+ "02-scrna-calculate-qc-metrics/metadata.tsv.gz": {
+  "columns": [
+   "",
+   "orig.ident",
+   "nCount_RNA",
+   "nFeature_RNA",
+   "sample_label",
+   "condition",
+   "batch_id",
+   "cell_type",
+   "seurat_clusters",
+   "annotation_marker_pred",
+   "percent.mt",
+   "n_genes",
+   "n_UMIs",
+   "mito_frac",
+   "chrY_frac",
+   "nuclear_frac",
+   "ambient_frac_decontx",
+   "doublet_score",
+   "phase",
+   "s_score",
+   "g2m_score",
+   "hbb_score",
+   "is_HQ"
+  ],
+  "rows": 80
+ },
+ "02-scrna-calculate-qc-metrics/qc_diagnosis.pdf": {
+  "pages": 1
+ },
+ "03-scrna-review-qc/RESULTS.md": {},
+ "03-scrna-review-qc/cluster_sample_composition.tsv": {
+  "columns": [
+   "cluster",
+   "sample",
+   "cells",
+   "fraction",
+   "sample_id"
+  ],
+  "rows": 8
+ },
+ "03-scrna-review-qc/qc_atlas.pdf": {
+  "pages": 3
+ },
+ "03-scrna-review-qc/qc_summary_by_cluster.tsv": {
+  "columns": [
+   "cluster",
+   "cells",
+   "median_n_genes",
+   "median_n_UMIs",
+   "median_mito_frac",
+   "median_doublet_score"
+  ],
+  "rows": 2
+ },
+ "03-scrna-review-qc/qc_summary_by_sample.tsv": {
+  "columns": [
+   "sample",
+   "n.n_genes",
+   "median.n_genes",
+   "q05.n_genes",
+   "q95.n_genes",
+   "n.n_UMIs",
+   "median.n_UMIs",
+   "q05.n_UMIs",
+   "q95.n_UMIs",
+   "n.mito_frac",
+   "median.mito_frac",
+   "q05.mito_frac",
+   "q95.mito_frac",
+   "n.doublet_score",
+   "median.doublet_score",
+   "q05.doublet_score",
+   "q95.doublet_score"
+  ],
+  "rows": 4
+ },
+ "03-scrna-review-qc/qc_supplement.pdf": {
+  "pages": 12
+ },
+ "03-scrna-review-qc/sample_display_summary.tsv": {
+  "columns": [
+   "sample",
+   "label",
+   "cells",
+   "n_genes",
+   "n_UMIs",
+   "mito_frac",
+   "doublet_score"
+  ],
+  "rows": 4
+ },
+ "03-scrna-review-qc/threshold_review.tsv": {
+  "columns": [
+   "metric",
+   "source_column",
+   "direction",
+   "candidate_lower",
+   "candidate_upper",
+   "method",
+   "approval",
+   "decision",
+   "notes"
+  ],
+  "rows": 4
+ },
+ "04-scrna-apply-qc-filter/RESULTS.md": {},
+ "04-scrna-apply-qc-filter/approved_filter_record.tsv": {
+  "columns": [
+   "status",
+   "approved_at",
+   "note",
+   "expected_retained_cells",
+   "decision_table",
+   "decision_table_sha256"
+  ],
+  "rows": 1
+ },
+ "04-scrna-apply-qc-filter/cell_filter_decisions.tsv.gz": {
+  "columns": [
+   "cell_id",
+   "in_scope",
+   "passes_core_qc",
+   "exclude_severe",
+   "reason",
+   "retained",
+   "filter_decision_reason",
+   "sample_label",
+   "condition"
+  ],
+  "rows": 80
+ },
+ "04-scrna-apply-qc-filter/filter_decision_counts.tsv": {
+  "columns": [
+   "filter_decision_reason",
+   "n_cells"
+  ],
+  "rows": 2
+ },
+ "04-scrna-apply-qc-filter/filter_summary_by_condition.tsv": {
+  "columns": [
+   "condition",
+   "n_input",
+   "n_retained",
+   "retention_fraction"
+  ],
+  "rows": 2
+ },
+ "04-scrna-apply-qc-filter/filter_summary_by_sample.tsv": {
+  "columns": [
+   "sample",
+   "condition",
+   "n_input",
+   "n_retained",
+   "retention_fraction"
+  ],
+  "rows": 4
+ },
+ "04-scrna-apply-qc-filter/filtered_object.rds": {},
+ "05-scrna-benchmark-integration/RESULTS.md": {},
+ "05-scrna-benchmark-integration/benchmark_embeddings.h5ad": {},
+ "05-scrna-benchmark-integration/design_confounding.tsv": {
+  "columns": [
+   "batch_variable",
+   "condition",
+   "cramers_v",
+   "perfect_confounding",
+   "n_batch_levels",
+   "n_condition_levels"
+  ],
+  "rows": 1
+ },
+ "05-scrna-benchmark-integration/figures/metric_tradeoff.pdf": {
+  "pages": 1
+ },
+ "05-scrna-benchmark-integration/figures/score_heatmap.pdf": {
+  "pages": 1
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_batch__harmony__theta_2.pdf": {
+  "pages": 1
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_batch__harmony__theta_2__colors.tsv": {
+  "columns": [
+   "field",
+   "label",
+   "color"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_batch__none.pdf": {
+  "pages": 1
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_batch__none__colors.tsv": {
+  "columns": [
+   "field",
+   "label",
+   "color"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_label__harmony__theta_2.pdf": {
+  "pages": 1
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_label__harmony__theta_2__colors.tsv": {
+  "columns": [
+   "field",
+   "label",
+   "color"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_label__none.pdf": {
+  "pages": 1
+ },
+ "05-scrna-benchmark-integration/figures/umap_by_label__none__colors.tsv": {
+  "columns": [
+   "field",
+   "label",
+   "color"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/method_ranking.tsv": {
+  "columns": [
+   "scenario",
+   "batch_score",
+   "biology_score",
+   "expected_metric_rows",
+   "completed_metric_rows",
+   "evidence_complete",
+   "weighted_score",
+   "pareto_efficient"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/method_runs.tsv": {
+  "columns": [
+   "scenario",
+   "method",
+   "parameters",
+   "representation",
+   "representation_type",
+   "status",
+   "notes"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/method_runs_r.tsv": {
+  "columns": [
+   "scenario",
+   "method",
+   "parameters",
+   "representation",
+   "status",
+   "notes"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/method_summary.tsv": {
+  "columns": [
+   "scenario",
+   "batch_score",
+   "biology_score",
+   "expected_metric_rows",
+   "completed_metric_rows",
+   "evidence_complete",
+   "weighted_score",
+   "pareto_efficient"
+  ],
+  "rows": 2
+ },
+ "05-scrna-benchmark-integration/metric_results_long.tsv": {
+  "columns": [
+   "scenario",
+   "batch_variable",
+   "biological_label",
+   "metric",
+   "metric_group",
+   "value",
+   "raw_value",
+   "scaled_value",
+   "value_scale",
+   "status",
+   "notes"
+  ],
+  "rows": 8
+ },
+ "05-scrna-benchmark-integration/recommendation.md": {},
+ "05-scrna-benchmark-integration/recommendation_status.json": {},
+ "05-scrna-benchmark-integration/skipped_metrics.tsv": {
+  "columns": [
+   "scenario",
+   "batch_variable",
+   "biological_label",
+   "metric",
+   "metric_group",
+   "value",
+   "raw_value",
+   "scaled_value",
+   "value_scale",
+   "status",
+   "notes"
+  ],
+  "rows": 0
+ },
+ "06-scrna-preprocess-and-cluster/RESULTS.md": {},
+ "06-scrna-preprocess-and-cluster/cell_assignments.tsv": {
+  "columns": [
+   "cell_id",
+   "cluster"
+  ],
+  "rows": 80
+ },
+ "06-scrna-preprocess-and-cluster/preprocessed_clustered_object.qs": {},
+ "06-scrna-preprocess-and-cluster/scenario_cluster_similarity.tsv": {
+  "columns": [
+   "scenario_a",
+   "scenario_b",
+   "adjusted_rand_index"
+  ],
+  "rows": 0
+ },
+ "06-scrna-preprocess-and-cluster/scenario_summary.tsv": {
+  "columns": [
+   "scenario",
+   "regress_variables",
+   "harmony",
+   "harmony_group_by",
+   "theta",
+   "reduction",
+   "dims",
+   "clustering_mode",
+   "recommended_resolution",
+   "selected_resolution",
+   "k_param",
+   "umap_n_neighbors",
+   "umap_min_dist",
+   "umap_metric",
+   "umap_method",
+   "status",
+   "clusters",
+   "confirmed_resolution",
+   "qc_status"
+  ],
+  "rows": 1
+ },
+ "06-scrna-preprocess-and-cluster/standard_cluster_sizes.tsv": {
+  "columns": [
+   "scenario",
+   "cluster",
+   "cells"
+  ],
+  "rows": 2
+ },
+ "06-scrna-preprocess-and-cluster/standard_clustree_resolution.pdf": {
+  "pages": 1
+ },
+ "06-scrna-preprocess-and-cluster/standard_elbow.pdf": {
+  "pages": 1
+ },
+ "06-scrna-preprocess-and-cluster/standard_resolution_stability.pdf": {
+  "pages": 1
+ },
+ "06-scrna-preprocess-and-cluster/standard_resolution_stability.tsv": {
+  "columns": [
+   "resolution",
+   "n_clusters",
+   "stability_mean",
+   "stability_sd",
+   "stability_conservative",
+   "min_cluster_cells",
+   "max_cluster_fraction",
+   "clusters_lt50",
+   "clusters_lt100",
+   "ari_previous"
+  ],
+  "rows": 2
+ },
+ "06-scrna-preprocess-and-cluster/standard_review_cluster_colors.tsv": {
+  "columns": [
+   "cluster",
+   "color"
+  ],
+  "rows": 2
+ },
+ "06-scrna-preprocess-and-cluster/standard_review_cluster_umap.pdf": {
+  "pages": 1
+ },
+ "06-scrna-preprocess-and-cluster/standard_review_sample_cluster_counts.tsv": {
+  "columns": [
+   "sample",
+   "cluster",
+   "cells",
+   "sample_fraction",
+   "cluster_fraction"
+  ],
+  "rows": 8
+ },
+ "06-scrna-preprocess-and-cluster/standard_review_sample_highlights.pdf": {
+  "pages": 1
+ },
+ "06-scrna-preprocess-and-cluster/standard_sample_cluster_counts.tsv": {
+  "columns": [
+   "scenario",
+   "sample",
+   "cluster",
+   "cells"
+  ],
+  "rows": 8
+ },
+ "06-scrna-preprocess-and-cluster/standard_umap_clusters_by_resolution.pdf": {
+  "pages": 1
+ },
+ "06-scrna-preprocess-and-cluster/standard_umap_diagnostics.pdf": {
+  "pages": 1
+ },
+ "07-scrna-find-cluster-markers/RESULTS.md": {},
+ "07-scrna-find-cluster-markers/cluster_marker_summary.tsv": {
+  "columns": [
+   "cluster",
+   "n_cells",
+   "n_markers"
+  ],
+  "rows": 2
+ },
+ "07-scrna-find-cluster-markers/cluster_markers.tsv": {
+  "columns": [
+   "p_val",
+   "avg_log2FC",
+   "pct.1",
+   "pct.2",
+   "p_val_adj",
+   "cluster",
+   "gene",
+   "rank_within_cluster"
+  ],
+  "rows": 18
+ },
+ "07-scrna-find-cluster-markers/marker_overview_selection.tsv": {
+  "columns": [
+   "p_val",
+   "avg_log2FC",
+   "pct.1",
+   "pct.2",
+   "p_val_adj",
+   "cluster",
+   "gene",
+   "rank_within_cluster",
+   "overview_rank",
+   "row_id"
+  ],
+  "rows": 6
+ },
+ "07-scrna-find-cluster-markers/top_cluster_markers.tsv": {
+  "columns": [
+   "p_val",
+   "avg_log2FC",
+   "pct.1",
+   "pct.2",
+   "p_val_adj",
+   "cluster",
+   "gene",
+   "rank_within_cluster"
+  ],
+  "rows": 18
+ },
+ "07-scrna-find-cluster-markers/top_marker_dotplot.pdf": {
+  "pages": 1
+ },
+ "08-scrna-annotate-cells/RESULTS.md": {},
+ "08-scrna-annotate-cells/annotated_object.qs": {},
+ "08-scrna-annotate-cells/annotated_umap.pdf": {
+  "pages": 1
+ },
+ "08-scrna-annotate-cells/annotation_review.tsv": {
+  "columns": [
+   "cluster",
+   "candidate_broad",
+   "candidate_fine",
+   "candidate_state",
+   "evidence",
+   "conflicts",
+   "sample_bias",
+   "qc_flag",
+   "confidence",
+   "decision",
+   "notes"
+  ],
+  "rows": 2
+ },
+ "08-scrna-annotate-cells/annotation_summary.tsv": {
+  "columns": [
+   "cluster",
+   "annotation_broad",
+   "annotation_fine",
+   "annotation_state",
+   "decision",
+   "confidence",
+   "evidence",
+   "conflicts",
+   "sample_bias",
+   "qc_flag",
+   "n_cells"
+  ],
+  "rows": 2
+ },
+ "08-scrna-annotate-cells/canonical_marker_dotplot.pdf": {
+  "pages": 1
+ },
+ "08-scrna-annotate-cells/cell_annotations.tsv": {
+  "columns": [
+   "cell_id",
+   "cluster",
+   "sample",
+   "condition",
+   "annotation_broad",
+   "annotation_fine",
+   "annotation_state"
+  ],
+  "rows": 80
+ },
+ "08-scrna-annotate-cells/cluster_markers.tsv": {
+  "columns": [
+   "p_val",
+   "avg_log2FC",
+   "pct.1",
+   "pct.2",
+   "p_val_adj",
+   "cluster",
+   "gene",
+   "rank_within_cluster"
+  ],
+  "rows": 18
+ },
+ "08-scrna-annotate-cells/cluster_sample_condition_umap.pdf": {
+  "pages": 1
+ },
+ "08-scrna-annotate-cells/cluster_sample_umap.pdf": {
+  "pages": 1
+ },
+ "08-scrna-annotate-cells/cluster_umap.pdf": {
+  "pages": 1
+ },
+ "08-scrna-annotate-cells/clustered_object.qs": {},
+ "09-scrna-export-subset/RESULTS.md": {},
+ "09-scrna-export-subset/barcodes.tsv": {
+  "columns": [
+   "cell_001"
+  ],
+  "rows": 39
+ },
+ "09-scrna-export-subset/features.tsv": {
+  "columns": [
+   "mt-Nd1"
+  ],
+  "rows": 19
+ },
+ "09-scrna-export-subset/subset_counts.mtx": {},
+ "09-scrna-export-subset/subset_metadata.tsv": {
+  "columns": [
+   "cell_id",
+   "orig.ident",
+   "nCount_RNA",
+   "nFeature_RNA",
+   "sample_label",
+   "condition",
+   "batch_id",
+   "cell_type",
+   "seurat_clusters",
+   "annotation_marker_pred",
+   "percent.mt"
+  ],
+  "rows": 40
+ },
+ "09-scrna-export-subset/subset_summary.tsv": {
+  "columns": [
+   "sample",
+   "selected_label",
+   "Freq"
+  ],
+  "rows": 4
+ },
+ "10-scrna-score-programs/RESULTS.md": {},
+ "10-scrna-score-programs/assay_feature_mapping.tsv": {
+  "columns": [
+   "task",
+   "matrix_signature",
+   "assay_feature"
+  ],
+  "rows": 1
+ },
+ "10-scrna-score-programs/figures/vascular_program_group_heatmap.pdf": {
+  "pages": 1
+ },
+ "10-scrna-score-programs/figures/vascular_program_group_heatmap_focused.pdf": {
+  "pages": 1
+ },
+ "10-scrna-score-programs/figures/vascular_program_umap_activity_page1.pdf": {
+  "pages": 1
+ },
+ "10-scrna-score-programs/score_summary.tsv": {
+  "columns": [
+   "sample_label",
+   "condition",
+   "cell_type",
+   "task",
+   "signature",
+   "mean_score",
+   "n_cells"
+  ],
+  "rows": 8
+ },
+ "10-scrna-score-programs/scores/vascular_program_scores.tsv.gz": {
+  "columns": [
+   "signature",
+   "cell_001",
+   "cell_002",
+   "cell_003",
+   "cell_004",
+   "cell_005",
+   "cell_006",
+   "cell_007",
+   "cell_008",
+   "cell_009",
+   "cell_010",
+   "cell_011",
+   "cell_012",
+   "cell_013",
+   "cell_014",
+   "cell_015",
+   "cell_016",
+   "cell_017",
+   "cell_018",
+   "cell_019",
+   "cell_020",
+   "cell_021",
+   "cell_022",
+   "cell_023",
+   "cell_024",
+   "cell_025",
+   "cell_026",
+   "cell_027",
+   "cell_028",
+   "cell_029",
+   "cell_030",
+   "cell_031",
+   "cell_032",
+   "cell_033",
+   "cell_034",
+   "cell_035",
+   "cell_036",
+   "cell_037",
+   "cell_038",
+   "cell_039",
+   "cell_040",
+   "cell_041",
+   "cell_042",
+   "cell_043",
+   "cell_044",
+   "cell_045",
+   "cell_046",
+   "cell_047",
+   "cell_048",
+   "cell_049",
+   "cell_050",
+   "cell_051",
+   "cell_052",
+   "cell_053",
+   "cell_054",
+   "cell_055",
+   "cell_056",
+   "cell_057",
+   "cell_058",
+   "cell_059",
+   "cell_060",
+   "cell_061",
+   "cell_062",
+   "cell_063",
+   "cell_064",
+   "cell_065",
+   "cell_066",
+   "cell_067",
+   "cell_068",
+   "cell_069",
+   "cell_070",
+   "cell_071",
+   "cell_072",
+   "cell_073",
+   "cell_074",
+   "cell_075",
+   "cell_076",
+   "cell_077",
+   "cell_078",
+   "cell_079",
+   "cell_080"
+  ],
+  "rows": 1
+ },
+ "10-scrna-score-programs/signature_coverage.tsv": {
+  "columns": [
+   "task",
+   "method",
+   "signature",
+   "input_genes",
+   "matched_genes",
+   "coverage_fraction",
+   "status",
+   "missing_genes"
+  ],
+  "rows": 1
+ },
+ "11-scrna-run-differential-analysis/DEG_count_summary.pdf": {
+  "pages": 1
+ },
+ "11-scrna-run-differential-analysis/RESULTS.md": {},
+ "11-scrna-run-differential-analysis/all_comparisons.tsv": {
+  "columns": [
+   "gene",
+   "population",
+   "comparison_id",
+   "numerator",
+   "denominator",
+   "log2FoldChange",
+   "pvalue",
+   "padj",
+   "direction",
+   "significance",
+   "tested",
+   "wald_tested",
+   "multiple_testing_eligible",
+   "test_status",
+   "filter_reason",
+   "method",
+   "inference_level",
+   "baseMean",
+   "lfcSE",
+   "stat",
+   "lfc_shrink_requested",
+   "lfc_shrink_applied",
+   "lfc_shrink_method",
+   "lfc_shrink_status",
+   "inferential_statistics_source",
+   "mean_numerator",
+   "mean_denominator",
+   "n_cells_numerator",
+   "n_cells_denominator",
+   "n_samples_numerator",
+   "n_samples_denominator",
+   "low_replication_warning",
+   "inference_qualification"
+  ],
+  "rows": 20
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/MA_plot.pdf": {
+  "pages": 1
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/RESULTS.md": {},
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/all_genes.tsv": {
+  "columns": [
+   "gene",
+   "population",
+   "comparison_id",
+   "numerator",
+   "denominator",
+   "log2FoldChange",
+   "pvalue",
+   "padj",
+   "direction",
+   "significance",
+   "tested",
+   "wald_tested",
+   "multiple_testing_eligible",
+   "test_status",
+   "filter_reason",
+   "method",
+   "inference_level",
+   "baseMean",
+   "lfcSE",
+   "stat",
+   "lfc_shrink_requested",
+   "lfc_shrink_applied",
+   "lfc_shrink_method",
+   "lfc_shrink_status",
+   "inferential_statistics_source",
+   "mean_numerator",
+   "mean_denominator",
+   "n_cells_numerator",
+   "n_cells_denominator",
+   "n_samples_numerator",
+   "n_samples_denominator",
+   "low_replication_warning",
+   "inference_qualification"
+  ],
+  "rows": 20
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/deseq2_results_audit.json": {},
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/downregulated_genes.tsv": {
+  "columns": [
+   "gene",
+   "population",
+   "comparison_id",
+   "numerator",
+   "denominator",
+   "log2FoldChange",
+   "pvalue",
+   "padj",
+   "direction",
+   "significance",
+   "tested",
+   "wald_tested",
+   "multiple_testing_eligible",
+   "test_status",
+   "filter_reason",
+   "method",
+   "inference_level",
+   "baseMean",
+   "lfcSE",
+   "stat",
+   "lfc_shrink_requested",
+   "lfc_shrink_applied",
+   "lfc_shrink_method",
+   "lfc_shrink_status",
+   "inferential_statistics_source",
+   "mean_numerator",
+   "mean_denominator",
+   "n_cells_numerator",
+   "n_cells_denominator",
+   "n_samples_numerator",
+   "n_samples_denominator",
+   "low_replication_warning",
+   "inference_qualification"
+  ],
+  "rows": 0
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/effect_size_audit.tsv": {
+  "columns": [
+   "requested",
+   "applied",
+   "method",
+   "inferential_statistics_source",
+   "status",
+   "reason",
+   "allow_unshrunk_lfc"
+  ],
+  "rows": 1
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/gene_filter_audit.tsv": {
+  "columns": [
+   "gene",
+   "total_count",
+   "n_samples_expressed",
+   "min_total_count",
+   "min_count_per_sample",
+   "min_samples_expressed",
+   "entered_deseq2",
+   "filter_reason"
+  ],
+  "rows": 20
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/pseudobulk_PCA.pdf": {
+  "pages": 1
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/pseudobulk_data.rds": {},
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/pseudobulk_transform_audit.tsv": {
+  "columns": [
+   "transform",
+   "implementation",
+   "blind",
+   "scope",
+   "changes_inferential_counts"
+  ],
+  "rows": 1
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/replication_audit.tsv": {
+  "columns": [
+   "condition",
+   "n_samples",
+   "low_replication_warning",
+   "interpretation"
+  ],
+  "rows": 2
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/sample_cell_counts.tsv": {
+  "columns": [
+   "sample",
+   "condition",
+   "n_cells",
+   "passes_min_cells"
+  ],
+  "rows": 4
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/sample_design.tsv": {
+  "columns": [
+   "sample",
+   "condition",
+   "sample_label",
+   "condition"
+  ],
+  "rows": 4
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/significant_genes.tsv": {
+  "columns": [
+   "gene",
+   "population",
+   "comparison_id",
+   "numerator",
+   "denominator",
+   "log2FoldChange",
+   "pvalue",
+   "padj",
+   "direction",
+   "significance",
+   "tested",
+   "wald_tested",
+   "multiple_testing_eligible",
+   "test_status",
+   "filter_reason",
+   "method",
+   "inference_level",
+   "baseMean",
+   "lfcSE",
+   "stat",
+   "lfc_shrink_requested",
+   "lfc_shrink_applied",
+   "lfc_shrink_method",
+   "lfc_shrink_status",
+   "inferential_statistics_source",
+   "mean_numerator",
+   "mean_denominator",
+   "n_cells_numerator",
+   "n_cells_denominator",
+   "n_samples_numerator",
+   "n_samples_denominator",
+   "low_replication_warning",
+   "inference_qualification"
+  ],
+  "rows": 2
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/top_DE_heatmap.pdf": {
+  "pages": 1
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/upregulated_genes.tsv": {
+  "columns": [
+   "gene",
+   "population",
+   "comparison_id",
+   "numerator",
+   "denominator",
+   "log2FoldChange",
+   "pvalue",
+   "padj",
+   "direction",
+   "significance",
+   "tested",
+   "wald_tested",
+   "multiple_testing_eligible",
+   "test_status",
+   "filter_reason",
+   "method",
+   "inference_level",
+   "baseMean",
+   "lfcSE",
+   "stat",
+   "lfc_shrink_requested",
+   "lfc_shrink_applied",
+   "lfc_shrink_method",
+   "lfc_shrink_status",
+   "inferential_statistics_source",
+   "mean_numerator",
+   "mean_denominator",
+   "n_cells_numerator",
+   "n_cells_denominator",
+   "n_samples_numerator",
+   "n_samples_denominator",
+   "low_replication_warning",
+   "inference_qualification"
+  ],
+  "rows": 2
+ },
+ "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/volcano.pdf": {
+  "pages": 1
+ },
+ "11-scrna-run-differential-analysis/counts_source_audit.tsv": {
+  "columns": [
+   "assay",
+   "assay_class",
+   "counts_kind",
+   "evidence",
+   "reference_object",
+   "reference_sha256",
+   "n_genes",
+   "n_cells"
+  ],
+  "rows": 1
+ },
+ "11-scrna-run-differential-analysis/design_audit.tsv": {
+  "columns": [
+   "population",
+   "sample",
+   "condition",
+   "n_cells"
+  ],
+  "rows": 4
+ },
+ "11-scrna-run-differential-analysis/significant_all_comparisons.tsv": {
+  "columns": [
+   "gene",
+   "population",
+   "comparison_id",
+   "numerator",
+   "denominator",
+   "log2FoldChange",
+   "pvalue",
+   "padj",
+   "direction",
+   "significance",
+   "tested",
+   "wald_tested",
+   "multiple_testing_eligible",
+   "test_status",
+   "filter_reason",
+   "method",
+   "inference_level",
+   "baseMean",
+   "lfcSE",
+   "stat",
+   "lfc_shrink_requested",
+   "lfc_shrink_applied",
+   "lfc_shrink_method",
+   "lfc_shrink_status",
+   "inferential_statistics_source",
+   "mean_numerator",
+   "mean_denominator",
+   "n_cells_numerator",
+   "n_cells_denominator",
+   "n_samples_numerator",
+   "n_samples_denominator",
+   "low_replication_warning",
+   "inference_qualification"
+  ],
+  "rows": 2
+ },
+ "11-scrna-run-differential-analysis/task_status.tsv": {
+  "columns": [
+   "task_id",
+   "population",
+   "comparison_id",
+   "status",
+   "enrichment_status",
+   "message",
+   "n_genes",
+   "low_replication_warning"
+  ],
+  "rows": 1
+ },
+ "12-scrna-run-pathway-enrichment/RESULTS.md": {},
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/RESULTS.md": {},
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/enrichment/enrichment_status.tsv": {
+  "columns": [
+   "database",
+   "method",
+   "direction",
+   "status",
+   "n_input",
+   "n_terms",
+   "message"
+  ],
+  "rows": 3
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/enrichment/gene_id_mapping.tsv": {
+  "columns": [
+   "SYMBOL",
+   "ENTREZID",
+   "ambiguous_input_id"
+  ],
+  "rows": 8
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/enrichment/gsea_ranked_genes.tsv": {
+  "columns": [
+   "mapped_id",
+   "signed_stat"
+  ],
+  "rows": 8
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/enrichment/ora_go_bp_down_foreground.tsv": {
+  "columns": [
+   "mapped_id"
+  ],
+  "rows": 0
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/enrichment/ora_go_bp_up_foreground.tsv": {
+  "columns": [
+   "mapped_id"
+  ],
+  "rows": 0
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/enrichment/ora_universe_audit.tsv": {
+  "columns": [
+   "universe_mode",
+   "n_input_genes",
+   "n_selected_genes",
+   "n_mapped_genes",
+   "n_mapped_ids",
+   "n_unmapped_genes"
+  ],
+  "rows": 1
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/enrichment/ora_universe_genes.tsv": {
+  "columns": [
+   "gene",
+   "selected_for_ora",
+   "mapped_id",
+   "universe_mode"
+  ],
+  "rows": 20
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/input_column_mapping.tsv": {
+  "columns": [
+   "standard",
+   "source"
+  ],
+  "rows": 6
+ },
+ "12-scrna-run-pathway-enrichment/comparisons/all_cells__stz_vs_control/standardized_input_table.tsv": {
+  "columns": [
+   "gene",
+   "population",
+   "comparison_id",
+   "numerator",
+   "denominator",
+   "log2FoldChange",
+   "pvalue",
+   "padj",
+   "direction",
+   "significance",
+   "tested",
+   "wald_tested",
+   "multiple_testing_eligible",
+   "test_status",
+   "filter_reason",
+   "method",
+   "inference_level",
+   "baseMean",
+   "lfcSE",
+   "stat",
+   "lfc_shrink_requested",
+   "lfc_shrink_applied",
+   "lfc_shrink_method",
+   "lfc_shrink_status",
+   "inferential_statistics_source",
+   "mean_numerator",
+   "mean_denominator",
+   "n_cells_numerator",
+   "n_cells_denominator",
+   "n_samples_numerator",
+   "n_samples_denominator",
+   "low_replication_warning",
+   "inference_qualification"
+  ],
+  "rows": 20
+ },
+ "12-scrna-run-pathway-enrichment/task_status.tsv": {
+  "columns": [
+   "task_id",
+   "population",
+   "comparison_id",
+   "status",
+   "message",
+   "n_genes",
+   "source"
+  ],
+  "rows": 1
+ },
+ "13-scrna-test-cell-abundance/RESULTS.md": {},
+ "13-scrna-test-cell-abundance/all_method_results.tsv": {
+  "columns": [
+   "method",
+   "comparison_id",
+   "feature_type",
+   "estimand",
+   "feature_id",
+   "annotation",
+   "numerator",
+   "denominator",
+   "effect",
+   "effect_scale",
+   "ci_lower",
+   "ci_upper",
+   "p_value",
+   "adjusted_p_value",
+   "posterior_probability",
+   "evidence_type",
+   "credible",
+   "significant",
+   "tested",
+   "reference",
+   "status",
+   "note",
+   "mean_proportion_numerator",
+   "mean_proportion_denominator"
+  ],
+  "rows": 8
+ },
+ "13-scrna-test-cell-abundance/cell_type_eligibility.tsv": {
+  "columns": [
+   "cell_type",
+   "total_cells",
+   "samples_present",
+   "samples_at_min_cells"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/cell_type_proportions_by_condition.pdf": {
+  "pages": 1
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/RESULTS.md": {},
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/dcats/all_results.tsv": {
+  "columns": [
+   "method",
+   "comparison_id",
+   "feature_type",
+   "estimand",
+   "feature_id",
+   "annotation",
+   "numerator",
+   "denominator",
+   "effect",
+   "effect_scale",
+   "ci_lower",
+   "ci_upper",
+   "p_value",
+   "adjusted_p_value",
+   "posterior_probability",
+   "evidence_type",
+   "credible",
+   "significant",
+   "tested",
+   "reference",
+   "status",
+   "note"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/dcats/dcats_results.tsv": {
+  "columns": [
+   "cell_type",
+   "effect",
+   "standard_error",
+   "likelihood_ratio",
+   "p_value",
+   "fdr"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/dcats/effect_summary.pdf": {
+  "pages": 1
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/dcats/significant_results.tsv": {
+  "columns": [
+   "method",
+   "comparison_id",
+   "feature_type",
+   "estimand",
+   "feature_id",
+   "annotation",
+   "numerator",
+   "denominator",
+   "effect",
+   "effect_scale",
+   "ci_lower",
+   "ci_upper",
+   "p_value",
+   "adjusted_p_value",
+   "posterior_probability",
+   "evidence_type",
+   "credible",
+   "significant",
+   "tested",
+   "reference",
+   "status",
+   "note"
+  ],
+  "rows": 2
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/model_design.json": {},
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/model_design.tsv": {
+  "columns": [
+   "sample",
+   "(Intercept)",
+   "contrast_groupnumerator"
+  ],
+  "rows": 8
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/propeller/all_results.tsv": {
+  "columns": [
+   "method",
+   "comparison_id",
+   "feature_type",
+   "estimand",
+   "feature_id",
+   "annotation",
+   "numerator",
+   "denominator",
+   "effect",
+   "effect_scale",
+   "ci_lower",
+   "ci_upper",
+   "p_value",
+   "adjusted_p_value",
+   "posterior_probability",
+   "evidence_type",
+   "credible",
+   "significant",
+   "tested",
+   "reference",
+   "status",
+   "note",
+   "mean_proportion_numerator",
+   "mean_proportion_denominator"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/propeller/effect_summary.pdf": {
+  "pages": 1
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/propeller/propeller_results.tsv": {
+  "columns": [
+   "cell_type",
+   "PropMean.contrast_groupdenominator",
+   "PropMean.contrast_groupnumerator",
+   "PropRatio",
+   "Tstatistic",
+   "P.Value",
+   "FDR"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/comparisons/case_vs_control/propeller/significant_results.tsv": {
+  "columns": [
+   "method",
+   "comparison_id",
+   "feature_type",
+   "estimand",
+   "feature_id",
+   "annotation",
+   "numerator",
+   "denominator",
+   "effect",
+   "effect_scale",
+   "ci_lower",
+   "ci_upper",
+   "p_value",
+   "adjusted_p_value",
+   "posterior_probability",
+   "evidence_type",
+   "credible",
+   "significant",
+   "tested",
+   "reference",
+   "status",
+   "note",
+   "mean_proportion_numerator",
+   "mean_proportion_denominator"
+  ],
+  "rows": 3
+ },
+ "13-scrna-test-cell-abundance/covariate_types.tsv": {
+  "columns": [
+   "covariate",
+   "type",
+   "source_class"
+  ],
+  "rows": 0
+ },
+ "13-scrna-test-cell-abundance/design_audit.tsv": {
+  "columns": [
+   "sample_label",
+   "condition",
+   "n_input_cells",
+   "n_denominator_cells",
+   "denominator_fraction",
+   "passes_min_cells",
+   "min_cells_policy",
+   "denominator_mode",
+   "denominator_description"
+  ],
+  "rows": 8
+ },
+ "13-scrna-test-cell-abundance/method_concordance.tsv": {
+  "columns": [
+   "comparison_id",
+   "cell_type",
+   "n_methods_tested",
+   "n_methods_significant",
+   "significant_methods",
+   "significant_directions",
+   "classification",
+   "note"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/sample_cell_counts.tsv": {
+  "columns": [
+   "cell_type",
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/sample_cell_proportions.tsv": {
+  "columns": [
+   "cell_type",
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "t1",
+   "t2",
+   "t3",
+   "t4"
+  ],
+  "rows": 4
+ },
+ "13-scrna-test-cell-abundance/sample_composition.pdf": {
+  "pages": 1
+ },
+ "13-scrna-test-cell-abundance/sample_proportion_heatmap.pdf": {
+  "pages": 1
+ },
+ "13-scrna-test-cell-abundance/significant_method_results.tsv": {
+  "columns": [
+   "method",
+   "comparison_id",
+   "feature_type",
+   "estimand",
+   "feature_id",
+   "annotation",
+   "numerator",
+   "denominator",
+   "effect",
+   "effect_scale",
+   "ci_lower",
+   "ci_upper",
+   "p_value",
+   "adjusted_p_value",
+   "posterior_probability",
+   "evidence_type",
+   "credible",
+   "significant",
+   "tested",
+   "reference",
+   "status",
+   "note",
+   "mean_proportion_numerator",
+   "mean_proportion_denominator"
+  ],
+  "rows": 5
+ },
+ "13-scrna-test-cell-abundance/task_status.tsv": {
+  "columns": [
+   "comparison_id",
+   "method",
+   "status",
+   "n_results",
+   "n_significant",
+   "message",
+   "duration_seconds"
+  ],
+  "rows": 2
+ },
+ "14-scrna-visualize-cell-composition/RESULTS.md": {},
+ "14-scrna-visualize-cell-composition/composition_audit.tsv": {
+  "columns": [
+   "variable",
+   "label",
+   "kind",
+   "n_samples",
+   "n_categories",
+   "condition_levels",
+   "batch_levels",
+   "denominator_mode",
+   "denominator_description",
+   "batch_diagnostic"
+  ],
+  "rows": 2
+ },
+ "14-scrna-visualize-cell-composition/composition_counts.tsv": {
+  "columns": [
+   "variable",
+   "variable_label",
+   "kind",
+   "sample",
+   "condition",
+   "batch",
+   "parent",
+   "category",
+   "n_cells",
+   "denominator_cells",
+   "proportion"
+  ],
+  "rows": 16
+ },
+ "14-scrna-visualize-cell-composition/composition_counts_cell_type.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_counts_seurat_clusters.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_dotplot_cell_type.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_dotplot_seurat_clusters.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_heatmap_cell_type.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_heatmap_seurat_clusters.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_overview_cell_type.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_overview_seurat_clusters.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/composition_proportions.tsv": {
+  "columns": [
+   "variable",
+   "variable_label",
+   "kind",
+   "sample",
+   "condition",
+   "batch",
+   "parent",
+   "category",
+   "n_cells",
+   "denominator_cells",
+   "proportion"
+  ],
+  "rows": 16
+ },
+ "14-scrna-visualize-cell-composition/embedding_diagnostics_cell_type.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/embedding_diagnostics_seurat_clusters.pdf": {
+  "pages": 1
+ },
+ "14-scrna-visualize-cell-composition/plot_status.tsv": {
+  "columns": [
+   "family",
+   "file",
+   "status",
+   "reason"
+  ],
+  "rows": 10
+ },
+ "14-scrna-visualize-cell-composition/sample_coverage.tsv": {
+  "columns": [
+   "variable",
+   "sample",
+   "condition",
+   "batch",
+   "parent",
+   "denominator_cells",
+   "n_categories_observed",
+   "low_coverage"
+  ],
+  "rows": 8
+ },
+ "15-scrna-visualize-gene/RESULTS.md": {},
+ "15-scrna-visualize-gene/gene_status.tsv": {
+  "columns": [
+   "symbol",
+   "label",
+   "found_in_object",
+   "found_in_de",
+   "found_in_pseudobulk"
+  ],
+  "rows": 3
+ },
+ "15-scrna-visualize-gene/plot_status.tsv": {
+  "columns": [
+   "family",
+   "file",
+   "status",
+   "reason"
+  ],
+  "rows": 7
+ },
+ "15-scrna-visualize-gene/target_gene_cell_expression_summary.tsv": {
+  "columns": [
+   "symbol",
+   "label",
+   "sample",
+   "condition",
+   "population",
+   "n_cells",
+   "mean_expression",
+   "median_expression",
+   "detected_fraction"
+  ],
+  "rows": 24
+ },
+ "15-scrna-visualize-gene/target_gene_dotplot.pdf": {
+  "pages": 1
+ },
+ "15-scrna-visualize-gene/target_gene_featureplots.pdf": {
+  "pages": 1
+ },
+ "15-scrna-visualize-gene/target_gene_sample_expression.pdf": {
+  "pages": 1
+ },
+ "15-scrna-visualize-gene/target_gene_sample_expression.tsv": {
+  "columns": [
+   "symbol",
+   "label",
+   "sample",
+   "condition",
+   "value",
+   "source"
+  ],
+  "rows": 12
+ },
+ "15-scrna-visualize-gene/target_gene_sample_heatmap.pdf": {
+  "pages": 1
+ },
+ "15-scrna-visualize-gene/target_gene_summary.tsv": {
+  "columns": [
+   "symbol",
+   "label",
+   "found_in_object",
+   "found_in_de",
+   "found_in_pseudobulk",
+   "log2_fold_change",
+   "adjusted_p_value"
+  ],
+  "rows": 3
+ },
+ "15-scrna-visualize-gene/target_gene_violinplot.pdf": {
+  "pages": 1
+ },
+ "16-scrna-discover-programs/RESULTS.md": {},
+ "16-scrna-discover-programs/cell_metadata.tsv": {
+  "columns": [
+   "cell_id",
+   "orig.ident",
+   "nCount_RNA",
+   "nFeature_RNA",
+   "sample_label",
+   "condition",
+   "batch_id",
+   "cell_type",
+   "seurat_clusters",
+   "annotation_marker_pred",
+   "percent.mt"
+  ],
+  "rows": 80
+ },
+ "16-scrna-discover-programs/cross_k_usage_correlations.tsv": {
+  "columns": [
+   "k_a",
+   "program_a",
+   "k_b",
+   "program_b",
+   "spearman"
+  ],
+  "rows": 6
+ },
+ "16-scrna-discover-programs/feature_status.tsv": {
+  "columns": [
+   "gene",
+   "n_detected_cells",
+   "detection_fraction",
+   "total_counts",
+   "effective_min_cells",
+   "status"
+  ],
+  "rows": 20
+ },
+ "16-scrna-discover-programs/gene_filter_audit.json": {},
+ "16-scrna-discover-programs/input_audit.json": {},
+ "16-scrna-discover-programs/k_2/program_id_mapping.tsv": {
+  "columns": [
+   "upstream_program",
+   "program"
+  ],
+  "rows": 2
+ },
+ "16-scrna-discover-programs/k_2/program_review.tsv": {
+  "columns": [
+   "program",
+   "candidate_label",
+   "evidence",
+   "sample_consistency",
+   "qc_confounding",
+   "decision"
+  ],
+  "rows": 2
+ },
+ "16-scrna-discover-programs/k_2/programs.clustering.k_2.dt_2.pdf": {
+  "pages": 1
+ },
+ "16-scrna-discover-programs/k_2/programs.gmt": {},
+ "16-scrna-discover-programs/k_2/spectra_scores.tsv": {
+  "columns": [
+   "gene",
+   "cnmf2_1",
+   "cnmf2_2"
+  ],
+  "rows": 20
+ },
+ "16-scrna-discover-programs/k_2/spectra_tpm.tsv": {
+  "columns": [
+   "gene",
+   "cnmf2_1",
+   "cnmf2_2"
+  ],
+  "rows": 20
+ },
+ "16-scrna-discover-programs/k_2/top_gene_detection_summary.tsv": {
+  "columns": [
+   "program",
+   "top_genes",
+   "low_detection_genes",
+   "warning_min_cells"
+  ],
+  "rows": 2
+ },
+ "16-scrna-discover-programs/k_2/top_genes.tsv": {
+  "columns": [
+   "program",
+   "rank",
+   "gene",
+   "score",
+   "tpm_weight",
+   "positive_score",
+   "n_detected_cells",
+   "detection_fraction",
+   "total_counts",
+   "low_detection"
+  ],
+  "rows": 10
+ },
+ "16-scrna-discover-programs/k_2/top_genes_by_tpm.tsv": {
+  "columns": [
+   "program",
+   "rank",
+   "gene",
+   "tpm_weight",
+   "score",
+   "n_detected_cells",
+   "detection_fraction",
+   "total_counts",
+   "low_detection"
+  ],
+  "rows": 10
+ },
+ "16-scrna-discover-programs/k_2/usage.tsv": {
+  "columns": [
+   "cell_id",
+   "cnmf2_1",
+   "cnmf2_2"
+  ],
+  "rows": 80
+ },
+ "16-scrna-discover-programs/k_2/usage_embedding.pdf": {
+  "pages": 1
+ },
+ "16-scrna-discover-programs/k_2/usage_raw.tsv": {
+  "columns": [
+   "cell_id",
+   "cnmf2_1",
+   "cnmf2_2"
+  ],
+  "rows": 80
+ },
+ "16-scrna-discover-programs/k_2/usage_sample_heatmap.pdf": {
+  "pages": 1
+ },
+ "16-scrna-discover-programs/k_2/usage_summary_by_sample.tsv": {
+  "columns": [
+   "sample_label",
+   "condition",
+   "cell_type",
+   "batch_id",
+   "cnmf2_1",
+   "cnmf2_2",
+   "n_cells"
+  ],
+  "rows": 8
+ },
+ "16-scrna-discover-programs/k_3/program_id_mapping.tsv": {
+  "columns": [
+   "upstream_program",
+   "program"
+  ],
+  "rows": 3
+ },
+ "16-scrna-discover-programs/k_3/program_review.tsv": {
+  "columns": [
+   "program",
+   "candidate_label",
+   "evidence",
+   "sample_consistency",
+   "qc_confounding",
+   "decision"
+  ],
+  "rows": 3
+ },
+ "16-scrna-discover-programs/k_3/programs.clustering.k_3.dt_2.pdf": {
+  "pages": 1
+ },
+ "16-scrna-discover-programs/k_3/programs.gmt": {},
+ "16-scrna-discover-programs/k_3/spectra_scores.tsv": {
+  "columns": [
+   "gene",
+   "cnmf3_1",
+   "cnmf3_2",
+   "cnmf3_3"
+  ],
+  "rows": 20
+ },
+ "16-scrna-discover-programs/k_3/spectra_tpm.tsv": {
+  "columns": [
+   "gene",
+   "cnmf3_1",
+   "cnmf3_2",
+   "cnmf3_3"
+  ],
+  "rows": 20
+ },
+ "16-scrna-discover-programs/k_3/top_gene_detection_summary.tsv": {
+  "columns": [
+   "program",
+   "top_genes",
+   "low_detection_genes",
+   "warning_min_cells"
+  ],
+  "rows": 3
+ },
+ "16-scrna-discover-programs/k_3/top_genes.tsv": {
+  "columns": [
+   "program",
+   "rank",
+   "gene",
+   "score",
+   "tpm_weight",
+   "positive_score",
+   "n_detected_cells",
+   "detection_fraction",
+   "total_counts",
+   "low_detection"
+  ],
+  "rows": 15
+ },
+ "16-scrna-discover-programs/k_3/top_genes_by_tpm.tsv": {
+  "columns": [
+   "program",
+   "rank",
+   "gene",
+   "tpm_weight",
+   "score",
+   "n_detected_cells",
+   "detection_fraction",
+   "total_counts",
+   "low_detection"
+  ],
+  "rows": 15
+ },
+ "16-scrna-discover-programs/k_3/usage.tsv": {
+  "columns": [
+   "cell_id",
+   "cnmf3_1",
+   "cnmf3_2",
+   "cnmf3_3"
+  ],
+  "rows": 80
+ },
+ "16-scrna-discover-programs/k_3/usage_embedding.pdf": {
+  "pages": 2
+ },
+ "16-scrna-discover-programs/k_3/usage_raw.tsv": {
+  "columns": [
+   "cell_id",
+   "cnmf3_1",
+   "cnmf3_2",
+   "cnmf3_3"
+  ],
+  "rows": 80
+ },
+ "16-scrna-discover-programs/k_3/usage_sample_heatmap.pdf": {
+  "pages": 2
+ },
+ "16-scrna-discover-programs/k_3/usage_summary_by_sample.tsv": {
+  "columns": [
+   "sample_label",
+   "condition",
+   "cell_type",
+   "batch_id",
+   "cnmf3_1",
+   "cnmf3_2",
+   "cnmf3_3",
+   "n_cells"
+  ],
+  "rows": 8
+ },
+ "16-scrna-discover-programs/k_selection.pdf": {
+  "pages": 1
+ },
+ "16-scrna-discover-programs/k_selection_stats.tsv": {
+  "columns": [
+   "k",
+   "local_density_threshold",
+   "silhouette",
+   "prediction_error",
+   "density_filter_applied"
+  ],
+  "rows": 2
+ },
+ "16-scrna-discover-programs/task_status.tsv": {
+  "columns": [
+   "k",
+   "status",
+   "reason",
+   "density_threshold",
+   "local_neighborhood_size",
+   "selection_reason"
+  ],
+  "rows": 2
+ },
+ "17-scrna-infer-grn/RESULTS.md": {},
+ "17-scrna-infer-grn/adjacencies.tsv": {
+  "columns": [
+   "TF",
+   "target",
+   "importance"
+  ],
+  "rows": 76
+ },
+ "17-scrna-infer-grn/cell_membership.tsv": {
+  "columns": [
+   "cell_id",
+   "inference_id",
+   "orig.ident",
+   "nCount_RNA",
+   "nFeature_RNA",
+   "sample_label",
+   "condition",
+   "batch_id",
+   "cell_type",
+   "seurat_clusters",
+   "annotation_marker_pred",
+   "percent.mt"
+  ],
+  "rows": 80
+ },
+ "17-scrna-infer-grn/cell_metadata.tsv": {
+  "columns": [
+   "cell_id",
+   "orig.ident",
+   "nCount_RNA",
+   "nFeature_RNA",
+   "sample_label",
+   "condition",
+   "batch_id",
+   "cell_type",
+   "seurat_clusters",
+   "annotation_marker_pred",
+   "percent.mt"
+  ],
+  "rows": 80
+ },
+ "17-scrna-infer-grn/database_coverage.tsv": {
+  "columns": [
+   "database",
+   "database_genes",
+   "inference_genes",
+   "matched_genes",
+   "coverage_fraction"
+  ],
+  "rows": 1
+ },
+ "17-scrna-infer-grn/feature_status.tsv": {
+  "columns": [
+   "gene",
+   "inference_status"
+  ],
+  "rows": 20
+ },
+ "17-scrna-infer-grn/handoff.json": {},
+ "17-scrna-infer-grn/inference_unit_audit.tsv": {
+  "columns": [
+   "inference_id",
+   "n_cells",
+   "sample_label_purity",
+   "cell_type_purity",
+   "condition_purity",
+   "batch_id_purity"
+  ],
+  "rows": 8
+ },
+ "17-scrna-infer-grn/inference_unit_sizes.pdf": {
+  "pages": 1
+ },
+ "17-scrna-infer-grn/input_audit.json": {},
+ "17-scrna-infer-grn/motif_enrichment.tsv": {
+  "columns": [
+   "",
+   "",
+   "Enrichment",
+   "Enrichment",
+   "Enrichment",
+   "Enrichment",
+   "Enrichment",
+   "Enrichment",
+   "Enrichment",
+   "Enrichment"
+  ],
+  "rows": 510
+ },
+ "17-scrna-infer-grn/motif_row_status.tsv": {
+  "columns": [
+   "TF",
+   "MotifID",
+   "n_targets",
+   "status"
+  ],
+  "rows": 508
+ },
+ "17-scrna-infer-grn/regulon_activity.rds": {},
+ "17-scrna-infer-grn/regulon_activity.tsv": {
+  "columns": [
+   "cell_id",
+   "Col1a1(+)",
+   "Dcn(+)",
+   "Kdr(+)",
+   "Pecam1(+)"
+  ],
+  "rows": 80
+ },
+ "17-scrna-infer-grn/regulon_activity_by_sample.tsv": {
+  "columns": [
+   "sample_label",
+   "cell_type",
+   "condition",
+   "batch_id",
+   "Col1a1(+)",
+   "Dcn(+)",
+   "Kdr(+)",
+   "Pecam1(+)",
+   "n_cells"
+  ],
+  "rows": 8
+ },
+ "17-scrna-infer-grn/regulon_list.rds": {},
+ "17-scrna-infer-grn/regulon_summary.tsv": {
+  "columns": [
+   "regulon",
+   "tf",
+   "n_targets",
+   "matched_targets",
+   "status",
+   "context"
+  ],
+  "rows": 4
+ },
+ "17-scrna-infer-grn/regulon_targets.tsv": {
+  "columns": [
+   "regulon",
+   "tf",
+   "target",
+   "weight"
+  ],
+  "rows": 41
+ },
+ "17-scrna-infer-grn/regulons.gmt": {},
+ "17-scrna-infer-grn/task_status.tsv": {
+  "columns": [
+   "stage",
+   "status",
+   "reason"
+  ],
+  "rows": 4
+ },
+ "17-scrna-infer-grn/tf_coverage.tsv": {
+  "columns": [
+   "tf",
+   "in_inference"
+  ],
+  "rows": 4
+ },
+ "18-scrna-prioritize-perturbation/RESULTS.md": {},
+ "18-scrna-prioritize-perturbation/auc_ranking.pdf": {
+  "pages": 1
+ },
+ "18-scrna-prioritize-perturbation/auc_ranking.tsv": {
+  "columns": [
+   "rank",
+   "cell_type",
+   "auc",
+   "cv_unit",
+   "interpretation",
+   "n_cells"
+  ],
+  "rows": 2
+ },
+ "18-scrna-prioritize-perturbation/cell_inclusion.tsv": {
+  "columns": [
+   "cell_id",
+   "included_in_contrast"
+  ],
+  "rows": 328
+ },
+ "18-scrna-prioritize-perturbation/cell_type_eligibility.tsv": {
+  "columns": [
+   "cell_type",
+   "condition_0_label",
+   "condition_0_cells",
+   "condition_0_replicates",
+   "condition_1_label",
+   "condition_1_cells",
+   "condition_1_replicates",
+   "eligible",
+   "reason"
+  ],
+  "rows": 3
+ },
+ "18-scrna-prioritize-perturbation/feature_importance.tsv": {
+  "columns": [
+   "genes",
+   "feature_importances",
+   "subsample_idx",
+   "fold",
+   "cell_type"
+  ],
+  "rows": 1314
+ },
+ "18-scrna-prioritize-perturbation/feature_status.tsv": {
+  "columns": [
+   "gene",
+   "n_detected_cells",
+   "status"
+  ],
+  "rows": 300
+ },
+ "18-scrna-prioritize-perturbation/fold_auc.tsv": {
+  "columns": [
+   "idx",
+   "augur_score",
+   "folds",
+   "cell_type"
+  ],
+  "rows": 18
+ },
+ "18-scrna-prioritize-perturbation/interpretation.json": {},
+ "18-scrna-prioritize-perturbation/interpretation_audit.tsv": {
+  "columns": [
+   "family",
+   "status",
+   "reason"
+  ],
+  "rows": 2
+ },
+ "18-scrna-prioritize-perturbation/model_design.tsv": {
+  "columns": [
+   "sample",
+   "intercept",
+   "condition",
+   "batch_b2"
+  ],
+  "rows": 4
+ },
+ "18-scrna-prioritize-perturbation/sample_cell_type_qc.tsv": {
+  "columns": [
+   "sample",
+   "condition",
+   "cell_type",
+   "n_cells",
+   "mean_umi",
+   "mean_detected_genes"
+  ],
+  "rows": 12
+ },
+ "18-scrna-prioritize-perturbation/sample_design.tsv": {
+  "columns": [
+   "sample",
+   "condition",
+   "batch"
+  ],
+  "rows": 4
+ },
+ "18-scrna-prioritize-perturbation/subsample_auc.pdf": {
+  "pages": 1
+ },
+ "18-scrna-prioritize-perturbation/subsample_auc.tsv": {
+  "columns": [
+   "cell_type",
+   "idx",
+   "auc"
+  ],
+  "rows": 6
+ },
+ "18-scrna-prioritize-perturbation/task_status.tsv": {
+  "columns": [
+   "cell_type",
+   "status",
+   "reason"
+  ],
+  "rows": 3
+ }
+}

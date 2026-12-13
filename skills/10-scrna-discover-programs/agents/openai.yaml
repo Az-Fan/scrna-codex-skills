@@ -1,0 +1,4 @@
+interface:
+  display_name: "10 Discover programs"
+  short_description: "Discover programs for scRNA-seq"
+  default_prompt: "Use $10-scrna-discover-programs for this single-cell task and respect the requested review depth."

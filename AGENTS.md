@@ -8,7 +8,8 @@
 - Do not edit installed skills or build directories as independent source copies. Reconcile deliberate development branches through Git before distributing their outputs.
 - Make source changes in the verified working tree. Build installed skills and `.skill` packages from that working tree through the repository scripts; never edit generated or installed copies as source.
 - Before changing files, check the working tree, branch, remote, and upstream divergence. Preserve unrelated changes.
-- After changing files, run the relevant checks and end-to-end tests, commit the verified source, push the commit to GitHub, then verify the remote branch resolves to the same commit.
+- For drafts, test the changed behavior locally. For executor changes, run the affected end-to-end paths. Before distribution, verify all affected entry points against the output baseline.
+- Commit and publish within the user-authorized scope. After a push, verify the remote branch matches the local commit. Keep the full release checks below.
 - Create a release tag only from a clean, verified commit. Push the tag and verify the GitHub tag resolves to the exact same commit. Never move or overwrite an existing release tag.
 - Install and update other computers from a fixed GitHub release tag when reproducibility matters. Use the default branch only when intentionally testing unreleased development.
 - If the checkout and intended distribution remote differ unexpectedly, stop publishing or installing, diagnose the divergence, and reconcile it before continuing.

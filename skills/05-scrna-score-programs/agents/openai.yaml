@@ -1,0 +1,4 @@
+interface:
+  display_name: "05 Score programs"
+  short_description: "Score programs for scRNA-seq"
+  default_prompt: "Use $05-scrna-score-programs for this single-cell task and respect the requested review depth."

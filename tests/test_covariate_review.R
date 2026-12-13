@@ -1,4 +1,4 @@
-source("skills/06-scrna-preprocess-and-cluster/scripts/assess_covariates.R")
+source("modules/06-scrna-preprocess-and-cluster/scripts/assess_covariates.R")
 meta <- data.frame(animal=c(rep("a",5),"b"), pop="one", row.names=letters[1:6])
 pc <- cbind(1:6,6:1)
 rownames(pc) <- rownames(meta)

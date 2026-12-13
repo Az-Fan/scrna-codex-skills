@@ -1,0 +1,4 @@
+{
+  "benchmark": "05-scrna-benchmark-integration",
+  "cluster": "06-scrna-preprocess-and-cluster"
+}

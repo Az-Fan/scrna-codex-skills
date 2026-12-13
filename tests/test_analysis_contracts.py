@@ -12,7 +12,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INTEGRATION = ROOT / "skills/05-scrna-benchmark-integration/scripts/integration_python.py"
+INTEGRATION = ROOT / "modules/05-scrna-benchmark-integration/scripts/integration_python.py"
 SPEC = importlib.util.spec_from_file_location("integration_python", INTEGRATION)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -121,7 +121,7 @@ class ExecutorAuditTests(unittest.TestCase):
                 "analysis": {"counts_source": {"kind": "raw_umi"}},
                 "executor": {"argv": [sys.executable, "-c", "import json,sys; from pathlib import Path; p=Path(sys.argv[1]); p.write_text(json.dumps({'exit_status':0,'skill':'11-scrna-run-differential-analysis'})); sys.exit(3)", str(output / "_provenance/run_manifest.json")]}}
             config_path = root / "config.json"; config_path.write_text(json.dumps(config))
-            done = subprocess.run([sys.executable, str(ROOT / "skills/11-scrna-run-differential-analysis/scripts/run.py"), "--config", str(config_path), "--execute"], capture_output=True, text=True)
+            done = subprocess.run([sys.executable, str(ROOT / "modules/11-scrna-run-differential-analysis/scripts/run.py"), "--config", str(config_path), "--execute"], capture_output=True, text=True)
             self.assertEqual(done.returncode, 3, done.stdout + done.stderr)
             manifest = json.loads((output / "_provenance/run_manifest.json").read_text())
             self.assertEqual(manifest["exit_status"], 3)

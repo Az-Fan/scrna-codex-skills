@@ -1,0 +1,5 @@
+{
+  "calculate": "02-scrna-calculate-qc-metrics",
+  "review": "03-scrna-review-qc",
+  "filter": "04-scrna-apply-qc-filter"
+}

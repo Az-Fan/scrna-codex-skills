@@ -30,7 +30,7 @@ qs::qsave(obj,file.path(stage,"annotated_object.qs"))
 write.table(data.frame(cell_id=colnames(obj),cluster=obj$cl,type=obj$type),
             file.path(stage,"cell_annotations.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
 run <- function(mode) system2(file.path(R.home("bin"),"Rscript"),
-   c("skills/08-scrna-annotate-cells/scripts/review_object.R",cfg,mode))
+   c("modules/08-scrna-annotate-cells/scripts/review_object.R",cfg,mode))
 original <- hash(target)
 stopifnot(run("clean")==0,!file.exists(target),run("restore")==0,hash(target)==original)
 writeLines("changed",decision)

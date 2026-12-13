@@ -35,7 +35,7 @@ def main():
     repo = Path(__file__).resolve().parents[1]
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    rows = callsites(repo / "toolkit") + callsites(repo / "skills")
+    rows = callsites(repo / "toolkit") + callsites(repo / "skills") + callsites(repo / "modules")
     write_tsv(out / "skill_plot_calls.tsv", rows, ["source", "line", "code"])
     project_rows = callsites(args.project / "scripts")
     write_tsv(out / "project_plot_calls.tsv", project_rows, ["source", "line", "code"])

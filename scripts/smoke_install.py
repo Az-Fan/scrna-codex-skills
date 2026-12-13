@@ -2,7 +2,7 @@
 """Build and smoke-test isolated copies of all released skills."""
 import argparse, py_compile, subprocess, sys, tempfile
 from pathlib import Path
-from install_skills import SKILLS, build_skill
+from install_skills import ENTRIES, SKILLS, build_skill
 
 def check(command):
     result=subprocess.run(command,text=True,capture_output=True)
@@ -18,7 +18,14 @@ def main():
             for path in installed.rglob("*.py"): py_compile.compile(str(path),doraise=True)
             check([sys.executable,str(installed/"scripts"/"run.py"),"--help"])
             check([sys.executable,str(installed/"scripts"/"check_dependencies.py"),"--help"])
-            tmux_runner=installed/"scripts"/"run_in_tmux.py"
-            if tmux_runner.is_file(): check([sys.executable,str(tmux_runner),"--help"])
+            for stage, module in ENTRIES[name].items():
+                if module == name:
+                    continue
+                child = installed / "modules" / module
+                for script in ("run.py", "check_dependencies.py"):
+                    check([sys.executable, installed / "scripts" / script, "--stage", stage, "--help"])
+                tmux_runner = child / "scripts/run_in_tmux.py"
+                if tmux_runner.is_file():
+                    check([sys.executable, tmux_runner, "--help"])
             print(f"PASS {name}")
 if __name__=="__main__": main()

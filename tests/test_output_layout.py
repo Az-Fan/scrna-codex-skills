@@ -74,7 +74,7 @@ class OutputLayoutTests(unittest.TestCase):
                     "input": {"object": str(root / "input.rds")},
                     "metadata": {"sample": "sample"}, "output_dir": str(output),
                 }))
-                spec = importlib.util.spec_from_file_location("qc_runner", ROOT / "skills" / skill / "scripts/run.py")
+                spec = importlib.util.spec_from_file_location("qc_runner", ROOT / "modules" / skill / "scripts/run.py")
                 module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(module)
                 # Python deliberately cannot execute a pixi command. No R/data processing occurs.

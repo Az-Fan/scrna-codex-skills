@@ -1,6 +1,6 @@
 # Fixed figure catalog — baseline inventory and rollout
 
-Rollout: skills 06/07/08 and 11/12 now use `paper_v1`, default PDF, with fixed pagination where a figure can grow. PDF filenames below identify retained families and the default extension. Skill 08 additionally supports explicitly configured target-gene FeaturePlots. Skill 03 now uses compact sample/cluster/UMAP overview pages with an explicit PNG alternative and retains established diagnostics in qc_supplement.pdf. Other families retain their existing renderer pending the next rollout. See figure-style.md in the updated skills for their implemented contract.
+Rollout: modules 06/07/08 and 11/12 now use `paper_v1`, default PDF, with fixed pagination where a figure can grow. PDF filenames below identify retained families and the default extension. module 08 additionally supports explicitly configured target-gene FeaturePlots. module 03 now uses compact sample/cluster/UMAP overview pages with an explicit PNG alternative and retains established diagnostics in qc_supplement.pdf. Other families retain their existing renderer pending the next rollout. See figure-style.md in the updated skills for their implemented contract.
 
 This catalog records existing plot families before visual redesign. A family may produce multiple files or pages by sample, scenario, comparison, database, or metric. All listed families are retained. Conditions below describe current behavior, not permission to run additional analyses. No-figure stages are intentional.
 

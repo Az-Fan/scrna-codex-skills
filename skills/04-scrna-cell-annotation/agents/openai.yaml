@@ -1,0 +1,4 @@
+interface:
+  display_name: "04 Annotate cells and export subsets"
+  short_description: "Annotate cells and export subsets for scRNA-seq"
+  default_prompt: "Use $04-scrna-cell-annotation for this single-cell task and respect the requested review depth."

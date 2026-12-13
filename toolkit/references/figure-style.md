@@ -1,6 +1,6 @@
 # Fixed paper style v1
 
-Implemented in skills 06, 07, 08, 11 and 12. Other families in figure-catalog.md remain inventoried, pending rollout; do not claim the entire suite has been restyled.
+Implemented in modules 06, 07, 08, 11 and 12. Other families in figure-catalog.md remain inventoried, pending rollout; do not claim the entire suite has been restyled.
 
 - Default output is PDF. `output.figure_format` selects exactly one of `pdf` or `png`; `both` and format lists are rejected. See [figure-output.md](figure-output.md).
 - Use the bundled `figure_style.R` helpers, not a newly selected template on each run. The theme uses sans-serif text, 11-point base typography, quiet axis lines, fixed sizing rules, and explicit legends.

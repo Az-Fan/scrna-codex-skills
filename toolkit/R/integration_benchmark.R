@@ -137,7 +137,7 @@ if (python_methods || requested_metrics || requested_plots) {
   if (!nzchar(Sys.which(prefix[[1]])) && !file.exists(prefix[[1]])) stop("Configured integration Python is missing: ", prefix[[1]])
   py_candidates <- c(
     file.path(dirname(script_file), "integration_python.py"),
-    file.path(dirname(script_file), "..", "..", "skills", "05-scrna-benchmark-integration", "scripts", "integration_python.py")
+    file.path(dirname(script_file), "..", "..", "modules", "05-scrna-benchmark-integration", "scripts", "integration_python.py")
   )
   py_script <- normalizePath(py_candidates[file.exists(py_candidates)][[1]], mustWork = TRUE)
   command <- prefix[[1]]; py_args <- c(prefix[-1], py_script, "--config", config_path, "--exchange", normalizePath(exchange, mustWork = TRUE))

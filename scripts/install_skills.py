@@ -13,13 +13,20 @@ MANIFEST = REPO / "release" / "runtime-manifest.json"
 def load_manifest():
     return json.loads(MANIFEST.read_text(encoding="utf-8"))["skills"]
 
-SKILLS = tuple(load_manifest())
+ENTRIES = load_manifest()
+SKILLS = tuple(ENTRIES)
+MODULES = json.loads(MANIFEST.read_text())["modules"]
+ALIASES = {old: Path(new) / "modules" / old
+           for new, stages in ENTRIES.items() for old in stages.values() if old != new}
 LEGACY_SKILLS = {"03.1-scrna-apply-qc-filter": "04-scrna-apply-qc-filter"}
 
-def build_skill(name, destination):
-    spec = load_manifest()[name]
-    source = REPO / "skills" / name
-    shutil.copytree(source, destination, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"))
+def build_module(name, destination):
+    spec = MODULES[name]
+    source = REPO / ("skills" if name in ENTRIES else "modules") / name
+    ignore = ["__pycache__", "*.pyc", "*.pyo"]
+    if name not in ENTRIES:
+        ignore.append("agents")
+    shutil.copytree(source, destination, ignore=shutil.ignore_patterns(*ignore))
     scripts = destination / "scripts"
     scripts.mkdir(exist_ok=True)
     for filename in spec.get("python", []):
@@ -31,12 +38,26 @@ def build_skill(name, destination):
     for filename in spec.get("references", []):
         shutil.copy2(REPO / "toolkit" / "references" / filename, references / filename)
 
+def build_skill(name, destination):
+    if name in MODULES:
+        return build_module(name, destination)
+    shutil.copytree(REPO / "skills" / name, destination,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"))
+    guide = destination / "SKILL.md"
+    guide.write_text(guide.read_text(encoding="utf-8").replace("](../../modules/", "](modules/"), encoding="utf-8")
+    shutil.copy2(REPO / "toolkit/python/dispatch.py", destination / "scripts")
+    for module in ENTRIES[name].values():
+        build_module(module, destination / "modules" / module)
+
+
 def install_skills(target, force=False):
     target = Path(target).expanduser().resolve()
-    if target == REPO or target == REPO / "skills" or REPO / "skills" in target.parents:
+    if target == REPO or any(target == REPO / key or REPO / key in target.parents for key in ("skills", "modules")):
         raise SystemExit("Refusing to install generated runtimes into canonical skills source")
     target.mkdir(parents=True, exist_ok=True)
-    existing = [name for name in SKILLS if (target / name).exists()]
+    aliases = {key: val for key, val in ALIASES.items() if val.parts[0] in SKILLS}
+    publish = [*SKILLS, *aliases]
+    existing = [name for name in publish if (target / name).exists() or (target / name).is_symlink()]
     if existing and not force:
         raise SystemExit(f"Already exists: {target / existing[0]}; rerun with --force to replace")
     legacy = [name for name in LEGACY_SKILLS if (target / name).exists()]
@@ -48,6 +69,12 @@ def install_skills(target, force=False):
         staged = Path(temporary)
         for name in SKILLS:
             build_skill(name, staged / name)
+        for old, relative in aliases.items():
+            # Only CLI paths, with no extra SKILL.md or second copy of the runtime.
+            compat = staged / old
+            compat.mkdir()
+            for key in ("scripts", "references"):
+                (compat / key).symlink_to(Path("..") / relative / key, target_is_directory=True)
         if existing or legacy:
             backup_root = target.parent / ("." + target.name + "-backups")
             backup_root.mkdir(exist_ok=True)
@@ -56,7 +83,7 @@ def install_skills(target, force=False):
             for name in existing + legacy:
                 (target / name).rename(backup / name)
                 moved.append(name)
-            for name in SKILLS:
+            for name in publish:
                 (staged / name).rename(target / name)
                 published.append(name)
         except BaseException:

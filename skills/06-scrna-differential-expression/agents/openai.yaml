@@ -1,0 +1,4 @@
+interface:
+  display_name: "06 Differential expression"
+  short_description: "Differential expression for scRNA-seq"
+  default_prompt: "Use $06-scrna-differential-expression for this single-cell task and respect the requested review depth."

@@ -32,7 +32,14 @@ if (!inherits(obj, "Seurat")) stop("Input is not a Seurat object")
 if (!assay %in% names(obj@assays)) stop("Assay not found: ", assay)
 assert_metadata(obj, c(sample_col, condition_col %||% character()))
 
+binding <- cfg_get(config, "approval.decision_sha256")
+check_binding <- function() {
+  if (!is.null(binding) && !identical(binding, .scrna_sha256(decision_path)))
+    stop("approval.decision_sha256 differs from the reviewed QC table")
+}
+check_binding()
 decisions <- utils::read.delim(decision_path, check.names = FALSE, stringsAsFactors = FALSE)
+check_binding()
 required <- unique(c(cell_id_col, include_cols, exclude_cols, reason_col %||% character(), carry_cols))
 missing <- setdiff(required, names(decisions))
 if (length(missing)) stop("Decision table is missing columns: ", paste(missing, collapse = ", "))

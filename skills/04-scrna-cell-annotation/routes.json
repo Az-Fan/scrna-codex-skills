@@ -1,0 +1,5 @@
+{
+  "markers": "07-scrna-find-cluster-markers",
+  "annotate": "08-scrna-annotate-cells",
+  "subset": "09-scrna-export-subset"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "02 Quality control"
+  short_description: "Quality control for scRNA-seq"
+  default_prompt: "Use $02-scrna-quality-control for this single-cell task and respect the requested review depth."

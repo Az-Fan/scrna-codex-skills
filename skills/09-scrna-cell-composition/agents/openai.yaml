@@ -1,0 +1,4 @@
+interface:
+  display_name: "09 Cell composition and abundance"
+  short_description: "Cell composition and abundance for scRNA-seq"
+  default_prompt: "Use $09-scrna-cell-composition for this single-cell task and respect the requested review depth."

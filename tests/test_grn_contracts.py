@@ -23,7 +23,7 @@ class GRNContracts(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.config = json.loads((ROOT / "skills/17-scrna-infer-grn/references/config.example.json").read_text())
+        self.config = json.loads((ROOT / "modules/17-scrna-infer-grn/references/config.example.json").read_text())
         for field in ["object"]:
             p = self.root / field; p.write_text("fixture")
             self.config["input"][field] = str(p)

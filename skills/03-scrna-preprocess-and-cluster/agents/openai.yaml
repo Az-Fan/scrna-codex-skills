@@ -1,0 +1,4 @@
+interface:
+  display_name: "03 Preprocess and cluster"
+  short_description: "Preprocess and cluster for scRNA-seq"
+  default_prompt: "Use $03-scrna-preprocess-and-cluster for this single-cell task and respect the requested review depth."

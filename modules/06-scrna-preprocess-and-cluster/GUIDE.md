@@ -1,0 +1,77 @@
+# Preprocess and Cluster scRNA-seq
+
+Use the existing project environment. Never install, create, or update an environment.
+
+## Review an existing UMAP
+
+For a plotting-only request, use [references/umap-review.md](references/umap-review.md) and the bundled `scripts/review_umap.R`. Reuse the declared embedding and cluster column; do not run preprocessing or request a preprocessing workflow choice for this branch. The workflow-selection and resolution gates below apply to preprocessing/clustering; plotting-only review needs the object, sample/cluster fields, reduction and output directory. After fixed-resolution clustering or guided resolution confirmation, the main executor also writes the labelled cluster review, sample highlights, exported colours and complete sample×cluster counts with fractions. These plots describe sample representation, not evidence that batch effects are absent.
+
+## Required inputs
+
+Obtain the Seurat RDS/QS object, assay, sample field, QC status, and explicit output directory. Require `input.qc_status: filtered | unfiltered`; unfiltered input also requires `input.allow_unfiltered: true` and remains explicitly exploratory.
+
+## Diagnose before recommending a workflow
+
+Honor explicit choices, including requested stepwise review. For an undecided user, inspect the object and existing results first. Read [decision guide](references/decision-guide.md). Give one recommendation, its supporting measurements, the strongest counterargument and the next check. Do not force a blind menu choice. When the user delegates selection, start with the uncorrected baseline. Use the standard runner for execution. For diagnostic advice alone use existing artifacts and report gaps.
+
+Offer standard, cycle regression, selected numeric covariate regression, Harmony with a verified technical field, or combinations as supported by the evidence. Compare two to four scenarios when requested or when the user delegates comparison. Clearly name each proposed variable and scenario before running. Reuse a compatible baseline. Preserve the five numbered legacy choices when explicitly requested (standard, cycle, Harmony, regression plus Harmony, comparison).
+
+Use the requested mode, otherwise default to guided review:
+
+- **1. Guided**: present one consolidated parameter sheet, reuse or obtain one confirmation, then run the scan with `clustering.selection: review`. Show the generated resolution UMAP grid, clustree, and stability recommendation, and stop. After the user confirms a resolution, run `workflow.action: finalize_resolution` against the scan object.
+- **2. Batch**: collect all parameters once and run through with fixed resolution or `clustering.selection: recommended` when the user explicitly authorizes automatic use of the stability recommendation.
+
+Accept `1` as Guided and `2` as Batch when numbered choices were shown. Do not ask the user to restate an already unambiguous selection.
+
+Do not describe the stability recommendation as a biologically optimal resolution. Keep `recommended_resolution` and `confirmed_resolution` distinct.
+
+### Guided confirmation contract
+
+Guided uses one sheet by default. Explicit requests for stage-by-stage review take precedence. Inspect the object first, resolve safe defaults from the selected workflow and object size, then present all parameters in one compact numbered block:
+
+1. normalization and HVGs;
+2. cell-cycle scoring, regression, and Harmony settings;
+3. PCA count and downstream dimensions;
+4. neighbor `k.param`;
+5. resolution scan or fixed-resolution strategy;
+6. UMAP settings and seed.
+
+Use existing choices. For unresolved decisions, ask once about affected settings. Guided execution still stops at resolution selection. Respect explicit stepwise review.
+
+Explain in the consolidated block that all resolution panels share one UMAP and that UMAP parameters do not determine graph clusters.
+
+Before execution, inspect metadata, assays, raw counts, existing reductions, scenario names, and condition-batch confounding. Warn when regression may remove the biology under study or Harmony's batch field is confounded with condition.
+
+## Execution
+
+1. Create a project-local config from [references/config.example.json](references/config.example.json) for batch mode or [references/config.guided.example.json](references/config.guided.example.json) for guided scanning.
+2. Run `python3 scripts/check_dependencies.py --pixi-root <registered-root>`, then dry-run `python3 scripts/run.py --config <config>` and verify that the manifest resolves the same exact pixi `Rscript`.
+3. Execute within the confirmed scope with `python3 scripts/run.py --config <config> --execute`.
+4. In guided mode, inspect `_provenance/workflow_state.json`. When it reports `awaiting_resolution_confirmation`, present the resolution UMAP grid, clustree availability, stability table, and recommended value, then wait.
+5. After explicit confirmation, create a config from [references/config.finalize.example.json](references/config.finalize.example.json) and finalize the selected candidate column in the same output directory without recomputing preprocessing. The validated replacement object atomically replaces the scan object.
+6. When comparison mode was explicitly selected, compare scenarios using diagnostics and composition tables; do not select a winner automatically.
+
+If execution may exceed 10 minutes, has uncertain duration, or could outlive the remote session, read [references/long-running-execution.md](references/long-running-execution.md) and launch the confirmed `--execute` command with `scripts/run_in_tmux.py`. Keep dependency checks, dry runs, and guided-mode confirmation pauses in the foreground. Use a new session name for finalization after a guided scan.
+
+Read [references/preprocessing-contract.md](references/preprocessing-contract.md) when defining scenarios or interpreting outputs.
+Read [references/input-output.md](references/input-output.md) when validating inputs or handing off artifacts.
+
+## Guarantees
+
+- Run exactly the selected scenario in normal mode.
+- Run only authorized comparisons, including delegated scenario selection.
+- Treat regression and Harmony as explicit choices, never implicit defaults.
+- Preserve raw counts, cell identities, and the input object.
+- Use separate reductions, graphs, UMAPs, and cluster columns for every scenario.
+- Write only one confirmed final cluster column per scenario, even when multiple candidates were scanned.
+- Permit a resolution scan, but never silently promote its recommendation in guided mode.
+- Do not compute markers, annotate cells, delete clusters, or filter cells.
+- Do not treat regression as a substitute for QC filtering or UMAP mixing as proof of successful integration.
+
+## Fixed figures
+
+Read [references/figure-style.md](references/figure-style.md) before plotting or configuring figure outputs. Use the bundled paper_v1 templates with PDF by default and deterministic pagination/colours. Preserve the existing figure families listed in [references/figure-catalog.md](references/figure-catalog.md); do not choose new chart styles on each run.
+
+## Storage
+
+During stepwise work, record normalization parameters, ranked HVGs, PC variance/loadings, keyed coordinates and resolution assignments. Recompute normalization from counts. Keep expensive graph or PCA caches under work/ only for active review. Use one resumable scan/final checkpoint with output.drop_scale_data=true, preserving workflow state. Do not serialize a Seurat copy per parameter or stage.

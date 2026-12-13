@@ -110,8 +110,8 @@ def main() -> int:
     output_root = args.output_root.resolve() if args.output_root else repo / "test-output/e2e"
     installed = output_root.parent / "installed"
     configs = output_root / "configs"
-    fixture = repo / "tests/fixtures/tiny_scrna.rds"
-    qc_fixture = repo / "tests/fixtures/tiny_scrna_multilayer.rds"
+    fixture = output_root / "tiny_scrna.rds"
+    qc_fixture = output_root / "tiny_scrna_multilayer.rds"
     if output_root.exists() and args.start_at is None:
         shutil.rmtree(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
@@ -154,7 +154,7 @@ def main() -> int:
             "input": {"object": str(qc_fixture), "qc_metadata": str(output_root / "02-scrna-calculate-qc-metrics/metadata.tsv.gz"), "decision_table": str(decision_table), "assay": "RNA"},
             "metadata": {"sample": "sample_label", "condition": "condition"},
             "decision": {"cell_id_column": "cell_id", "include_all_true": ["in_scope", "passes_core_qc"], "exclude_any_true": ["exclude_severe"], "reason_column": "reason", "expected_retained_cells": 79, "carry_columns": ["passes_core_qc", "exclude_severe"]},
-            "approval": {"status": "approved", "approved_at": "2026-09-02", "note": "deterministic E2E fixture"},
+            "approval": {"status": "approved", "approved_at": "2026-09-02", "decision_sha256": sha256(decision_table), "note": "deterministic E2E fixture"},
             "output": {"object_name": "filtered_object.rds"},
         },
         "05-scrna-benchmark-integration": {**base, "input": {"object": str(fixture), "assay": "RNA"}, "metadata": {"sample": "sample_label", "batch_variables": ["batch_id"], "biological_labels": ["cell_type"], "condition": "condition"}, "benchmark": {"methods": [{"name": "none"}, {"name": "harmony", "parameter_grid": {"theta": [2]}}], "dims": [1, 2, 3, 4, 5], "neighbors": {"k": 10}, "seed": 1}, "metrics": {"batch_removal": ["batch_asw"], "biological_conservation": ["label_asw", "nmi", "ari"]}, "plots": ["score_heatmap", "metric_tradeoff", "umap_by_batch", "umap_by_label"], "gene_programs": {}, "scoring": {"enabled": False, "batch_weight": 0.3, "biology_weight": 0.7}},
@@ -245,6 +245,12 @@ def main() -> int:
         "figures/vascular_program_umap_activity_page1.pdf",
     ])
 
+    public = json.loads((repo / "release/runtime-manifest.json").read_text())["skills"]
+    mapping = {mod: (entry, stage) for entry, modes in public.items() for stage, mod in modes.items()}
+    frozen = json.loads((repo / "release/output-baseline.json").read_text())["expected"]
+    for module, outputs in frozen.items():
+        if not set(outputs).issubset(EXPECTED[module]):
+            raise RuntimeError("Missing legacy deliverable assertion for " + module)
     report = {"fixture_sha256_before": fixture_hash, "skills": {}}
     started = args.start_at is None
     for skill, config in definitions.items():
@@ -257,16 +263,19 @@ def main() -> int:
         config_path = configs / f"{skill}.json"
         manifest_path = configs / f"{skill}.manifest.json"
         write_json(config_path, config)
-        launcher = installed / skill / "scripts/run.py"
+        entry, stage = mapping[skill]
+        launcher = [sys.executable, installed / entry / "scripts/run.py"]
+        if entry != skill:
+            launcher += ["--stage", stage]
         if skill in {"02-scrna-calculate-qc-metrics", "03-scrna-review-qc"}:
-            command = [sys.executable, launcher, "--config", config_path]
+            command = [*launcher, "--config", config_path]
             call(command)
             call(command + ["--execute"])
         else:
             env_dir = args.env_root / SKILL_ENVS[skill] / ".pixi/envs/default/bin"
             env = os.environ.copy()
             env["PATH"] = str(env_dir) + os.pathsep + env.get("PATH", "")
-            command = [sys.executable, launcher, "--config", config_path, "--manifest", manifest_path]
+            command = [*launcher, "--config", config_path, "--manifest", manifest_path]
             if skill == "06-scrna-preprocess-and-cluster":
                 blocked_config = copy.deepcopy(config)
                 blocked_config["input"]["qc_status"] = "unfiltered"
@@ -275,7 +284,7 @@ def main() -> int:
                 blocked_manifest = configs / f"{skill}.unfiltered-blocked.manifest.json"
                 write_json(blocked_path, blocked_config)
                 blocked = subprocess.run(
-                    [sys.executable, launcher, "--config", blocked_path, "--manifest", blocked_manifest],
+                    [*launcher, "--config", blocked_path, "--manifest", blocked_manifest],
                     text=True, capture_output=True, env=env,
                 )
                 if blocked.returncode != 2 or "input.allow_unfiltered=true" not in blocked.stderr:
@@ -308,7 +317,7 @@ def main() -> int:
             apply_path = configs / f"{skill}.apply.json"
             apply_manifest = configs / f"{skill}.apply.manifest.json"
             write_json(apply_path, apply_config)
-            apply_command = [sys.executable, launcher, "--config", apply_path, "--manifest", apply_manifest]
+            apply_command = [*launcher, "--config", apply_path, "--manifest", apply_manifest]
             call(apply_command, env=env)
             call(apply_command + ["--execute"], env=env)
         if skill == "06-scrna-preprocess-and-cluster":
@@ -334,7 +343,7 @@ def main() -> int:
             finalize_config = configs / f"{skill}.finalize.json"
             finalize_manifest = configs / f"{skill}.finalize.manifest.json"
             write_json(finalize_config, finalize)
-            finalize_command = [sys.executable, launcher, "--config", finalize_config, "--manifest", finalize_manifest]
+            finalize_command = [*launcher, "--config", finalize_config, "--manifest", finalize_manifest]
             call(finalize_command, env=env)
             call(finalize_command + ["--execute"], env=env)
         if skill == "16-scrna-discover-programs":
@@ -371,7 +380,7 @@ def main() -> int:
             guard_config = configs / "cnmf_reuse_guard.json"
             write_json(guard_config, broken)
             kept_hash = sha256(guard / "k_2/usage.tsv")
-            rejected = subprocess.run([sys.executable, launcher, "--config", guard_config, "--execute"], text=True, capture_output=True, env=env)
+            rejected = subprocess.run([*launcher, "--config", guard_config, "--execute"], text=True, capture_output=True, env=env)
             if rejected.returncode == 0 or "differ from the completed discovery" not in rejected.stdout + rejected.stderr:
                 raise RuntimeError("cNMF reused factorizations with changed preparation parameters")
             if sha256(guard / "k_2/usage.tsv") != kept_hash:
