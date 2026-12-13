@@ -49,3 +49,9 @@ These presentation-only entrypoints use complete enrichment tables and a fresh o
 Default review display FDR is 0.05. Raising it is explicit exploratory display, with hollow points in compact plots. Redundancy filtering uses within-database/method/direction contribution-gene Jaccard only for display; it does not alter significance. Never pool symbol and Entrez identifier systems in overlap comparisons, infer cross-database equivalence, or interpret ORA input direction as pathway activation. These mapping-assisted modes currently require SYMBOL-to-ENTREZID mappings; other ID systems must be explicitly prepared, not guessed.
 
 Inspect dense, sparse and empty/failure pages before delivery. Keep complete source tables unchanged and deliver RESULTS.md, selected values, selection/count audits and provenance. PDF book modes require Ghostscript (`gs`); atlas, dense and modules reject PNG requests explicitly. Run only the requested figure family, preserving one scientific format per run.
+
+## Storage
+
+Reuse enrichment tables for figure revisions. Keep semantic_cache.rds with similarity and version metadata once per applicable analysis.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

@@ -25,3 +25,9 @@ Native Augur uses pooled **cell-level CV**, not donor-held-out evaluation. Cells
 Use skill 13 for abundance changes, 11 for replicated expression inference, and 10/12 for predefined program scoring or enrichment. Augur answers a different question: which annotated populations are most transcriptionally distinguishable across the selected conditions.
 
 Figure output: one format per run, PDF by default. Read [references/figure-output.md](references/figure-output.md); never export duplicate PDF and PNG copies. Technical input caches, versions, implementation-source checksum and execution records belong under `_provenance/`; keep complete scientific tables accessible.
+
+## Storage
+
+Keep fold assignments, sample support and ranking summaries. Avoid persisting copies of the expression matrix or per-fold training objects.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

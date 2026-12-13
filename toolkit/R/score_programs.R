@@ -395,7 +395,8 @@ for (i in seq_along(tasks)) {
                                 species = species, assay = assay, layer = layer, seed = seed, gene_sets = gene_sets,
                                 task = task, provenance = provenance, package = method_package, package_version = method_version))
   cache_file <- file.path(out, "_provenance", "score_cache", paste0(task_name, "_", task_key, ".rds"))
-  cache_hit <- isTRUE(cfg_get(config, "cache.enabled", TRUE)) && file.exists(cache_file)
+  cache_enabled <- isTRUE(cfg_get(config, "cache.enabled", FALSE))
+  cache_hit <- cache_enabled && file.exists(cache_file)
   if (cache_hit) {
     scores <- readRDS(cache_file)
     if (!identical(colnames(scores), colnames(obj))) stop("Cached score cells do not match the input object")
@@ -415,8 +416,10 @@ for (i in seq_along(tasks)) {
     scores <- as.matrix(scores)
     if (!identical(colnames(scores), colnames(obj))) scores <- scores[, colnames(obj), drop = FALSE]
     if (any(!is.finite(scores))) stop("Non-finite scores produced for task ", task_name)
-    dir.create(dirname(cache_file), recursive = TRUE, showWarnings = FALSE)
-    saveRDS(scores, cache_file, compress = FALSE)
+    if (cache_enabled) {
+      dir.create(dirname(cache_file), recursive = TRUE, showWarnings = FALSE)
+      saveRDS(scores, cache_file)
+    }
   }
   if (!is.null(coverage)) {
     dropped <- !coverage$signature %in% rownames(scores) & coverage$status != "insufficient_genes"
@@ -441,7 +444,7 @@ for (i in seq_along(tasks)) {
   con <- gzfile(score_file, "wt")
   utils::write.table(data.frame(signature = rownames(scores), scores, check.names = FALSE), con, sep = "\t", quote = FALSE, row.names = FALSE)
   close(con)
-  artifacts <- c(artifacts, score_file, cache_file)
+  artifacts <- c(artifacts, score_file, if (cache_enabled) cache_file)
   if (length(summary_groups)) summary_all[[length(summary_all) + 1L]] <- summarize_scores(scores, obj[[]], summary_groups, task_name)
   task_manifest[[task_name]] <- list(method = method, assay = assay, layer = layer, assay_output = assay_name,
                                      n_signatures = nrow(scores), n_cells = ncol(scores), cache_key = task_key,
@@ -471,7 +474,7 @@ if (visualization_enabled) {
 format <- tolower(cfg_get(config, "output.object_format", "qs"))
 if (!format %in% c("qs", "rds")) stop("output.object_format must be qs or rds")
 object_path <- file.path(out, paste0("program_scored_object.", format))
-save_scrna_object(obj, object_path)
+if (isTRUE(cfg_get(config, "output.save_object", FALSE))) save_scrna_object(obj, object_path) else object_path <- character()
 session_path <- technical_path(out, "session_info.txt")
 writeLines(capture.output(utils::sessionInfo()), session_path)
 task_manifest_path <- technical_path(out, "task_manifest.json")

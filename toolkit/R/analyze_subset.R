@@ -10,12 +10,32 @@ missing_labels <- setdiff(include, as.character(obj[[]][[type_col]]))
 if (length(missing_labels)) stop("Requested subset labels are absent: ", paste(missing_labels, collapse = ", "))
 keep <- rownames(obj[[]])[obj[[]][[type_col]] %in% include]
 if (!length(keep)) stop("Subset selection matched zero cells")
-sub <- subset(obj, cells = keep)
-out <- prepare_output(config); meta_path <- file.path(out, "subset_metadata.tsv"); count_path <- file.path(out, "subset_counts.mtx"); object_path <- file.path(out, "subset_object.qs"); summary_path <- file.path(out, "subset_summary.tsv")
-utils::write.table(cbind(cell_id = rownames(sub[[]]), sub[[]]), meta_path, sep = "\t", quote = FALSE, row.names = FALSE)
-counts <- get_raw_counts(sub)
-if (!requireNamespace("Matrix", quietly = TRUE)) stop("Package 'Matrix' is required")
-Matrix::writeMM(counts, count_path); utils::write.table(rownames(counts), file.path(out, "features.tsv"), quote = FALSE, row.names = FALSE, col.names = FALSE); utils::write.table(colnames(counts), file.path(out, "barcodes.tsv"), quote = FALSE, row.names = FALSE, col.names = FALSE)
-save_scrna_object(sub, object_path)
-summary <- as.data.frame(table(sample = sub[[]][[sample_col]], selected_label = sub[[]][[type_col]])); utils::write.table(summary, summary_path, sep = "\t", quote = FALSE, row.names = FALSE)
-write_run_manifest(config, "09-scrna-export-subset", out, c(object_path, count_path, meta_path, summary_path, file.path(out, "features.tsv"), file.path(out, "barcodes.tsv")), "Parent object was not modified")
+mode <- cfg_get(config, "output.export", "tables")
+if (!is.character(mode) || length(mode) != 1L || !mode %in% c("tables", "object", "matrix", "both"))
+  stop("output.export must be tables, object, matrix or both")
+out <- prepare_output(config)
+md <- obj[[]][keep, , drop = FALSE]
+md$cell_id <- keep
+md <- md[, c("cell_id", setdiff(names(md), "cell_id")), drop = FALSE]
+artifacts <- file.path(out, c("subset_metadata.tsv", "subset_summary.tsv", "barcodes.tsv"))
+utils::write.table(md, artifacts[1], sep = "\t", quote = FALSE, row.names = FALSE)
+summary <- as.data.frame(table(sample = md[[sample_col]], selected_label = md[[type_col]]))
+utils::write.table(summary, artifacts[2], sep = "\t", quote = FALSE, row.names = FALSE)
+writeLines(keep, artifacts[3])
+if (mode != "tables") {
+  sub <- subset(obj, cells = keep)
+  stopifnot(identical(colnames(sub), keep))
+  if (mode %in% c("matrix", "both")) {
+    counts <- get_raw_counts(sub)
+    stopifnot(identical(colnames(counts), keep))
+    Matrix::writeMM(counts, file.path(out, "subset_counts.mtx"))
+    writeLines(rownames(counts), file.path(out, "features.tsv"))
+    artifacts <- c(artifacts, file.path(out, c("subset_counts.mtx", "features.tsv")))
+  }
+  if (mode %in% c("object", "both")) {
+    path <- file.path(out, "subset_object.qs")
+    save_scrna_object(sub, path)
+    artifacts <- c(artifacts, path)
+  }
+}
+write_run_manifest(config, "09-scrna-export-subset", out, artifacts, paste("export", mode))

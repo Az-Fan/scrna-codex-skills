@@ -26,3 +26,9 @@ Produce a traceable TF-target network, motif-supported regulons and aligned sing
 - Prepared/native artifacts stay under `_provenance/`; source data are unchanged. Existing inference results are preserved and parameter experiments use new output directories.
 
 Figure output: select one format per run, default PDF; follow [figure-output.md](references/figure-output.md). Never automatically export both PDF and PNG.
+
+## Storage
+
+Preserve inference-unit membership, regulons, activity and required inference state. Reuse the same expression input across runs when hashes and cell order agree.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

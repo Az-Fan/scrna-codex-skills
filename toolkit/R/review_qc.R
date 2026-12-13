@@ -25,6 +25,10 @@ obj <- if (grepl("\\.qs$", obj_path, ignore.case = TRUE)) {
   qs::qread(obj_path)
 } else readRDS(obj_path)
 if (!inherits(obj, "Seurat")) stop("input.object is not a Seurat object")
+if (!is.null(cfg$input$qc_metadata)) {
+  source(file.path(dirname(normalizePath(.figure_script)), "qc_overlay.R"))
+  obj <- attach_qc(obj, cfg$input$qc_metadata, obj_path)
+}
 md <- obj[[]]
 sample_col <- cfg$metadata$sample
 if (!sample_col %in% names(md)) stop("metadata.sample column not found: ", sample_col)

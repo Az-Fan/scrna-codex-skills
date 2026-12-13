@@ -466,7 +466,7 @@ run_milo <- function(comparison, task_dir) {
   annotated <- miloR::annotateNhoods(milo, result, coldata_col = "cell_type")
   annotated$nhood_id <- rownames(annotated)
   write_tsv(annotated, file.path(task_dir, "milo_neighborhood_results.tsv"))
-  if (bool_value(cfg_get(config, "method_options.milo.save_object", TRUE), TRUE)) saveRDS(milo, file.path(task_dir, "milo_object.rds"))
+  if (bool_value(cfg_get(config, "method_options.milo.save_object", FALSE), FALSE)) saveRDS(milo, file.path(task_dir, "milo_object.rds"))
   adj_col <- if ("SpatialFDR" %in% colnames(annotated)) "SpatialFDR" else "FDR"
   label_col <- if ("cell_type" %in% colnames(annotated)) "cell_type" else grep("cell_type", colnames(annotated), value = TRUE)[1]
   standardized <- standard_result("milo", comparison, annotated$nhood_id, annotated$logFC, "log2_neighborhood_count_fold_change",

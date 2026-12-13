@@ -63,7 +63,7 @@ For STARsolo, write under `<output_dir>/<sample_id>/`:
 
 For Seurat, write under `<output_dir>/`:
 
-- `qc_metrics_object.rds`
+- Optional `qc_metrics_object.rds` only with `output.save_object=true`
 - `metadata.tsv.gz`
 - `qc_diagnosis.pdf`
 

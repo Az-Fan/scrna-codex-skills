@@ -49,14 +49,14 @@ EXPECTED = {
     "17-scrna-infer-grn": ["input_audit.json", "cell_membership.tsv", "inference_unit_audit.tsv", "inference_unit_sizes.pdf", "tf_coverage.tsv", "database_coverage.tsv", "adjacencies.tsv", "motif_enrichment.tsv", "regulon_targets.tsv", "regulon_summary.tsv", "regulons.gmt", "regulon_list.rds", "regulon_activity.tsv", "regulon_activity.rds", "regulon_activity_by_sample.tsv", "handoff.json", "task_status.tsv", "_provenance/grn_prepare_record.json"],
     "16-scrna-discover-programs": ["gene_filter_audit.json", "k_2/top_genes_by_tpm.tsv", "k_2/top_gene_detection_summary.tsv", "input_audit.json", "feature_status.tsv", "cell_metadata.tsv", "k_selection.pdf", "k_selection_stats.tsv", "task_status.tsv", "k_2/usage.tsv", "k_3/usage.tsv", "k_2/spectra_scores.tsv", "k_2/spectra_tpm.tsv", "k_2/top_genes.tsv", "k_2/programs.gmt", "k_2/program_review.tsv", "k_2/usage_summary_by_sample.tsv", "k_2/usage_sample_heatmap.pdf", "k_2/usage_embedding.pdf", "cross_k_usage_correlations.tsv", "_provenance/workflow_state.json", "_provenance/discovery_record.json", "_provenance/run_manifest.json"],
     "01-scrna-standardize-input": ["cell_metadata.tsv", "samples.tsv", "field_mapping.json", "_provenance/run_manifest.json"],
-    "02-scrna-calculate-qc-metrics": ["qc_metrics_object.rds", "metadata.tsv.gz", "qc_diagnosis.pdf", "_provenance/metric_status.tsv", "_provenance/run_manifest.json"],
+    "02-scrna-calculate-qc-metrics": ["metadata.tsv.gz", "_provenance/qc_binding.json", "qc_diagnosis.pdf", "_provenance/metric_status.tsv", "_provenance/run_manifest.json"],
     "03-scrna-review-qc": ["qc_summary_by_sample.tsv", "threshold_review.tsv", "qc_atlas.pdf", "qc_supplement.pdf", "sample_display_summary.tsv", "qc_summary_by_cluster.tsv", "cluster_sample_composition.tsv", "_provenance/figure_methods.json", "_provenance/run_manifest.json"],
     "04-scrna-apply-qc-filter": ["filtered_object.rds", "cell_filter_decisions.tsv.gz", "filter_summary_by_sample.tsv", "filter_summary_by_condition.tsv", "filter_decision_counts.tsv", "approved_filter_record.tsv", "_provenance/session_info.txt", "_provenance/run_manifest.json"],
-    "05-scrna-benchmark-integration": ["method_runs_r.tsv", "integration_benchmark_object.qs", "_provenance/run_manifest.json"],
+    "05-scrna-benchmark-integration": ["method_runs_r.tsv", "_provenance/run_manifest.json"],
     "06-scrna-preprocess-and-cluster": ["standard_review_cluster_umap.pdf", "standard_review_sample_highlights.pdf", "standard_review_cluster_colors.tsv", "standard_review_sample_cluster_counts.tsv", "_provenance/standard_review_umap_review_methods.json", "preprocessed_clustered_object.qs", "cell_assignments.tsv", "standard_cluster_sizes.tsv", "standard_sample_cluster_counts.tsv", "standard_umap_diagnostics.pdf", "scenario_summary.tsv", "_provenance/workflow_state.json", "_provenance/session_info.txt", "_provenance/run.log", "_provenance/run_manifest_preprocess.json", "_provenance/run_manifest_finalize.json"],
     "07-scrna-find-cluster-markers": ["cluster_markers.tsv", "top_cluster_markers.tsv", "cluster_marker_summary.tsv", "top_marker_dotplot.pdf", "_provenance/run_manifest.json"],
     "08-scrna-annotate-cells": ["clustered_object.qs", "cluster_markers.tsv", "annotation_review.tsv", "cluster_umap.pdf", "cluster_sample_umap.pdf", "canonical_marker_dotplot.pdf", "annotated_object.qs", "cell_annotations.tsv", "annotation_summary.tsv", "annotated_umap.pdf", "cluster_sample_condition_umap.pdf", "_provenance/session_info.txt", "_provenance/run_manifest.json"],
-    "09-scrna-export-subset": ["subset_object.qs", "subset_counts.mtx", "subset_metadata.tsv", "subset_summary.tsv", "features.tsv", "barcodes.tsv", "_provenance/run_manifest.json"],
+    "09-scrna-export-subset": ["subset_counts.mtx", "subset_metadata.tsv", "subset_summary.tsv", "features.tsv", "barcodes.tsv", "_provenance/run_manifest.json"],
     "10-scrna-score-programs": ["signature_coverage.tsv", "assay_feature_mapping.tsv", "score_summary.tsv", "_provenance/task_manifest.json", "_provenance/run_manifest.json"],
     "11-scrna-run-differential-analysis": ["counts_source_audit.tsv", "design_audit.tsv", "task_status.tsv", "all_comparisons.tsv", "_provenance/session_info.txt", "_provenance/run_manifest.json"],
     "12-scrna-run-pathway-enrichment": ["task_status.tsv", "_provenance/session_info.txt", "_provenance/run_manifest.json"],
@@ -144,14 +144,14 @@ def main() -> int:
         },
         "03-scrna-review-qc": {
             "pixi": {"executable": str(args.pixi), "project": str(qc_project), "environment": "default"},
-            "input": {"object": str(output_root / "02-scrna-calculate-qc-metrics/qc_metrics_object.rds")},
+            "input": {"object": str(qc_fixture), "qc_metadata": str(output_root / "02-scrna-calculate-qc-metrics/metadata.tsv.gz")},
             "metadata": {"sample": "sample_label", "condition": "condition", "batch": "batch_id", "cluster": "seurat_clusters", "annotation": "cell_type"},
             "output": {"detail_level": "compact"},
             "thresholds": {},
         },
         "04-scrna-apply-qc-filter": {
             **base,
-            "input": {"object": str(qc_fixture), "decision_table": str(decision_table), "assay": "RNA"},
+            "input": {"object": str(qc_fixture), "qc_metadata": str(output_root / "02-scrna-calculate-qc-metrics/metadata.tsv.gz"), "decision_table": str(decision_table), "assay": "RNA"},
             "metadata": {"sample": "sample_label", "condition": "condition"},
             "decision": {"cell_id_column": "cell_id", "include_all_true": ["in_scope", "passes_core_qc"], "exclude_any_true": ["exclude_severe"], "reason_column": "reason", "expected_retained_cells": 79, "carry_columns": ["passes_core_qc", "exclude_severe"]},
             "approval": {"status": "approved", "approved_at": "2026-09-02", "note": "deterministic E2E fixture"},
@@ -171,7 +171,7 @@ def main() -> int:
         },
         "07-scrna-find-cluster-markers": {**base, "metadata": {"cluster": "seurat_clusters"}, "analysis": {"assay": "RNA", "test_use": "wilcox", "only_pos": True, "logfc_threshold": 0.1, "min_pct": 0.1, "min_diff_pct": -0.1, "return_thresh": 1.0, "max_cells_per_ident": None, "random_seed": 1, "join_layers": True, "normalize_if_missing": True}, "reporting": {"top_n": 10, "dotplot_top_n": 3}},
         "08-scrna-annotate-cells": {**base, "workflow": {"action": "prepare_review"}, "input": {"object": str(fixture), "markers": str(output_root / "07-scrna-find-cluster-markers/cluster_markers.tsv")}, "metadata": {"sample": "sample_label", "condition": "condition", "cluster": "seurat_clusters", "reduction": "umap"}, "clustering": {"compute_if_missing": False}, "markers": {"assay": "RNA", "canonical": {"endothelial": ["Kdr", "Pecam1", "Cdh5"], "fibroblast": ["Col1a1", "Col3a1", "Dcn"]}}},
-        "09-scrna-export-subset": {**base, "input": {"object": str(qc_fixture)}, "metadata": {"sample": "sample_label", "cell_type": "cell_type"}, "subset": {"include": ["Endothelial"]}},
+        "09-scrna-export-subset": {**base, "input": {"object": str(qc_fixture)}, "metadata": {"sample": "sample_label", "cell_type": "cell_type"}, "subset": {"include": ["Endothelial"]}, "output": {"export": "matrix"}},
         "10-scrna-score-programs": {**base, "input": {"object": str(fixture), "assay": "RNA", "layer": "counts"}, "species": "mouse", "tasks": [{"name": "vascular_program", "method": "addmodulescore", "gene_sets": {"source": "inline", "sets": {"vascular": ["Kdr", "Pecam1", "Cdh5"]}}, "coverage": {"min_genes": 3, "min_fraction": 1.0, "on_insufficient": "error"}, "parameters": {"normalize_if_missing": True, "nbin": 4, "ctrl": 2}}], "summarize_by": ["sample_label", "condition", "cell_type"], "random_seed": 1, "cores": 1, "cache": {"enabled": False}, "output": {"object_format": "rds"}},
         "11-scrna-run-differential-analysis": {**base, "metadata": {"sample": "sample_label", "condition": "condition", "covariates": []}, "population": {"mode": "all", "include": [], "exclude": []}, "comparisons": [{"id": "stz_vs_control", "numerator": "stz", "denominator": "control"}], "analysis": {"stage": "differential", "method": "pseudobulk_deseq2", "assay": "RNA", "counts_source": {"kind": "raw_umi"}, "design": "~ condition", "min_cells_per_sample_population": 10, "min_samples_per_group": 2, "min_total_count": 1, "min_count_per_sample": 1, "min_samples_expressed": 2, "padj_threshold": 0.1, "lfc_threshold": 0.1, "lfc_shrink": False}, "plots": {"top_genes": 10}, "enrichment": {"enabled": False, "species": "mouse", "gene_id_type": "SYMBOL"}},
         "12-scrna-run-pathway-enrichment": {"project": {"id": "tiny_fixture_enrichment"}, "random_seed": 1, "input": {"differential_table": str(output_root / "11-scrna-run-differential-analysis/all_comparisons.tsv")}, "analysis": {"stage": "enrichment_only", "padj_threshold": 1.0, "lfc_threshold": 0.0}, "enrichment": {"enabled": True, "species": "mouse", "gene_id_type": "SYMBOL", "databases": ["GO_BP"], "min_input_genes": 1, "min_gene_set_size": 1, "max_gene_set_size": 500, "plot_top_terms": 5, "plot_label_width": 30, "plot_terms_per_page": 8}},
@@ -433,7 +433,12 @@ def main() -> int:
                 metric_rows = list(csv.DictReader(handle, delimiter="\t"))
             if not metric_rows or any(row["status"] != "completed" or not row["value"] for row in metric_rows):
                 raise RuntimeError(f"{skill}: requested metrics did not all complete: {metric_rows}")
+        if skill == "10-scrna-score-programs":
+            if list(out.glob("program_scored_object.*")) or (out / "_provenance/score_cache").exists():
+                raise RuntimeError("Unrequested score object or cache")
         if skill == "09-scrna-export-subset":
+            if (out / "subset_object.qs").exists():
+                raise RuntimeError("Matrix mode should omit QS")
             with (out / "subset_metadata.tsv").open(encoding="utf-8", newline="") as handle:
                 subset_rows = list(csv.DictReader(handle, delimiter="\t"))
             barcodes = (out / "barcodes.tsv").read_text().splitlines()
@@ -442,6 +447,8 @@ def main() -> int:
             if len(subset_rows) != 40 or [row["cell_id"] for row in subset_rows] != barcodes or int(dimensions[1]) != 40:
                 raise RuntimeError(f"{skill}: raw counts, metadata and barcodes are not aligned for multi-layer input")
         if skill == "02-scrna-calculate-qc-metrics":
+            if (out / "qc_metrics_object.rds").exists():
+                raise RuntimeError("Unrequested QC checkpoint")
             with gzip.open(out / "metadata.tsv.gz", "rt", encoding="utf-8", newline="") as handle:
                 metadata_rows = list(csv.DictReader(handle, delimiter="\t"))
             if len(metadata_rows) != 80:
@@ -517,8 +524,8 @@ def main() -> int:
                 abundance_status = list(csv.DictReader(handle, delimiter="\t"))
             if {row["method"] for row in abundance_status} != {"propeller", "dcats"} or any(row["status"] != "completed" for row in abundance_status):
                 raise RuntimeError(f"{skill}: abundance method execution mismatch: {abundance_status}")
-        if skill == "05-scrna-benchmark-integration" and ((out / "exchange").exists() or not (out / "_provenance/exchange/counts.mtx").is_file()):
-            raise RuntimeError("Integration exchange must stay below _provenance")
+        if skill == "05-scrna-benchmark-integration" and ((out / "exchange").exists() or (out / "_provenance/exchange/counts.mtx").exists() or (out / "integration_benchmark_object.qs").exists()):
+            raise RuntimeError("Unrequested persistent integration input or object")
         if skill == "10-scrna-score-programs" and ((out / "resource_cache").exists() or list((out / "scores").glob("*.rds")) or (out / "_provenance/resource_cache").exists()):
             raise RuntimeError("Inline scoring leaked internal or unused caches")
         if skill == "11-scrna-run-differential-analysis" and "low_replication_warning" not in (out / "RESULTS.md").read_text():

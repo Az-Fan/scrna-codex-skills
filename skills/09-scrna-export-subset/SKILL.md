@@ -1,6 +1,6 @@
 ---
 name: 09-scrna-export-subset
-description: Select configured labels from a Seurat RDS/QS object and export an auditable derivative subset with raw counts, metadata, feature and barcode files, sample summaries, and provenance. Use to hand a focused population to QC review, reclustering, annotation, integration benchmarking, or differential analysis; do not use this exporter as if it performed those downstream analyses.
+description: Select configured labels from a Seurat RDS/QS object and export an auditable derivative subset with barcodes, metadata, summaries, provenance and optional counts or Seurat object. Use to hand a focused population to QC review, reclustering, annotation, integration benchmarking, or differential analysis; do not use this exporter as if it performed those downstream analyses.
 ---
 
 # Export scRNA Subset
@@ -13,13 +13,13 @@ Create one auditable handoff without modifying the parent object.
 2. Create a config from [references/config.example.json](references/config.example.json).
 3. Dry-run `scripts/run.py --config <config>` and verify the resolved labels and paths.
 4. Execute with `--execute`.
-5. Pass the derivative object to the appropriate downstream skill; subset-specific QC thresholds, integration, clustering, marker detection, and annotation remain separate decisions.
+5. Pass the matching parent and barcodes or requested derivative to the appropriate downstream skill; subset-specific QC thresholds, integration, clustering, marker detection, and annotation remain separate decisions.
 
 If export may exceed 10 minutes or outlive the remote session, read [references/long-running-execution.md](references/long-running-execution.md) and launch the confirmed command with `scripts/run_in_tmux.py`.
 
 ## Outputs
 
-Preserve the existing complete output contract: `subset_object.qs`, `subset_counts.mtx`, `subset_metadata.tsv`, `subset_summary.tsv`, `features.tsv`, `barcodes.tsv`, and `_provenance/run_manifest.json`.
+Always write subset_metadata.tsv, subset_summary.tsv, barcodes.tsv and the run manifest. Matrix export adds subset_counts.mtx and features.tsv. Object export adds subset_object.qs.
 
 ## Guardrails
 
@@ -36,3 +36,9 @@ Keep primary figures, complete scientific tables, and review decisions directly 
 Result handoff: start with `<output_dir>/RESULTS.md` from the execute runner. It links scientific deliverables and reports current run status and limitations; follow [output-layout.md](references/output-layout.md) for retained results and technical records.
 
 Figure output: select one format per run, default PDF; follow [figure-output.md](references/figure-output.md). Never automatically export both PDF and PNG.
+
+## Storage
+
+Default output.export=tables. Choose object for a Seurat consumer, matrix for an MTX consumer, both only when two consumers require both formats. Reconstruct from the same parent in barcodes.tsv order.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

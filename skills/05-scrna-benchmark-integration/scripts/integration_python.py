@@ -51,14 +51,14 @@ def expand_methods(config):
     return scenarios
 
 
-def read_exchange(exchange):
+def read_exchange(exchange, counts_path=None):
     import anndata as ad
     from scipy.io import mmread
 
     meta = pd.read_csv(exchange / "metadata.tsv", sep="\t", index_col="cell_id")
     cells = pd.read_csv(exchange / "barcodes.tsv", header=None)[0].astype(str).tolist()
     genes = pd.read_csv(exchange / "features.tsv", header=None)[0].astype(str).tolist()
-    matrix = mmread(str(exchange / "counts.mtx")).tocsr()
+    matrix = mmread(str(counts_path or exchange / "counts.mtx")).tocsr()
     if matrix.shape != (len(cells), len(genes)):
         raise ValueError("counts.mtx shape does not match barcodes/features")
     if set(cells) != set(meta.index.astype(str)):
@@ -441,10 +441,11 @@ def make_plots(adata, runs, metrics, summary, config, output, seed):
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument("--config", required=True); parser.add_argument("--exchange", required=True)
+    parser.add_argument("--counts-path")
     args = parser.parse_args(); config_path = Path(args.config); exchange = Path(args.exchange)
     config = json.loads(config_path.read_text(encoding="utf-8")); output = Path(config["output_dir"]).resolve(); output.mkdir(parents=True, exist_ok=True)
     seed = int(config.get("benchmark", {}).get("seed", 1234)); np.random.seed(seed)
-    adata = read_exchange(exchange); scenarios = expand_methods(config)
+    adata = read_exchange(exchange, args.counts_path); scenarios = expand_methods(config)
     runs = merge_r_status(output, load_r_embeddings(adata, exchange))
     primary_batch = config["metadata"]["batch_variables"][0]
     labels = config["metadata"].get("biological_labels", []); primary_label = labels[0] if labels else None

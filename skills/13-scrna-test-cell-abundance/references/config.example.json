@@ -21,7 +21,7 @@
     "sccomp": {"inference_method": "pathfinder", "minimum_logit_effect": 0.1, "max_sampling_iterations": 20000, "cores": 1, "save_fit": false},
     "sccoda": {"reference_cell_types": ["automatic"], "reference_sensitivity": true, "sensitivity_reference_count": 2, "automatic_reference_absence_threshold": 0.05, "num_warmup": 1000, "num_samples": 10000, "save_posterior": false},
     "dcats": {"similarity_matrix": null, "reference_cell_types": []},
-    "milo": {"reduction": "pca", "k": 21, "d": 30, "prop": 0.1, "fdr_weighting": "graph-overlap", "save_object": true}
+    "milo": {"reduction": "pca", "k": 21, "d": 30, "prop": 0.1, "fdr_weighting": "graph-overlap", "save_object": false}
   },
   "runtime": {
     "pixi_root": "~/projects/scrna_envs"

@@ -22,7 +22,7 @@ If execution may exceed 10 minutes, has uncertain duration, or could outlive the
 
 ## Guardrails
 
-- Keep the input object unchanged and write a derivative object.
+- Keep the input object unchanged and make derivative object export opt-in.
 - Use raw counts for VISION, AUCell, and usually UCell; use normalized expression for AddModuleScore and PROGENy.
 - Never score integrated or batch-corrected values unless the user explicitly requests and justifies them.
 - Require `species` and preserve resource file hashes and package versions.
@@ -33,7 +33,7 @@ If execution may exceed 10 minutes, has uncertain duration, or could outlive the
 
 ## Outputs
 
-Write a derivative Seurat object, per-task matrices, coverage and grouped-summary tables, configurable faceted heatmaps and UMAP activity maps, task and run manifests, and session information. Attach each score matrix as a namespaced Seurat assay with programs as features and cells as columns. Use `assay_feature_mapping.tsv` because Seurat assay feature names replace underscores with hyphens while exported matrices preserve original signature names.
+Write per-task matrices, coverage and grouped-summary tables, configurable faceted heatmaps and UMAP activity maps, task and run manifests, and session information. Attach each score matrix as a namespaced Seurat assay with programs as features and cells as columns. Use `assay_feature_mapping.tsv` because Seurat assay feature names replace underscores with hyphens while exported matrices preserve original signature names.
 
 ## Result organization
 
@@ -42,3 +42,9 @@ Keep primary figures, complete scientific tables, and review decisions directly 
 Result handoff: start with `<output_dir>/RESULTS.md` from the execute runner. It links scientific deliverables and reports current run status and limitations; follow [output-layout.md](references/output-layout.md) for retained results and technical records.
 
 Figure output: select one format per run, default PDF; follow [figure-output.md](references/figure-output.md). Never automatically export both PDF and PNG.
+
+## Storage
+
+Deliver score matrices and feature mapping. Set output.save_object=true only for a consumer requiring attached assays. cache.enabled=true separately enables reuse of expensive scores. Both default to false.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

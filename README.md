@@ -214,8 +214,8 @@ python3 ~/.codex/skills/01-scrna-standardize-input/scripts/run.py \
 
 Seurat 输入时：
 
-- `qc_metrics_object.rds`：添加 QC metadata 的派生对象。
-- `metadata.tsv.gz`：完整逐细胞 QC 表。
+- 可选（output.save_object=true）`qc_metrics_object.rds`：添加 QC metadata 的派生对象。
+- `metadata.tsv.gz` 为默认逐细胞 QC 表。03 和 04 使用相同的原对象与 `input.qc_metadata` 读取此表，按条码对齐。
 - `qc_diagnosis.pdf`：基础 QC 诊断图。
 - `_provenance/`：供执行器审计的指标状态、运行清单和日志；不作为主要结果展示。
 
@@ -309,7 +309,7 @@ compact 模式根目录提供：
 - `method_summary.tsv`、`method_ranking.tsv`、`skipped_metrics.tsv`。
 - `design_confounding.tsv`：batch-condition 列联表和混杂指标。
 - 用户选择的 UMAP、score heatmap、tradeoff、marker/program retention 图。
-- `integration_benchmark_object.qs` 或 embedding bundle。
+- 可选（output.save_object=true）`integration_benchmark_object.qs` 或 embedding bundle。
 - `recommendation.md` 与 `recommendation_status.json`。
 - `_provenance/run_manifest.json`。
 
@@ -457,11 +457,11 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 
 **主要输出**
 
-- `subset_object.qs`。
-- `subset_counts.mtx`：raw-count 稀疏矩阵。
+- 可选（output.export=object 或 both）`subset_object.qs`。
+- 可选（output.export=matrix 或 both）`subset_counts.mtx`：raw-count 稀疏矩阵。
 - `subset_metadata.tsv`。
 - `subset_summary.tsv`：按样本等维度的保留汇总。
-- `features.tsv`、`barcodes.tsv`。
+- `barcodes.tsv`，矩阵导出时另存 `features.tsv`。
 - `_provenance/run_manifest.json`。
 
 父对象不会被修改。导出后的 QC、整合、聚类、marker 和注释必须使用相应 skill 单独完成。
@@ -483,7 +483,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 
 **主要输出**
 
-- `program_scored_object.qs/.rds`：每个任务作为 namespaced assay 附加到派生对象。
+- 可选（output.save_object=true）`program_scored_object.qs/.rds`：每个任务作为 namespaced assay 附加到派生对象。
 - `scores/<task>_scores.tsv.gz`：完整 cell × program 分数矩阵。
 - `scores/<task>_<cache-key>.rds`：可复现缓存。
 - `signature_coverage.tsv`：输入、匹配、缺失基因和 coverage status。

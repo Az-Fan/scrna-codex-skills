@@ -51,3 +51,9 @@ Volcano, MA, pseudobulk PCA, top-DE heatmap, and batch DEG-summary figures use t
 Result handoff: start with `<output_dir>/RESULTS.md` from the execute runner. It links scientific deliverables and reports current run status and limitations; follow [output-layout.md](references/output-layout.md) for retained results and technical records.
 
 Figure output: select one format per run, default PDF; follow [figure-output.md](references/figure-output.md). Never automatically export both PDF and PNG.
+
+## Storage
+
+Keep contrast tables, design, sample-level counts and necessary diagnostic transforms. Share those across plots without copying cell-level objects.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

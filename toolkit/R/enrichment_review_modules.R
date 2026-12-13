@@ -19,7 +19,7 @@ if(!is.null(cfg$similarity_cache)){
  sim<-GOSemSim::mgoSim(ids,ids,semData=sem,measure='Wang',combine=NULL)
 }
 if(any(!is.finite(sim)))stop('Unresolved semantic similarity; inspect GO coverage before clustering')
-if(!isSymmetric(sim,tol=1e-8)||any(sim<0|sim>1))stop('Invalid semantic similarity matrix');diag(sim)<-1;saveRDS(sim,file.path(out,'_provenance/semantic_similarity.rds'))
+if(!isSymmetric(sim,tol=1e-8)||any(sim<0|sim>1))stop('Invalid semantic similarity matrix');diag(sim)<-1
 saveRDS(list(similarity=sim,orgdb_package=cfg$orgdb_package,orgdb_version=as.character(packageVersion(cfg$orgdb_package)),ontology=cfg$ontology,measure=cfg$semantic_measure,go_db_version=as.character(packageVersion('GO.db')),gosemsim_version=as.character(packageVersion('GOSemSim'))),file.path(out,'_provenance/semantic_cache.rds'))
 cat('SEMANTIC_SIMILARITY_COMPLETE\n');flush.console()
 de<-read(cfg$differential_table);de<-de[de$population==cfg$population&de$comparison_id==cfg$comparison_id,,drop=FALSE];mp<-read(cfg$mapping_table);mp<-merge(mp,de,by.x='SYMBOL',by.y='gene');mp<-mp[order(-abs(mp$log2FoldChange),mp$SYMBOL),];mp<-mp[!duplicated(mp$ENTREZID),]

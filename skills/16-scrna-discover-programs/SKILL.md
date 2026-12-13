@@ -35,3 +35,9 @@ Start with `<output_dir>/RESULTS.md`. Primary results include rank diagnostics, 
 Use `programs.gmt` with 10 only when deliberately scoring the discovered signatures; those scores are not original NMF usage. Read [references/output-layout.md](references/output-layout.md) for result organization.
 
 Figure output: select one format per run, default PDF; follow [figure-output.md](references/figure-output.md). Never automatically export both PDF and PNG.
+
+## Storage
+
+Keep factor usage, spectra and selected programs. Preserve required resumable state through rank selection. Share the input matrix across candidate ranks.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

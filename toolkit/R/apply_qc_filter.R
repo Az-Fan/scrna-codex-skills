@@ -24,6 +24,10 @@ if (!length(include_cols)) stop("decision.include_all_true must contain at least
 if (is.na(expected_retained) || expected_retained < 1L) stop("decision.expected_retained_cells must be positive")
 
 obj <- load_scrna_object(object_path, "auto")
+if (!is.null(config$input$qc_metadata)) {
+  source(file.path(dirname(normalizePath(script_file)), "qc_overlay.R"))
+  obj <- attach_qc(obj, config$input$qc_metadata, object_path)
+}
 if (!inherits(obj, "Seurat")) stop("Input is not a Seurat object")
 if (!assay %in% names(obj@assays)) stop("Assay not found: ", assay)
 assert_metadata(obj, c(sample_col, condition_col %||% character()))

@@ -13,12 +13,12 @@
     },
     "03-scrna-review-qc": {
       "python": ["result_delivery.py", "check_dependencies.py", "scrna_runtime.py", "figure_output.py"],
-      "r": ["review_qc.R", "review_qc_diagnostics.R", "figure_output.R"],
+      "r": ["qc_overlay.R", "review_qc.R", "review_qc_diagnostics.R", "figure_output.R"],
       "references": ["output-layout.md", "figure-catalog.md", "compatibility.md", "figure-output.md"]
     },
     "04-scrna-apply-qc-filter": {
       "python": ["result_delivery.py", "check_dependencies.py", "runner_bootstrap.py", "run_in_tmux.py", "scrna_runtime.py", "validate_project.py", "figure_output.py"],
-      "r": ["runtime.R", "apply_qc_filter.R", "figure_output.R"],
+      "r": ["runtime.R", "qc_overlay.R", "apply_qc_filter.R", "figure_output.R"],
       "references": ["output-layout.md", "figure-catalog.md", "compatibility.md", "long-running-execution.md", "figure-output.md"]
     },
     "05-scrna-benchmark-integration": {

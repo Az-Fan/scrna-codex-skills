@@ -58,3 +58,9 @@ Keep primary figures, complete scientific tables, and review decisions directly 
 Result handoff: start with `<output_dir>/RESULTS.md` from the execute runner. It links scientific deliverables and reports current run status and limitations; follow [output-layout.md](references/output-layout.md) for retained results and technical records.
 
 Figure output: select one format per run, default PDF; follow [figure-output.md](references/figure-output.md). Never automatically export both PDF and PNG.
+
+## Storage
+
+For Seurat, deliver metadata.tsv.gz. Pass the original object plus input.qc_metadata pointing to this table into 03 and 04. Set output.save_object=true only for a consumer needing embedded QC. STARsolo retains its count handoff.
+
+Prefer keyed TSV or TSV.gz for new metadata. Record parent identity, parameters, software and seeds needed for replay. Verify unique IDs and alignment before reuse. Keep caches separate from deliverables. Preserve existing files unless cleanup is authorized and reconstruction verified.

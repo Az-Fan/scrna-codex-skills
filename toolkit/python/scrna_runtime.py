@@ -247,6 +247,22 @@ def default_argv(skill, config_path, config):
 
 
 def expected_artifacts(skill, config):
+    if skill in ("05-scrna-benchmark-integration", "10-scrna-score-programs"):
+        save = nested_get(config, "output.save_object")
+        if save is not None and not isinstance(save, bool):
+            raise ValueError("output.save_object must be boolean")
+        return [a for a in SPECS[skill]["artifacts"]
+                if save or a not in ("benchmark_object", "scored_object")]
+    if skill == "09-scrna-export-subset":
+        mode = nested_get(config, "output.export") or "tables"
+        if mode not in ("tables", "matrix", "object", "both"):
+            raise ValueError("Invalid output.export")
+        result = ["barcodes", "subset_metadata", "subset_summary", "provenance"]
+        if mode in ("matrix", "both"):
+            result.extend(["subset_counts", "features"])
+        if mode in ("object", "both"):
+            result.append("subset_object")
+        return result
     if skill == "07-scrna-find-cluster-markers" and nested_get(config,"workflow.action") == "plot_existing":
         return ["marker_dotplot", "marker_overview_selection", "run_manifest"]
     if skill == "17-scrna-infer-grn" and (nested_get(config, "workflow.action") or "prepare") == "prepare":

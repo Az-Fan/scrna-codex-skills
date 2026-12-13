@@ -302,8 +302,12 @@ if (input_type == "starsolo") {
   for (column in intersect(qc_columns, colnames(combined_meta))) {
     obj[[column]] <- combined_meta[colnames(obj), column]
   }
-  saveRDS(obj, file.path(out_root, "qc_metrics_object.rds"))
-  gz <- gzfile(file.path(out_root, "metadata.tsv.gz"), "wt"); write.table(combined_meta, gz, sep = "\t", quote = FALSE); close(gz)
+  if (isTRUE(getv("output.save_object", FALSE))) saveRDS(obj, file.path(out_root, "qc_metrics_object.rds"))
+  gz <- gzfile(file.path(out_root, "metadata.tsv.gz"), "wt"); write.table(combined_meta, gz, col.names = NA, sep = "\t", quote = FALSE); close(gz)
   write.table(do.call(rbind, all_status), file.path(provenance_dir, "metric_status.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+  jsonlite::write_json(list(
+    parent_sha256 = digest::digest(file = object_path, algo = "sha256"),
+    metadata_sha256 = digest::digest(file = file.path(out_root, "metadata.tsv.gz"), algo = "sha256")
+  ), file.path(provenance_dir, "qc_binding.json"), auto_unbox = TRUE)
   plot_qc(combined_meta, file.path(out_root, paste0("qc_diagnosis.", figure_format(config))), basename(object_path))
 }

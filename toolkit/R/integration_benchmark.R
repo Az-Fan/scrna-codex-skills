@@ -120,7 +120,9 @@ for (scenario in scenarios[vapply(scenarios, function(x) x$name %in% c("none", "
 metadata <- obj[[]]; metadata$cell_id <- rownames(metadata)
 write_tsv(metadata[, c("cell_id", setdiff(names(metadata), "cell_id"))], file.path(exchange, "metadata.tsv"))
 counts <- get_raw_counts(obj, assay)
-Matrix::writeMM(Matrix::t(counts), file.path(exchange, "counts.mtx"))
+keep_counts <- isTRUE(cfg_get(config, "output.keep_exchange_counts", FALSE))
+counts_path <- if (keep_counts) file.path(exchange, "counts.mtx") else tempfile(fileext = ".mtx")
+if (keep_counts) Matrix::writeMM(Matrix::t(counts), counts_path)
 writeLines(rownames(counts), file.path(exchange, "features.tsv")); writeLines(colnames(counts), file.path(exchange, "barcodes.tsv"))
 embedding_manifest <- if (length(embedding_rows)) do.call(rbind, embedding_rows) else data.frame(scenario=character(), method=character(), parameters=character(), path=character(), representation_type=character())
 write_tsv(embedding_manifest, file.path(exchange, "embedding_manifest.tsv"))
@@ -139,11 +141,16 @@ if (python_methods || requested_metrics || requested_plots) {
   )
   py_script <- normalizePath(py_candidates[file.exists(py_candidates)][[1]], mustWork = TRUE)
   command <- prefix[[1]]; py_args <- c(prefix[-1], py_script, "--config", config_path, "--exchange", normalizePath(exchange, mustWork = TRUE))
-  status <- system2(command, py_args)
+  if (!keep_counts) Matrix::writeMM(Matrix::t(counts), counts_path)
+  status <- system2(command, c(py_args, "--counts-path", shQuote(counts_path)))
   if (!identical(status, 0L)) stop("Python integration/metric stage failed with exit code ", status)
 }
 
-object_path <- file.path(out, "integration_benchmark_object.qs"); save_scrna_object(obj, object_path)
+object_path <- character()
+if (isTRUE(cfg_get(config, "output.save_object", FALSE))) {
+  object_path <- file.path(out, "integration_benchmark_object.qs")
+  save_scrna_object(obj, object_path)
+}
 artifacts <- c(file.path(out, "method_runs_r.tsv"), file.path(exchange, "embedding_manifest.tsv"), object_path)
 for (candidate in c("method_runs.tsv", "metric_results_long.tsv", "method_summary.tsv", "method_ranking.tsv", "design_confounding.tsv", "recommendation.md", "benchmark_embeddings.h5ad")) {
   path <- file.path(out, candidate); if (file.exists(path)) artifacts <- c(artifacts, path)
