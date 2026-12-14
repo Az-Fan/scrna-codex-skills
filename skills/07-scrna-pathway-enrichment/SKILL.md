@@ -1,16 +1,12 @@
 ---
 name: 07-scrna-pathway-enrichment
-description: Run ORA or GSEA on complete differential results or review and replot existing GO, KEGG, Reactome or Hallmark enrichment tables.
+description: Run ORA or GSEA on complete differential results or distill existing scRNA pathway tables into a focused multi-comparison overview, animal scores and leading-edge evidence.
 ---
 
 # Pathway enrichment
 
-Distinguish interpretation, table-only review, figure regeneration and new testing. Reuse the source table for review. Check species, release, identifier coverage, direction, ranking and eligible universe. Preserve complete result tables, empty results and interpretation limits.
+Default to compact presentation with English scientific figure labels. Keep the narrative in the requested language. Read [compact review](COMPACT.md) for existing tables and presentation settings. Reuse prior testing where possible. Name the primary population and comparison directions, separate discovery from question-driven rows, and retain nonsignificant and missing terms. Lead with one biological finding and one limitation. Link the overview first. Keep full tables, audit and optional detailed plots in supporting material.
 
-## Execution
-
-- [enrich](../../modules/12-scrna-run-pathway-enrichment/GUIDE.md) · [config](../../modules/12-scrna-run-pathway-enrichment/references/config.example.json)
-
-Read only the selected guide for execution. Paths and legacy numbers inside it refer to execution modules. Run module-specific helpers from that module. Reuse explicit choices and a known safe layout. Ask only about unresolved decisions, conflicting paths or missing authority.
-
-From the installed entry, validate with `python3 scripts/run.py --config CONFIG.json`, then append `--execute` within scope. Keep the existing environment, outputs, approvals and provenance. Use the module guidance for long jobs. Default to one PDF format, keep all eligible outputs, and check RESULTS.md and limitations.
+- Existing GSEA results use `python3 scripts/run.py --stage compact --config CONFIG.json`. This never invokes testing. Validate first, then append `--execute` for a fresh output directory.
+- New testing follows [enrichment](../../modules/12-scrna-run-pathway-enrichment/GUIDE.md) and its [config](../../modules/12-scrna-run-pathway-enrichment/references/config.example.json). Use `python3 scripts/run.py --config CONFIG.json` then append `--execute`. Set compact.population for multiple populations before execution. Preserve explicit user requests, the environment, approvals and test provenance. The public runner makes the compact report by default. Set compact.enabled to false for the original detailed plots or ORA-only tasks.
+- Interpretations alone do not require regeneration. For additional review families consult only the relevant guide. Keep version, mapping, filtering, uncertainties and empty results visible. Never infer causality or physiological function from enrichment alone.

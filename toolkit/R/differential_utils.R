@@ -603,7 +603,8 @@ run_enrichment <- function(result, out, population, comparison, config) {
   status <- if (length(statuses)) do.call(rbind, statuses) else data.frame(); write_tsv(status, file.path(enr_dir, "enrichment_status.tsv"))
   if (!length(rows)) return(data.frame())
   ans <- rbind_fill(rows); ans$population <- population; ans$comparison_id <- comparison$id
-  plot_enrichment_summary(ans, enr_dir, config); ans
+  if (Sys.getenv("SCRNA_COMPACT_REVIEW") != "1") plot_enrichment_summary(ans, enr_dir, config)
+  ans
 }
 
 summarize_enrichment_status <- function(task_dir) {

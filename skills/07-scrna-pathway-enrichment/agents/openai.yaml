@@ -1,4 +1,4 @@
 interface:
   display_name: "07 Pathway enrichment"
-  short_description: "Pathway enrichment for scRNA-seq"
+  short_description: "Compact pathway overview and core genes for scRNA-seq"
   default_prompt: "Use $07-scrna-pathway-enrichment for this single-cell task and respect the requested review depth."
