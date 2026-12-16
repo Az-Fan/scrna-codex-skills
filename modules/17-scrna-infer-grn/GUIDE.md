@@ -10,7 +10,7 @@ Produce a traceable TF-target network, motif-supported regulons and aligned sing
 4. Run `scripts/check_dependencies.py --config <config>` and `scripts/run.py --config <config>` to review the resolved runtimes. Default `workflow.action=prepare` with `--execute` exports input, memberships, size/purity audits and resource coverage, then waits for input review.
 5. After review, set `action=infer` and document `workflow.review_reason` in the same output/config. Prepared input, resources, parameters and package versions must match. If the user has already chosen the full input/membership/parameters, `action=run` performs all core stages directly. Read [references/long-running-execution.md](references/long-running-execution.md) for the bundled tmux runner.
 6. Run GRNBoost2 → cisTarget motif pruning → regulon export → AUCell on the original single cells. Inspect complete `task_status.tsv`, resource/regulon coverage and the sample summary. Preserve all regulon names, target weights and motif context. One declared minimum regulon size applies to both exported and scored regulons.
-7. Deliver `RESULTS.md` and `handoff.json`. Stop after the core network/activity handoff. Ask which downstream question to address when the user is ready; do not automatically run CSI, network community detection, RSS, differential activity, pathway/TF correlations, variance decomposition, hub TFs or target screening.
+7. Deliver `RESULTS.md` and `handoff.json`. Inference ends here. If downstream analysis is requested, use the entry skill review guide with a new output directory.
 
 ## Constraints
 
@@ -23,3 +23,5 @@ Produce a traceable TF-target network, motif-supported regulons and aligned sing
 ## Storage
 
 Preserve inference-unit membership, regulons, activity and required inference state. Reuse the same expression input across runs when hashes and cell order agree.
+
+For large input on Linux with pySCENIC 0.12.1, optionally set `grn.backend` to `linux_fork` before preparation. This uses an isolated CLI process and inherited read-only inputs. Use one BLAS and OpenMP thread per worker. The default `standard` retains the upstream CLI. Changing the backend invalidates a prepared binding.

@@ -126,7 +126,7 @@
       "references": ["output-layout.md", "figure-catalog.md", "compatibility.md", "long-running-execution.md", "figure-output.md"]
     },
     "17-scrna-infer-grn": {
-      "python": ["visual_delivery.py", "result_delivery.py", "check_dependencies.py", "runner_bootstrap.py", "run_in_tmux.py", "scrna_runtime.py", "grn_contract.py", "grn_pipeline.py", "validate_project.py", "figure_output.py"],
+      "python": ["visual_delivery.py", "result_delivery.py", "check_dependencies.py", "runner_bootstrap.py", "run_in_tmux.py", "scrna_runtime.py", "grn_contract.py", "grn_pipeline.py", "grn_fork.py", "validate_project.py", "figure_output.py"],
       "r": ["runtime.R", "grn_input_and_activity.R", "figure_output.R"],
       "references": ["output-layout.md", "figure-catalog.md", "compatibility.md", "long-running-execution.md", "figure-output.md"]
     },

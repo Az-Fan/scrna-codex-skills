@@ -2,7 +2,7 @@
 
 ## Scope and inputs
 
-This skill distills sc06 `04-grn` steps 01–02 into configurable input aggregation, GRNBoost2, motif pruning and AUCell. Step 01's PCA/resolution scan belongs to preprocessing module 06; an existing reviewed membership column is required for metacells. sc06 steps 03–06 and their interpretation are deferred. No full derivative Seurat object is saved.
+This skill distills sc06 `04-grn` steps 01–02 into configurable input aggregation, GRNBoost2, motif pruning and AUCell. Step 01's PCA/resolution scan belongs to preprocessing module 06; an existing reviewed membership column is required for metacells. For sc06-style downstream work use the separate review entry in skill 11 after completing the core. No full derivative Seurat object is saved.
 
 Seurat: `input.type=seurat`, object RDS/QS, assay RNA, counts_source raw_umi. Split Seurat v5 count layers are joined in memory. Matrix: sparse coordinate Matrix Market counts (.mtx or .mtx.gz, as exported by module 09), headerless features/barcodes TSV, metadata TSV first column cell ID; orientation genes_by_cells or cells_by_genes; feature_column is one-based. Dense Matrix Market array format is unsupported by the R reader. Supply RNA-only unique identifiers. All cells must match metadata exactly. `metadata.sample` is required; configured condition and batch must be constant per sample.
 

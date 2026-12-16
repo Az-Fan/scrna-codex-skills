@@ -175,7 +175,10 @@ def execute(config):
             workers = str(value(config, "grn.workers", 1))
             expression = str(prepared / "inference.loom")
             current = "grnboost2"
-            command = [sys.executable, "-m", "pyscenic.cli.arboreto_with_multiprocessing", expression,
+            entry = ["-m", "pyscenic.cli.arboreto_with_multiprocessing"]
+            if get(config, "grn.backend") == "linux_fork":
+                entry = [str(Path(__file__).with_name("grn_fork.py").resolve())]
+            command = [sys.executable, *entry, expression,
                        str(path_value(get(config, "resources.tf_list"))), "--method", "grnboost2", "--num_workers", workers,
                        "--seed", str(value(config, "grn.seed", 777)), "--output", str(output / "adjacencies.tsv")]
             write_json(technical / "grn_command.json", command)

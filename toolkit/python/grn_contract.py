@@ -68,6 +68,8 @@ def validate_config(config, get):
         errors.append("infer requires workflow.review_reason documenting input/metacell review")
     elif action == "infer" and not get(config, "workflow.review_reason").strip():
         errors.append("workflow.review_reason must be non-empty")
+    if get(config, "grn.backend") not in (None, "standard", "linux_fork"):
+        errors.append("grn.backend must be standard or linux_fork")
     if (get(config, "grn.method") or "grnboost2") != "grnboost2":
         errors.append("This skill implements GRNBoost2; grn.method must be grnboost2")
     for key, default, minimum in [("grn.workers", 1, 1), ("grn.seed", 777, 0), ("ctx.min_genes", 20, 2),

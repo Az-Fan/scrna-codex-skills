@@ -1,4 +1,4 @@
 interface:
-  display_name: "11 Infer regulatory networks"
-  short_description: "Infer regulatory networks for scRNA-seq"
+  display_name: "11 Regulatory networks"
+  short_description: "Infer and interpret single-cell regulons"
   default_prompt: "Use $11-scrna-infer-grn for this single-cell task and respect the requested review depth."

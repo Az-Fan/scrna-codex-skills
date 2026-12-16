@@ -843,7 +843,7 @@ python3 ~/.codex/skills/17-scrna-infer-grn/scripts/run.py --config config/17_grn
 python3 ~/.codex/skills/17-scrna-infer-grn/scripts/run.py --config config/17_grn.json --execute
 ```
 
-主要输出为候选 TF-target 边、原生 motif 表、regulon 靶基因/权重/GMT、细胞 × regulon 活性、样本描述性汇总及 `handoff.json`。在主流程 handoff 处停止；CSI、RSS、差异 regulon、通路驱动 TF、方差分解和靶基因筛选等待后续独立 skill。详见 [grn-contract.md](modules/17-scrna-infer-grn/references/grn-contract.md)。
+主要输出为候选 TF-target 边、原生 motif 表、regulon 靶基因/权重/GMT、细胞 × regulon 活性、样本描述性汇总及 `handoff.json`。主流程完成后，可用 [GRN 复核入口](skills/11-scrna-infer-grn/references/review.md) 单独分析群体特异性、样本效应、方差、网络模块、功能关联和靶基因。原网络与复核结果分开保存。默认后端为 `standard`，Linux 上的 pySCENIC 0.12.1 可在准备前指定 `grn.backend=linux_fork`。详见 [grn-contract.md](modules/17-scrna-infer-grn/references/grn-contract.md)。
 
 所有 scRNA skill 的图形默认只输出 PDF；`output.figure_format=png` 可改用 PNG，但不会同时生成两种格式。多页图优先使用 PDF；不绘图的步骤仍不生成图。
 
