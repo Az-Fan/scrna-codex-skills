@@ -137,10 +137,23 @@ def publish(folder,skill,delivery=None,compact=False):
         # Existing configs keep their flat layout and receive the replacement matrix.
         if delivery and skill[:2] in ('06','11','12') and not delivery.get('exit_status',0):
             target=folder/'00_Matrix.pdf'
+            record=folder/'_provenance'/'matrix.sha256'
+            if folder.is_symlink() or record.parent.is_symlink() or record.is_symlink() or target.is_symlink():
+                raise ValueError('Refusing linked matrix output')
+            if record.exists() and (not record.is_file() or record.stat().st_nlink!=1):
+                raise ValueError('Unsafe matrix ownership record')
+            if target.exists() and (not target.is_file() or target.stat().st_nlink!=1 or
+                                    not record.exists() or record.read_text().strip()!=sha(target)):
+                raise ValueError('Existing matrix has no matching ownership hash. Use a fresh output directory.')
+            record.parent.mkdir(exist_ok=True)
+            if target.exists():
+                archive=Path(tempfile.mkdtemp(dir=record.parent,prefix='previous-matrix-'))
+                target.rename(archive/target.name)
             with tempfile.TemporaryDirectory() as temp:
                 matrix=matrix_book(folder.resolve(),sorted(delivery['current_files']),Path(temp))
                 if matrix:
                     with target.open('xb') as f:f.write(matrix)
+                    write(record,(sha(target)+'\n').encode())
                     return [target.name]
         return
     if folder.is_symlink():raise ValueError('Refusing symlinked _data')
@@ -206,9 +219,6 @@ def publish(folder,skill,delivery=None,compact=False):
             print('Summary unavailable:',exc)
     if (delivery or {}).get('legacy_unverified_files'):lines.extend(['','旧版未核实文件仅保留在计算目录中。'])
     if state!='completed':lines.extend(['','**请先核对完整报告中的未完成任务或待确认事项。**'])
-    if not files:
-        note='本阶段交付表格或分析对象，详见完整报告。' if skill[:2] in ('01','04','09') else '本次没有可展示的图。请核对数据和运行状态。'
-        lines.extend(['',note])
     output={};mapping={}
     with tempfile.TemporaryDirectory() as temp:
         if (delivery or compact or (data/"tables/representative_pathways.tsv").is_file()) and skill[:2] in ('06','11','12'):
@@ -221,6 +231,7 @@ def publish(folder,skill,delivery=None,compact=False):
                 matrix=matrix_book(data,names,Path(temp))
                 if matrix:
                     output['00_Matrix.pdf']=matrix
+                    lines[2]=f'运行状态 `{state}`　综合矩阵 1 份，其他原图 {len(files)} 份。'
                     lines[2:2]=['[优先看综合矩阵](00_Matrix.pdf)','']
             except (OSError,subprocess.SubprocessError,ValueError) as e:
                 lines+=['矩阵未生成，原始图表仍可查看。']
@@ -262,6 +273,9 @@ def publish(folder,skill,delivery=None,compact=False):
         # Read temporary books before closing the workspace.
         for name,p in list(output.items()):
             if isinstance(p,Path) and p.parent==Path(temp):output[name]=p.read_bytes()
+    if not files and '00_Matrix.pdf' not in output:
+        note='本阶段交付表格或分析对象，详见完整报告。' if skill[:2] in ('01','04','09') else '本次没有可展示的图。请核对数据和运行状态。'
+        lines.extend(['',note])
     lines+=['','[全部计算结果](_data/)','']
     output['RESULTS.md']=('\n'.join(lines)).encode()
     for name in set(previous)|set(output):

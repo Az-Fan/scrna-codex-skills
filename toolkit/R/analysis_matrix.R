@@ -56,6 +56,7 @@ for(p in grep("review_sample_cluster_counts.tsv$",paths,value=TRUE)){
   v=m/rowSums(m)
   page(v,paste(basename(p)," / sample contribution"),"Cell counts   |   red = greater share within cluster (0 to 100%)",paste("Cluster",rownames(m)),1,m)
 }
+sample_pages=FALSE
 for(p in grep("/all_genes.tsv$",paths,value=TRUE)){
   obj=file.path(dirname(p),"pseudobulk_data.rds")
   if(!obj %in% paths) next
@@ -69,6 +70,7 @@ for(p in grep("/all_genes.tsv$",paths,value=TRUE)){
   cond=x$coldata[colnames(m),"condition"]
   if(length(cond)==ncol(m))colnames(m)=paste(cond,colnames(m))
   v=t(scale(t(m)))
+  sample_pages=TRUE
   page(v,gsub("comparisons/","",dirname(p)),"Top 30 by adj.P + all adj.P <= .05   |   row Z of log2(norm + 1), blue -2 to red +2   |   numbers = log2(norm + 1)",z$gene,2,round(m,1),notes=list("log2FC    adj.P"=sprintf("%+6.2f  %7.2g",z$log2FoldChange,z$padj)))
 }
 collect=function(pattern,mode){
@@ -102,7 +104,7 @@ collect=function(pattern,mode){
   if(!length(items))return()
   d=do.call(rbind,items)
   if(anyDuplicated(d[c("key","id")]))stop("Ambiguous matrix keys")
-  if(mode=="DE"&&length(unique(d$id))==1)return()
+  if(mode=="DE" && sample_pages && length(unique(d$id))==1)return()
   a=d[is.finite(d$q),]
   a=a[order(a$q,-abs(a$value)),]
   a=a[!duplicated(a$key),]
@@ -115,7 +117,8 @@ collect=function(pattern,mode){
   q[idx[ok,,drop=FALSE]]=d$q[ok]
   title=switch(mode,DE="Differential expression   /   log2 fold change",GSEA="GSEA   /   normalized enrichment score",ORA="ORA   /   fold enrichment by direction")
   limit=if(mode=="ORA")5 else 2
-  page(m,title,paste0("Top 30 + all with any adj.P <= .05   |   * adj.P <= .05   |   colour clipped at ",limit,"   |   ranked by minimum adj.P"),a$lab,limit,round(m,2),q,wide=mode!="DE")
+  notes=if(ncol(m)==1) list("adj.P"=fmt(q[,1])) else NULL
+  page(m,title,paste0("Top 30 + all with any adj.P <= .05   |   * adj.P <= .05   |   colour clipped at ",limit,"   |   ranked by minimum adj.P"),a$lab,limit,round(m,2),q,notes=notes,wide=mode!="DE")
 }
 collect("(^|/)all_comparisons.tsv$","DE")
 for(mode in c("GSEA","ORA"))collect("(^|/)enrichment_all_comparisons.tsv$",mode)
