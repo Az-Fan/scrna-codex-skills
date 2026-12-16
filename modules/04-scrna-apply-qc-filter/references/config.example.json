@@ -20,5 +20,5 @@
     "note": "Approved after sample-aware QC review"
   },
   "output": {"object_format": "auto"},
-  "output_dir": "/path/to/results/04_qc_filter"
+  "output_dir": "/path/to/results/04_qc_filter/_data"
 }

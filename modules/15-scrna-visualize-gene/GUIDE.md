@@ -2,7 +2,7 @@
 
 Use this skill when the question is “where and in which cells is this gene expressed?” or “how does a target gene relate to an existing differential result?” It fixes the visual language so repeated requests remain comparable.
 
-## Fixed figure set
+## Figure set
 
 1. `target_gene_featureplots`: UMAP expression with a light-grey to deep-red scale, one independent scale per gene.
 2. `target_gene_dotplot`: detected fraction and scaled mean expression across the configured population field.
@@ -10,7 +10,7 @@ Use this skill when the question is “where and in which cells is this gene exp
 4. `target_gene_sample_expression`: one point per biological sample, using pseudobulk normalized counts when supplied and otherwise sample mean normalized expression.
 5. `target_gene_sample_heatmap`: row-scaled sample-level expression when at least two genes and two samples are available.
 6. `target_gene_de_effect`: target-gene log2 fold changes from an existing complete DE table.
-7. `target_gene_volcano_highlight`: the complete DE background with requested genes highlighted.
+7. `target_gene_volcano_highlight` (off by default, requires explicit opt-in) shows the complete DE background with requested genes highlighted.
 
 The default is the repository's `paper_v1` white-background, 300-dpi style. The compact panel logic is informed by FigureYa UMAP, single-cell violin, and marker heatmap examples, but the statistical unit and provenance remain explicit.
 

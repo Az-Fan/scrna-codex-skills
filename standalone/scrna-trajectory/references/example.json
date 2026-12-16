@@ -1,0 +1,17 @@
+{
+  "input": {
+    "metadata": "input/metadata.tsv",
+    "pcs": "input/pcs.tsv",
+    "sample": "sample_id",
+    "group": "cluster",
+    "condition": "condition",
+    "qc": ["mito_frac", "n_UMIs"]
+  },
+  "representation": "RNA PCA, 30 components, log library size regressed, no integration",
+  "dims": 30,
+  "components": 10,
+  "neighbors": [20, 10, 30],
+  "methods": ["diffmap", "paga", "mst"],
+  "seed": 42,
+  "output": "results/trajectory_unrooted/_data"
+}

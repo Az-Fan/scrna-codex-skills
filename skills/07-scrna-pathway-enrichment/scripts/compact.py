@@ -41,7 +41,7 @@ def graph(path):
         return result
     def resolve(i):
         if i.startswith('GO:') and i in parents:return i
-        ids=names.get(i.removeprefix('GOBP_'),set())
+        ids=names.get((i[5:] if i.startswith('GOBP_') else i),set())
         return next(iter(ids)) if len(ids)==1 else ''
     def wang(i,j):
         if not i or not j:return np.nan
@@ -337,4 +337,10 @@ def main():
     (dest/'provenance/config.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2))
     with (dest/'provenance/inputs.sha256').open('w') as h:
         for p in sorted(set(files+[Path(__file__)])):print(sha(p),p,sep='  ',file=h)
+    import runpy
+    base = Path(__file__).resolve().parents[1]
+    helper = base / "modules/12-scrna-run-pathway-enrichment/scripts/visual_delivery.py"
+    if not helper.is_file(): helper=base.parents[1]/"toolkit/python/visual_delivery.py"
+    if helper.is_file():
+        runpy.run_path(str(helper))["supplemental"](dest,"12")
 if __name__=='__main__':main()

@@ -40,6 +40,15 @@ paper_colors <- function(values, field, config, out) {
     prior <- setNames(recorded$color,recorded$label)
   }
   # Preserve collision-resolved mappings when later panels show a subset.
+  if (field == "condition" && length(labels)==2L) {
+    key <- tolower(labels)
+    ctrl <- key %in% c("ctrl","control","vehicle","sham","healthy","wt","db/m")
+    case <- key %in% c("case","treated","diabetes","diabetic","stz","db/db","disease")
+    if (sum(ctrl)==1L && sum(case)==1L) {
+      defaults <- setNames(ifelse(ctrl,"#21668C","#BE4D29"),labels)
+      prior <- c(prior,defaults[setdiff(names(defaults),names(prior))])
+    }
+  }
   prior[names(configured)] <- configured
   universe <- unique(c(labels,names(prior)))
   fallback <- umap_palette(universe,prior)[labels]

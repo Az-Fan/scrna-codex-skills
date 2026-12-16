@@ -17,5 +17,5 @@
   "output": {
     "figure_format": "pdf"
   },
-  "output_dir": "results/umap-review"
+  "output_dir": "results/umap-review/_data"
 }

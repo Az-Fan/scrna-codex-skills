@@ -26,7 +26,7 @@ For every `population × comparison`, write a directory below `comparisons/` con
 
 - `sample_cell_counts.tsv` and, for pseudobulk, `sample_design.tsv`, `effect_size_audit.tsv`, `replication_audit.tsv`, `pseudobulk_transform_audit.tsv`, `gene_filter_audit.tsv`, `deseq2_results_audit.json`, and `pseudobulk_data.rds`.
 - `all_genes.tsv`, `significant_genes.tsv`, `upregulated_genes.tsv`, and `downregulated_genes.tsv`.
-- `volcano.pdf`, optional `MA_plot.pdf`, and pseudobulk `pseudobulk_PCA.pdf` and `top_DE_heatmap.pdf`.
+- Pseudobulk `pseudobulk_PCA.pdf`. See the stage-level `00_Matrix.pdf` for sample expression and effects. Legacy panels are off by default.
 - Optional `enrichment/` identifier mapping, database-level status audit, full GO-BP/MF/CC, KEGG, Reactome, and Hallmark ORA/GSEA tables, and summary plots.
 - `ERROR.txt` when that task cannot run.
 

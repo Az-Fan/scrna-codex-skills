@@ -26,5 +26,5 @@
   ],
   "plots": {"group_by": ["sample_id", "condition", "batch_id"], "pt_size": null},
   "output": {"object_format": "qs", "figure_format": "pdf", "drop_scale_data": true},
-  "output_dir": "results/preprocess-cluster"
+  "output_dir": "results/preprocess-cluster/_data"
 }

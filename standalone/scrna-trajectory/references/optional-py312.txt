@@ -1,0 +1,6 @@
+jaxopt==0.8.5
+loompy==3.0.8
+mellon==1.7.2
+numpy-groupies==0.17.2
+palantir==1.4.6
+scvelo==0.3.4

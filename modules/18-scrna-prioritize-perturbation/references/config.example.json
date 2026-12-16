@@ -41,5 +41,5 @@
   "output": {
     "figure_format": "pdf"
   },
-  "output_dir": "results/18_augur_prioritization"
+  "output_dir": "results/18_augur_prioritization/_data"
 }

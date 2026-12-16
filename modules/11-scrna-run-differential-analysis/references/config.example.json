@@ -39,5 +39,5 @@
     "max_gene_set_size": 500,
     "plot_top_terms": 10
   },
-  "output_dir": "results/differential"
+  "output_dir": "results/differential/_data"
 }

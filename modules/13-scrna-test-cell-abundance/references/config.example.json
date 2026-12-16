@@ -26,5 +26,5 @@
   "runtime": {
     "pixi_root": "~/projects/scrna_envs"
   },
-  "output_dir": "results/GSE/example/13_cell_abundance"
+  "output_dir": "results/GSE/example/13_cell_abundance/_data"
 }

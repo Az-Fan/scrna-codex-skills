@@ -46,6 +46,8 @@ def build_skill(name, destination):
     guide = destination / "SKILL.md"
     guide.write_text(guide.read_text(encoding="utf-8").replace("](../../modules/", "](modules/"), encoding="utf-8")
     shutil.copy2(REPO / "toolkit/python/dispatch.py", destination / "scripts")
+    if name in ("06-scrna-differential-expression", "07-scrna-pathway-enrichment"):
+        shutil.copy2(REPO / "toolkit/python/figure_index.py", destination / "scripts")
     for module in ENTRIES[name].values():
         build_module(module, destination / "modules" / module)
 

@@ -272,6 +272,25 @@ def supervise(output, before, skill, config, executor_exit_status, record, run_i
     record["executor_exit_status"] = executor_exit_status
     try:
         delivery = finish(output, before, skill, config, executor_exit_status, run_id)
+        if executor_exit_status == 0:
+            import runpy
+            try:
+                helper = Path(__file__).with_name("visual_delivery.py")
+                if skill.startswith(("11-", "12-")) and config.get("plots", {}).get("legacy_panels") is True:
+                    path = Path(__file__).resolve()
+                    index = (path.parents[3] / "scripts/figure_index.py" if path.parents[2].name == "modules" else path.with_name("figure_index.py"))
+                    if index.is_file():
+                        links = runpy.run_path(str(index))["deliver"](output)
+                        if links:
+                            delivery["entrypoints"].extend(links)
+                            record["figure_index"] = links
+                if helper.is_file():
+                    visible = runpy.run_path(str(helper))["publish"](output, skill, delivery)
+                    if visible:
+                        record["reading_view"] = visible
+            except Exception as exc:
+                record["figure_index_warning"] = str(exc)
+                print("Figure delivery warning:", exc, flush=True)
         record["delivery_status"] = "completed"
         record["result_status"] = delivery["status"]
         record["result_entrypoint"] = INDEX

@@ -58,7 +58,7 @@ stopifnot(identical(draw_a, draw_b), identical(attr(seeded, "resolved_random_see
 
 out <- tempfile("enrichment_plot_test_")
 dir.create(out)
-config <- list(enrichment = list(plot_top_terms = 2, plot_label_width = 32,
+config <- list(plots = list(legacy_panels = TRUE), enrichment = list(plot_top_terms = 2, plot_label_width = 32,
                                plot_terms_per_page = 20, plot_ora_fdr_threshold = 0.05,
                                plot_gsea_fdr_threshold = 0.25, plot_max_gene_overlap = 0.6,
                                plot_population_label = "vascular endothelial cells",
@@ -97,3 +97,10 @@ stopifnot(identical(attr(parsed, "input_record")$path, input),
           nzchar(attr(parsed, "input_record")$sha256))
 unlink(c(input, config_path))
 cat("PASS: enrichment plotting selection, mappings, and single-format PDF outputs\n")
+
+fresh <- tempfile("default_terms_")
+dir.create(fresh)
+config$plots$legacy_panels <- NULL
+plot_enrichment_summary(fixture, fresh, config)
+stopifnot(!length(list.files(fresh, pattern="[.](pdf|png)$")),
+          file.exists(file.path(fresh, "enrichment_plot_terms_summary.tsv")))

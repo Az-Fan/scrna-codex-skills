@@ -45,15 +45,16 @@ This catalog records existing plot families before visual redesign. A family may
 | 09 | No figure | Subset export produces object/matrix/tables | Preserve |
 | 10 | <task>_group_heatmap[_focused].pdf | Configured comparison/population fields; descriptive group means and optional focused populations | Configurable; PDF default, PNG alternative 300 dpi |
 | 10 | <task>_umap_activity_pageN.pdf | Explicitly enabled UMAP activity maps; paginate every retained signature | Optional; PDF default, PNG alternative 300 dpi |
-| 11 | volcano.pdf | Each successful population-by-comparison task | Preserve; `paper_v1` |
-| 11 | MA_plot.pdf | Result includes baseMean | Preserve; `paper_v1` |
+| 06/11/12 | 00_Matrix.pdf | Sample contributions, DE or enrichment with eligible inputs | Default reading view |
+| 11 | volcano.pdf | Each successful population-by-comparison task | Legacy only, disabled by default |
+| 11 | MA_plot.pdf | Result includes baseMean | Legacy only, disabled by default |
 | 11 | pseudobulk_PCA.pdf | Sample-level normalized pseudobulk data | Preserve; `paper_v1` |
-| 11 | top_DE_heatmap.pdf | At least two selected genes in pseudobulk data | Preserve; `paper_v1` |
+| 11 | top_DE_heatmap.pdf | At least two selected genes in pseudobulk data | Legacy only, disabled by default |
 | 11 | DEG_count_summary.pdf | Significant DE genes across tasks | Preserve; `paper_v1` |
-| 11/12 | enrichment_dotplot_overview.pdf | GSEA terms pass display selection; overview by database and direction | Preserve; `paper_v1` |
-| 11/12 | enrichment_ora_overview.pdf | ORA terms pass display selection | Preserve; `paper_v1` |
-| 11/12 | enrichment_dotplot_<database>_ora[_pageN].pdf | Eligible ORA terms; configured terms-per-page | Preserve every page; `paper_v1` |
-| 11/12 | gsea_nes_<database>[_pageN].pdf | Eligible GSEA terms; configured terms-per-page | Preserve every page; `paper_v1` |
+| 11/12 | enrichment_dotplot_overview.pdf | GSEA terms pass display selection; overview by database and direction | Legacy only, disabled by default |
+| 11/12 | enrichment_ora_overview.pdf | ORA terms pass display selection | Legacy only, disabled by default |
+| 11/12 | enrichment_dotplot_<database>_ora[_pageN].pdf | Eligible ORA terms; configured terms-per-page | Legacy only, disabled by default |
+| 11/12 | gsea_nes_<database>[_pageN].pdf | Eligible GSEA terms; configured terms-per-page | Legacy only, disabled by default |
 | 13 | sample_composition.pdf | Sample counts; currently 24 samples per page | Preserve every sample |
 | 13 | cell_type_proportions_by_condition.pdf | Sample proportions; currently 12 cell types per page | Preserve every cell type |
 | 13 | sample_proportion_heatmap.pdf | Sample proportions; currently 25 cell types per page | Preserve every cell type |

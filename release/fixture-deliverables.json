@@ -335,6 +335,9 @@
   ],
   "rows": 0
  },
+ "06-scrna-preprocess-and-cluster/00_Matrix.pdf": {
+  "pages": 1
+ },
  "06-scrna-preprocess-and-cluster/RESULTS.md": {},
  "06-scrna-preprocess-and-cluster/cell_assignments.tsv": {
   "columns": [
@@ -741,6 +744,9 @@
   ],
   "rows": 1
  },
+ "11-scrna-run-differential-analysis/00_Matrix.pdf": {
+  "pages": 1
+ },
  "11-scrna-run-differential-analysis/DEG_count_summary.pdf": {
   "pages": 1
  },
@@ -782,9 +788,6 @@
    "inference_qualification"
   ],
   "rows": 20
- },
- "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/MA_plot.pdf": {
-  "pages": 1
  },
  "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/RESULTS.md": {},
  "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/all_genes.tsv": {
@@ -968,9 +971,6 @@
   ],
   "rows": 2
  },
- "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/top_DE_heatmap.pdf": {
-  "pages": 1
- },
  "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/upregulated_genes.tsv": {
   "columns": [
    "gene",
@@ -1008,9 +1008,6 @@
    "inference_qualification"
   ],
   "rows": 2
- },
- "11-scrna-run-differential-analysis/comparisons/all_cells__stz_vs_control/volcano.pdf": {
-  "pages": 1
  },
  "11-scrna-run-differential-analysis/counts_source_audit.tsv": {
   "columns": [

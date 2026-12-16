@@ -29,5 +29,5 @@
   "gene_programs": {},
   "scoring": {"enabled": false, "batch_weight": 0.3, "biology_weight": 0.7},
   "runtime": {"pixi_root": "~/projects/scrna_envs"},
-  "output_dir": "results/integration_benchmark"
+  "output_dir": "results/integration_benchmark/_data"
 }

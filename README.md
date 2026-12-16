@@ -37,6 +37,18 @@ python3 ~/.codex/skills/04-scrna-cell-annotation/scripts/run.py --stage subset -
 
 [输出保护基线](release/output-baseline.json)记录改造前的脚本指纹和最低交付清单。[合成测试快照](release/fixture-deliverables.json)记录旧版实际交付文件、表头、行数及可识别的 PDF 页数。覆盖范围限于该测试数据与选定参数。
 
+独立轨迹分析入口保存在 [standalone/scrna-trajectory](standalone/scrna-trajectory/SKILL.md)，使用 `python3 scripts/package_skills.py --trajectory` 一起打包。它沿用单独的运行环境，不改变 12 个标准入口的安装方式。
+
+## 新分析的看图方式
+
+每个队列单独保存。新配置把计算目录设为 `results/<队列>/<阶段>/_data`，下游输入和审批记录沿用该目录里的实际路径。运行成功后，直接打开阶段目录里的编号 PDF 和 `RESULTS.md`。完整原图、计算表格、对象、日志及追溯记录留在 `_data`。同类图按比较合订，使用 PDF 书签定位原图。缺少 Ghostscript 或无法合订时会分别提供原图。只有数据的步骤提供摘要。
+
+沿用旧配置时保留原路径。已经审阅的结果无需移动。一个阶段有多个独立配置时，按对应 SKILL.md 中的 `--runs` 说明合订同一队列的结果。不得自行减少交付项，用途不确定时先询问。
+
+优先打开 `00_Matrix.pdf`。聚类阶段展示每个簇的样本贡献，差异阶段展示逐样本表达和效应，富集阶段按方法汇总。默认展示校正 P 值排名前 30 项和任一比较校正 P 值不超过 0.05 的全部条目。星号标记显示阈值，不改变分析阈值。完整检验结果仍在原表中。矩阵使用 Rscript，多页合并使用 Ghostscript。
+
+火山图、MA 图、重复的 Top DE 热图、分库气泡图和 NES 单图默认关闭。仅在明确要求复现老版图形时使用 `plots.legacy_panels=true`，单基因火山高亮由 `plots.volcano_highlight` 单独控制。历史结果不清理。
+
 ## 原执行模块参考
 
 下文沿用原执行编号，便于查找已有配置、运行记录及脚本。
@@ -569,7 +581,7 @@ guided 模式只给出稳定性推荐并暂停，必须由用户确认 resolutio
 - `pseudobulk_data.rds`。
 - `all_genes.tsv`：保留所有返回基因和 tested/filter_reason。
 - `significant_genes.tsv`、`upregulated_genes.tsv`、`downregulated_genes.tsv`。
-- `volcano.pdf`、`MA_plot.pdf`、`pseudobulk_PCA.pdf`、`top_DE_heatmap.pdf`。
+- 样本诊断图 `pseudobulk_PCA.pdf` 和阶段综合矩阵 `00_Matrix.pdf`。
 - 任务失败时保留 `ERROR.txt`，其他成功任务不被丢弃。
 
 apeglm 只替换 log2FC 和 lfcSE；p 值、padj 和 Wald stat 仍来自未收缩 DESeq2 Wald 检验。完整字段与状态契约见 [input-output-contract.md](modules/11-scrna-run-differential-analysis/references/input-output-contract.md)。
@@ -607,11 +619,9 @@ apeglm 只替换 log2FC 和 lfcSE；p 值、padj 和 Wald stat 仍来自未收�
   - `gene_id_mapping.tsv`：成功映射的输入 ID；可与标准化完整输入表核对未映射 ID。
   - `enrichment_status.tsv`：逐数据库 completed/empty/skipped/failed。
   - 每个数据库、方法和方向的完整 `*_full.tsv`。
-  - `enrichment_dotplot_overview.pdf`：每个数据库/方法/方向最多 3 条的固定尺寸总览。
-  - `enrichment_dotplot_<database>_<method>[_pageN].pdf`：标签换行、尺寸受限并自动分页的细节图。
-  - `gsea_nes_<database>[_pageN].pdf`：各数据库独立 GSEA NES 图。
+  - 阶段级 `00_Matrix.pdf` 汇总 GSEA 和 ORA，按方法分别分页。
 
-单个数据库失败不会删除其他数据库的成功结果。绘图只是完整 TSV 的摘要视图；默认每页最多 20 条，可通过 `enrichment.plot_terms_per_page` 调整。设计说明见 [enrichment-design.md](toolkit/references/enrichment-design.md)。
+单个数据库失败不会删除其他数据库的成功结果。矩阵每页最多 46 行、12 列。设计说明见 [enrichment-design.md](toolkit/references/enrichment-design.md)。
 
 ### 13-scrna-test-cell-abundance：细胞组成和局部丰度变化
 
@@ -741,7 +751,7 @@ propeller/DCATS 的调整 P 值、sccomp posterior FDR、scCODA posterior inclus
 
 ### 15-scrna-visualize-gene：目标基因固定风格可视化
 
-用于展示一个或多个感兴趣基因。固定输出包括灰到深红的 FeaturePlot、按 cluster/注释分组的 dot plot、condition violin、每个生物学样本一个点的表达图、样本热图，以及在提供完整差异表时的目标基因效应图和 volcano 高亮图。输入不足时会在 `plot_status.tsv` 中记录原因并跳过，不机械生成无意义图。
+用于展示一个或多个感兴趣基因。固定输出包括灰到深红的 FeaturePlot、按 cluster/注释分组的 dot plot、condition violin、每个生物学样本一个点的表达图、样本热图，以及在提供完整差异表时的目标基因效应图。输入不足时会在 `plot_status.tsv` 中记录原因并跳过，不机械生成无意义图。
 
 该 skill 不重新标准化对象、不执行差异分析，也不把细胞当成生物学重复。正式差异结论来自 `11-scrna-run-differential-analysis` 的完整结果；pseudobulk normalized counts 可作为样本级表达图的优先数据源。
 

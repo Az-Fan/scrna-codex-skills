@@ -29,12 +29,12 @@
     "sample_expression": true,
     "sample_heatmap": true,
     "de_effect": true,
-    "volcano_highlight": true,
+    "volcano_highlight": false,
     "figure_format": "pdf"
   },
   "figure_style": {
     "colors": {"condition": {"control": "#4477AA", "case": "#D55E00"}}
   },
   "runtime": {"pixi_root": "/home/faz_laptop/projects/scrna_envs"},
-  "output_dir": "results/15_gene_visualization"
+  "output_dir": "results/15_gene_visualization/_data"
 }

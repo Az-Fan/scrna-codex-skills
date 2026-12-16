@@ -3,5 +3,5 @@
   "input": {"path": "path/to/input", "format": "auto"},
   "metadata": {"sample": "sample_column", "condition": "condition_column", "batch": "batch_column"},
   "output": {"object_format": "auto"},
-  "output_dir": "results/standardized"
+  "output_dir": "results/standardized/_data"
 }

@@ -11,7 +11,7 @@ if (is.null(config[["output"]])) config[["output"]] <- list()
 config[["output"]][["figure_format"]] <- figure_format(config)
 write_tsv <- function(x, path) utils::write.table(x, path, sep = "\t", quote = FALSE, row.names = FALSE, na = "")
 safe <- function(x) gsub("[^A-Za-z0-9]+", "_", tolower(x))
-enabled <- function(name) isTRUE(cfg_get(config, paste0("plots.", name), TRUE))
+enabled <- function(name) isTRUE(cfg_get(config, paste0("plots.", name), name != "volcano_highlight"))
 
 gene_cfg <- cfg_get(config, "genes", required = TRUE)
 gene_info <- do.call(rbind, lapply(gene_cfg, function(x) {

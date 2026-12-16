@@ -60,5 +60,5 @@
   "runtime": {
     "pixi_root": "~/projects/scrna_envs"
   },
-  "output_dir": "results/grn/core"
+  "output_dir": "results/grn/core/_data"
 }

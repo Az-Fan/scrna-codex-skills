@@ -14,5 +14,5 @@
   "plots": {"umap": true, "figure_format": "pdf", "dpi": 300, "max_categories_per_page": 20},
   "figure_style": {"colors": {"condition": {"control": "#4477AA", "case": "#D55E00"}}},
   "runtime": {"pixi_root": "/home/faz_laptop/projects/scrna_envs"},
-  "output_dir": "results/09_cell_composition"
+  "output_dir": "results/09_cell_composition/_data"
 }

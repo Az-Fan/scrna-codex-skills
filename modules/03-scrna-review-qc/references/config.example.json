@@ -14,7 +14,7 @@
     "cluster": "seurat_clusters",
     "annotation": "annotation_manual"
   },
-  "output_dir": "/path/to/qc_review",
+  "output_dir": "/path/to/qc_review/_data",
   "output": {
     "detail_level": "compact",
     "preview_png": false

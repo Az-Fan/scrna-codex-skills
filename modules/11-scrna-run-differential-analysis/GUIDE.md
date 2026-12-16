@@ -37,7 +37,7 @@ Read [references/input-output-contract.md](references/input-output-contract.md) 
 
 ## Fixed figures
 
-Volcano, MA, pseudobulk PCA, top-DE heatmap, and batch DEG-summary figures use the fixed `paper_v1` theme: white background, stable condition colours, readable subtitles, and PDF by default. Read [references/figure-style.md](references/figure-style.md) for the output-format and colour-map contract.
+Pseudobulk PCA and batch DEG-summary figures use the fixed `paper_v1` theme: white background, stable condition colours, readable subtitles, and PDF by default. Read [references/figure-style.md](references/figure-style.md) for the output-format and colour-map contract.
 
 ## Storage
 

@@ -25,5 +25,5 @@
     "doublet_artificial_fraction": 0.2,
     "seed": 1
   },
-  "output_dir": "/path/chosen/by/user/qc_metrics"
+  "output_dir": "/path/chosen/by/user/qc_metrics/_data"
 }

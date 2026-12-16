@@ -29,5 +29,5 @@
     "plot_positive_label": "numerator-enriched",
     "plot_negative_label": "denominator-enriched"
   },
-  "output_dir": "/path/to/results/12_enrichment"
+  "output_dir": "/path/to/results/12_enrichment/_data"
 }

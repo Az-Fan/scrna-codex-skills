@@ -1,0 +1,4 @@
+interface:
+  display_name: "Single-cell trajectories"
+  short_description: "Check state continuity and infer conditional trajectories"
+  default_prompt: "Use $scrna-trajectory to assess state connectivity and determine which trajectory methods the data support."

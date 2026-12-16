@@ -6,7 +6,7 @@ out <- file.path("test-output", "differential-figures")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 config <- list(output = list(figure_format = "png"),
                figure_style = list(colors = list(condition = list(control = "#4477AA", pah = "#D55E00"))),
-               plots = list(top_genes = 4))
+               plots = list(top_genes = 4, legacy_panels = TRUE))
 comparison <- list(id = "pah_vs_control", numerator = "pah", denominator = "control")
 result <- data.frame(
   gene = paste0("Gene", seq_len(8)), log2FoldChange = c(-2, -1, -.5, -.1, .1, .5, 1, 2),
@@ -24,3 +24,10 @@ stopifnot(all(file.exists(file.path(out, expected))))
 status <- utils::read.delim(file.path(out, "_provenance/figure_status.tsv"), check.names = FALSE)
 stopifnot(setequal(status$family, sub("[.]png$", "", expected)), all(status$style_version == "paper_v1"))
 cat("PASS: differential paper figures and provenance\n")
+
+fresh <- tempfile("default_views_")
+dir.create(fresh)
+config$plots$legacy_panels <- NULL
+plot_de_results(result, fresh, "endothelial", comparison, config)
+plot_pseudobulk(norm, coldata, "condition", result, fresh, config)
+stopifnot(identical(list.files(fresh, pattern="[.]png$"), "pseudobulk_PCA.png"))

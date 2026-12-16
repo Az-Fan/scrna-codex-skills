@@ -457,15 +457,23 @@ write_de_tables <- function(x, out) {
 }
 
 plot_de_results <- function(x, out, population, comparison, config) {
+  if (!isTRUE(cfg_get(config, "plots.legacy_panels", FALSE))) return(invisible(NULL))
   if (!requireNamespace("ggplot2", quietly = TRUE)) return(invisible(NULL))
   x$plot_p <- -log10(pmax(x$padj, .Machine$double.xmin)); x$plot_p[!is.finite(x$plot_p)] <- 0
   p <- ggplot2::ggplot(x, ggplot2::aes(log2FoldChange, plot_p, color = significance)) + ggplot2::geom_point(alpha = .65, size = .9) +
-    ggplot2::scale_color_manual(values = c(Up = "#D73027", Down = "#4575B4", NS = "grey70", Filtered = "grey80", Effect_unavailable = "grey85", Not_tested = "grey90"), drop = FALSE) +
+    ggplot2::scale_color_manual(values = c(Up = "#BE4D29", Down = "#21668C", NS = "grey70", Filtered = "grey80", Effect_unavailable = "grey85", Not_tested = "grey90"), drop = FALSE) +
     ggplot2::geom_vline(xintercept = 0, linewidth = .3, colour = "grey55") +
     ggplot2::labs(title = gsub("_+", " ", paste(population, comparison$id)), subtitle = "Point colour: adjusted-significance class", x = paste0("log2FC (", comparison$numerator, " vs ", comparison$denominator, ")"), y = "-log10 adjusted P") + paper_theme()
+  if ("gene" %in% names(x) && requireNamespace("ggrepel", quietly = TRUE)) {
+    marked <- x[x$significance %in% c("Up","Down") & is.finite(x$padj) & is.finite(x$log2FoldChange),,drop=FALSE]
+    marked <- head(marked[order(marked$padj,-abs(marked$log2FoldChange),marked$gene),,drop=FALSE],8)
+    if (nrow(marked)) p <- p + ggrepel::geom_text_repel(data=marked,ggplot2::aes(label=gene),
+      seed=42, size=3, color="#23364A", max.overlaps=Inf, min.segment.length=0,
+      fontface="italic", box.padding=.5, segment.color="grey65", show.legend=FALSE)
+  }
   paper_save(p, file.path(out, "volcano"), 7, 6, config, out, "volcano")
   if ("baseMean" %in% names(x)) {
-    ma <- ggplot2::ggplot(x, ggplot2::aes(log10(baseMean + 1), log2FoldChange, color = significance)) + ggplot2::geom_point(alpha = .6, size = .8) + ggplot2::geom_hline(yintercept = 0, linewidth = .3, colour = "grey55") + ggplot2::scale_color_manual(values = c(Up = "#D73027", Down = "#4575B4", NS = "grey70", Filtered = "grey80", Effect_unavailable = "grey85", Not_tested = "grey90"), drop = FALSE) + paper_theme() + ggplot2::labs(title = "MA plot", subtitle = "Point colour: adjusted-significance class", x = "log10(baseMean + 1)", y = "log2FC")
+    ma <- ggplot2::ggplot(x, ggplot2::aes(log10(baseMean + 1), log2FoldChange, color = significance)) + ggplot2::geom_point(alpha = .6, size = .8) + ggplot2::geom_hline(yintercept = 0, linewidth = .3, colour = "grey55") + ggplot2::scale_color_manual(values = c(Up = "#BE4D29", Down = "#21668C", NS = "grey70", Filtered = "grey80", Effect_unavailable = "grey85", Not_tested = "grey90"), drop = FALSE) + paper_theme() + ggplot2::labs(title = "MA plot", subtitle = "Point colour: adjusted-significance class", x = "log10(baseMean + 1)", y = "log2FC")
     paper_save(ma, file.path(out, "MA_plot"), 7, 6, config, out, "MA_plot")
   }
 }
@@ -475,12 +483,33 @@ plot_pseudobulk <- function(norm, coldata, condition_col, result, out, config, d
   pc <- stats::prcomp(t(diagnostic), scale. = FALSE); pct <- round(100 * pc$sdev^2 / sum(pc$sdev^2), 1)
   d <- data.frame(sample = rownames(pc$x), PC1 = pc$x[,1], PC2 = pc$x[,2], condition = coldata[rownames(pc$x), condition_col])
   colors <- paper_colors(d$condition, "condition", config, out)
-  p <- ggplot2::ggplot(d, ggplot2::aes(PC1, PC2, color = condition, label = sample)) + ggplot2::geom_point(size = 3) + ggplot2::geom_text(vjust = -0.7, size = 3) + ggplot2::scale_color_manual(values = colors) + paper_theme() + ggplot2::labs(title = "Pseudobulk PCA", subtitle = paste("Each point is one biological sample;", transform), x = paste0("PC1 (", pct[1], "%)"), y = paste0("PC2 (", pct[2], "%)"))
+  p <- ggplot2::ggplot(d, ggplot2::aes(PC1, PC2, color = condition, label = sample)) + ggplot2::geom_point(size = 3) + (if (requireNamespace("ggrepel", quietly=TRUE)) ggrepel::geom_text_repel(size=3,seed=42,max.overlaps=Inf,box.padding=.45,min.segment.length=0,segment.color="grey65") else ggplot2::geom_text(vjust=-.7,size=3)) +
+    ggplot2::scale_x_continuous(expand=ggplot2::expansion(mult=.17)) +
+    ggplot2::scale_y_continuous(expand=ggplot2::expansion(mult=.12)) +
+    ggplot2::scale_color_manual(values = colors) + paper_theme() + ggplot2::labs(title = "Pseudobulk PCA", subtitle = paste("Each point is one biological sample;", transform), x = paste0("PC1 (", pct[1], "%)"), y = paste0("PC2 (", pct[2], "%)"))
   paper_save(p, file.path(out, "pseudobulk_PCA"), 7, 6, config, out, "pseudobulk_PCA")
+  if (!isTRUE(cfg_get(config, "plots.legacy_panels", FALSE))) return(invisible(NULL))
   top_n <- as.integer(cfg_get(config, "plots.top_genes", 30)); ord <- order(result$padj, -abs(result$log2FoldChange), na.last = NA); genes <- head(result$gene[ord], top_n)
   if (length(genes) >= 2L) {
     z <- t(scale(t(diagnostic[genes, , drop = FALSE])))
-    paper_base_save(function() stats::heatmap(z, Colv = NA, scale = "none", margins = c(8, 8), col = grDevices::colorRampPalette(c("#2166AC", "#F7F7F7", "#B2182B"))(101)), file.path(out, "top_DE_heatmap"), 8, max(5, length(genes) * .16 + 2), config, out, "top_DE_heatmap")
+    zlim <- max(abs(z), na.rm=TRUE)
+    palette <- grDevices::colorRampPalette(c("#21668C", "#F7F7F7", "#BE4D29"))(101)
+    paper_base_save(function() {
+      # Reserve the upper margin for a zero-centred legend outside the heatmap.
+      graphics::par(oma=c(0,0,3.6,0))
+      stats::heatmap(z, Colv=NA, scale="none", margins=c(8,8),
+        breaks=seq(-zlim,zlim,length.out=102), col=palette)
+      graphics::par(oma=rep(0,4), mar=rep(0,4), fig=c(0,1,0,1), new=TRUE)
+      graphics::plot.new()
+      graphics::plot.window(c(0,1),c(0,1),xaxs="i",yaxs="i")
+      y <- 1 - .30 / grDevices::dev.size()[2]
+      graphics::text(.045,y,paste("Top", length(genes), "ranked genes"),adj=0,font=2,cex=1)
+      graphics::text(.57,y,"Row z-score",adj=1,cex=.8)
+      edge <- seq(.61,.92,length.out=102)
+      h <- .055 / grDevices::dev.size()[2]
+      graphics::rect(head(edge,-1),y-h,tail(edge,-1),y+h,border=NA,col=palette)
+      graphics::text(c(.61,.765,.92),y-3.3*h,format(round(c(-zlim,0,zlim),2)),cex=.7)
+    }, file.path(out,"top_DE_heatmap"),8,max(5.7,length(genes)*.16+2.7),config,out,"top_DE_heatmap")
   }
 }
 
@@ -489,7 +518,7 @@ plot_batch_summary <- function(x, status, out, config) {
   sig <- x[x$significance %in% c("Up", "Down"), , drop = FALSE]
   if (!nrow(sig)) return(invisible(NULL))
   z <- aggregate(gene ~ population + comparison_id + significance, sig, length); names(z)[4] <- "n_genes"
-  if (nrow(z)) { p <- ggplot2::ggplot(z, ggplot2::aes(population, n_genes, fill = significance)) + ggplot2::geom_col(position = "dodge") + ggplot2::facet_wrap(~comparison_id, scales = "free_x") + ggplot2::scale_fill_manual(values = c(Up = "#D73027", Down = "#4575B4")) + paper_theme() + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 60, hjust = 1)) + ggplot2::labs(title = "Differentially expressed genes", subtitle = "Counts passing the configured effect-size and adjusted-P thresholds", x = NULL, y = "Number of genes"); paper_save(p, file.path(out, "DEG_count_summary"), max(8, length(unique(z$population)) * .45 + 4), 6, config, out, "DEG_count_summary") }
+  if (nrow(z)) { p <- ggplot2::ggplot(z, ggplot2::aes(population, n_genes, fill = significance)) + ggplot2::geom_col(position = "dodge") + ggplot2::facet_wrap(~comparison_id, scales = "free_x") + ggplot2::scale_fill_manual(values = c(Up = "#BE4D29", Down = "#21668C")) + paper_theme() + ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 60, hjust = 1)) + ggplot2::labs(title = "Differentially expressed genes", subtitle = "Counts passing the configured effect-size and adjusted-P thresholds", x = NULL, y = "Number of genes"); paper_save(p, file.path(out, "DEG_count_summary"), max(8, length(unique(z$population)) * .45 + 4), 6, config, out, "DEG_count_summary") }
 }
 
 ora_background <- function(result, config) {
@@ -603,8 +632,7 @@ run_enrichment <- function(result, out, population, comparison, config) {
   status <- if (length(statuses)) do.call(rbind, statuses) else data.frame(); write_tsv(status, file.path(enr_dir, "enrichment_status.tsv"))
   if (!length(rows)) return(data.frame())
   ans <- rbind_fill(rows); ans$population <- population; ans$comparison_id <- comparison$id
-  if (Sys.getenv("SCRNA_COMPACT_REVIEW") != "1") plot_enrichment_summary(ans, enr_dir, config)
-  ans
+  plot_enrichment_summary(ans, enr_dir, config); ans
 }
 
 summarize_enrichment_status <- function(task_dir) {
@@ -788,11 +816,12 @@ plot_enrichment_summary <- function(x, out, config) {
   d$evidence_class <- factor(d$evidence_class, levels = evidence_levels)
   d <- map_enrichment_plot_values(d)
   write_tsv(d, file.path(out, "enrichment_plot_terms_summary.tsv"))
+  if (!isTRUE(cfg_get(config, "plots.legacy_panels", FALSE))) return(invisible(NULL))
   d$label <- clean_enrichment_label(d$Description, label_width)
   title_suffix <- if (nzchar(context$population)) paste0(" | ", context$population) else ""
   comparison_prefix <- if (nzchar(context$comparison)) paste0(context$comparison, "; ") else ""
   fdr_fill_scale <- ggplot2::scale_fill_gradient(low = "#17365D", high = "#D7E6F2", name = "FDR")
-  direction_scale <- ggplot2::scale_color_manual(values = setNames(c("#B35806", "#2166AC"), c(context$negative, context$positive)), name = NULL)
+  direction_scale <- ggplot2::scale_color_manual(values = setNames(c("#21668C", "#BE4D29"), c(context$negative, context$positive)), name = NULL)
   evidence_scale <- ggplot2::scale_shape_manual(
     values = stats::setNames(c(16, 1), evidence_levels), name = "FDR",
     labels = c("<=0.05", paste0("0.05-", format(gsea_fdr))), drop = FALSE
